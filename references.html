@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>References</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    /* === НЕГІЗГІ СТИЛЬДЕР === */
+    body {
+        background: #e9f5ec;
+        margin: 0;
+        font-family: "Times New Roman", Times, serif;
+        color: #333;
+        overflow-x: hidden;
+        user-select: none; /* запрет выделения текста */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+    }
+
+    header.header {
+        background: #2e7d32;
+        color: white;
+        padding: 20px 0;
+        text-align: center;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    header.header h1 {
+        margin: 0;
+        font-size: 1.6rem;
+    }
+
+    nav.menu {
+        position: sticky;
+        top: 60px;
+        z-index: 9;
+        background: white;
+        border-bottom: 1px solid #dcdcdc;
+    }
+
+    .menu ul {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+    }
+
+    .menu li a {
+        color: #2e7d32;
+        text-decoration: none;
+        padding: 12px 18px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .menu li a:hover, .menu li a.active {
+        background: #2e7d32;
+        color: #fff;
+    }
+
+    /* === НЕГІЗГІ КОНТЕНТ === */
+    .literature-container {
+        max-width: 1000px;
+        margin: 40px auto 80px;
+        background: #ffffff;
+        padding: 40px 50px;
+        border-radius: 16px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        position: relative;
+        z-index: 2;
+    }
+
+    .literature-container h2 {
+        color: #2e7d32;
+        text-align: center;
+        margin-bottom: 30px;
+        font-weight: 700;
+    }
+
+    .literature-container ol {
+        counter-reset: num;
+        list-style: none;
+        padding-left: 0;
+    }
+
+    .literature-container li {
+        counter-increment: num;
+        background: #f9fff9;
+        margin-bottom: 14px;
+        padding: 16px 20px 16px 50px;
+        border-radius: 12px;
+        position: relative;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        color: #2c3e2f;
+        line-height: 1.6;
+    }
+
+    .literature-container li:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    .literature-container li::before {
+        content: counter(num) ".";
+        position: absolute;
+        left: 20px;
+        top: 16px;
+        color: #2e7d32;
+        font-weight: bold;
+    }
+
+    .literature-container li strong {
+        color: #1b5e20;
+        font-weight: 600;
+    }
+
+    .year-badge {
+        position: absolute;
+        right: 20px;
+        top: 14px;
+        background: #66bb6a;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 8px;
+        font-size: 0.8rem;
+        font-weight: bold;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .literature-container li em {
+        font-style: italic;
+        color: #2e7d32;
+    }
+
+    footer {
+        background: white;
+        text-align: center;
+        padding: 20px 0;
+        color: #555;
+        border-top: 1px solid #e0e0e0;
+        font-size: 0.95rem;
+    }
+
+    /* === ФОНДАҒЫ АНИМАЦИЯ === */
+    .science-bg {
+        position: fixed;
+        top: 0;
+        width: 120px;
+        height: 100%;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        opacity: 0.15;
+        pointer-events: none;
+        z-index: 1;
+        animation: float 12s ease-in-out infinite;
+    }
+
+    .science-bg.left {
+        left: 100px;
+        width: 250px;
+        background-size: 250px;
+        background-image: url('any1.png');
+
+    }
+
+    .science-bg.right {
+        right: 100px;
+   width: 250px;
+        background-image: url('any2.png');
+        animation-delay: 0s;
+        background-size: 250px;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-25px); }
+    }
+
+    /* Жұлдызды фон */
+    .stars {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('https://www.transparenttextures.com/patterns/stardust.png');
+        opacity: 0.08;
+        z-index: 0;
+        animation: starsMove 40s linear infinite;
+    }
+
+    @keyframes starsMove {
+        from { background-position: 0 0; }
+        to { background-position: 1000px 1000px; }
+    }
+
+    /* === МОБИЛЬДІК АДАПТАЦИЯ === */
+    @media (max-width: 768px) {
+        .literature-container {
+            padding: 20px;
+        }
+
+        .literature-container li {
+            padding-right: 15px;
+            padding-left: 45px;
+            font-size: 0.9rem;
+        }
+
+        .year-badge {
+            position: static;
+            display: block;
+            margin-top: 5px;
+            width: fit-content;
+        }
+
+        .literature-container li::before {
+            left: 15px;
+        }
+
+        /* Мобильде фон анимациясын өшіреміз */
+        .science-bg, .stars {
+            display: none;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- Фон анимациясы -->
+<div class="stars"></div>
+<div class="science-bg left"></div>
+<div class="science-bg right"></div>
+
+<header class="header">
+  <h1>METHODS OF SCIENTIFIC RESEARCH</h1>
+</header>
+
+<nav class="menu">
+  <ul>
+      <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="lectures.html"><i class="fas fa-book-open"></i> Lectures</a></li>
+      <li><a href="experiments.html"><i class="fas fa-flask"></i> Practical work</a></li>
+      <li><a href="test.html"><i class="fas fa-question-circle"></i> Test</a></li>
+      <li><a href="glossary.html"><i class="fas fa-language"></i> Glossary</a></li>
+      <li><a href="references.html" class="active"><i class="fas fa-book"></i> References</a></li>
+      
+    </ul>
+</nav>
+
+<main>
+  <div class="literature-container">
+    <h2><i class="fas fa-book-open" style="color: #2e7d32; margin-right: 10px;"></i> List of used literature in the discipline "Methods of scientific research"</h2>
+    <ol>
+      <li><strong>Aguinis, Herman.</strong> <em>Research Methodology: Best Practices for Rigorous, Credible, and Impactful Research.</em> — SAGE Publications.<span class="year-badge">2023</span></li>
+      <li><strong>Christensen, Larry; Johnson, R.; Turner, Lisa.</strong> <em>Research Methods, Design, and Analysis, Global Edition.</em> — Pearson. <span class="year-badge">2024</span></li>
+      <li><strong>Daniel, Ben Kei; Harland, Tony; Wald, Navé.</strong> <em>Higher Education Research Methodology: A Step-by-Step Guide to the Research Process.</em><br> -2nd ed. — Routledge.<span class="year-badge">2025</span></li>
+      <li><strong>Dehalwar, Kavita (ред.).</strong> <em>Basics of Research Methodology, Writing and Publication.</em> — EduPub.<span class="year-badge">2024</span></li>
+      <li><strong>Drechinsky V. A. </strong> <em>Metodologiya nauchnykh issledovaniy: </em> uchebnik dlya vuzov[Methodology of scientific research: textbook for<br> universities].  — Moscow: Yurayt Publ..<span class="year-badge">2024</span></li>
+      <li><strong>Hiebert, James; Cai, Jinfa; Hwang, Stephen; Morris, Anne K.; Hohensee, Charles.</strong> <em>Doing Research: A New Researcher’s Guide.</em> — Springer.<span class="year-badge">2023</span></li>
+      <li><strong>Islam, M. Rezaul; Khan, Niaz Ahmed; Baikady, Rajendra (ред.).</strong> <em>Principles of Social Research Methodology.</em> — Springer Singapore.<span class="year-badge">2022</span></li>
+      <li><strong>Kazanskaia, Anna Neya.</strong> <em>Qualitative Research Methods.</em> — NEYA Global Publishing.<span class="year-badge">2025</span></li>
+      <li><strong>Khan, Jaffer Ali; Raman, Alamelu Mangai; Sambamoorthy, Nithya; Prashanth, Kanniga.</strong> <em>Research Methodology (Methods, <br>Approaches and Techniques).</em> — SAN International Scientific Publication.<span class="year-badge">2023</span></li>
+      <li><strong>Kushwaha, Ram Singh; Mishra, Sandip Kumar; Srivastava, Anjita; Tiwari, Priya.</strong> <em>Research Methodology.</em> — Noble Science Press.<span class="year-badge">2024</span></li>
+      <li><strong>Manu, Y. M.; Kumar, Suresh; Ranjan, Radha; Joshi, Prarthana.</strong> <em>Essentials of Research Methodology.</em> — RK Publications.<span class="year-badge">2024</span></li>
+      <li><strong>Osadchiy, Yu. M.; Kuznetsov, V. V.; Patkauskas, A.V.</strong> <em>Metody nauchnykh i eksperimental'nykh issledovaniy:</em> uchebnoe posobie <br>[Methods of scientific and experimental research]. — Moscow.<span class="year-badge">2023</span></li>
+      <li><strong>Ponomarev, I. F.; Polyakova, I. Ellona. </strong> <em>Methodology of scientific research</em> — Infra-Engineering.<span class="year-badge">2023</span></li>
+      <li><strong>Wellington, Jerry; Szczerbiński, Marcin.</strong> <em>Research Methods for the Social Sciences.</em> — Bloomsbury Academic.<span class="year-badge">2023</span></li>
+      <li><strong>Yadav, Yaduveer; Sharma, Pradeep; Dasani, Lavina.</strong> <em>Research Methodology.</em> — Kaav Books Publications.<span class="year-badge">2023</span></li>
+    </ol>
+  </div>
+</main>
+
+<footer>
+  © Certificate No. 18588 dated June 10, 2021, on the inclusion of information in the State Register of Rights to Objects Protected by Copyright.
+</footer>
+
+</body>
+</html>

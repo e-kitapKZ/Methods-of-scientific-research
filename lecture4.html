@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecture №4. Organization of research work in the Republic of Kazakhstan</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lectures.css">
+
+  <style>
+    body {
+      font-family: "Times New Roman", Times, serif;
+      background: #e8f5e9;
+      margin: 0;
+      color: #1b5e20;
+        user-select: none; /* запрет выделения текста */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+    }
+    main {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 10px;
+    }
+    .lecture-block {
+      background: #fff;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+      color: #1b5e20;
+    }
+    .lecture-block p {
+      line-height: 1.6;
+      margin-bottom: 15px;
+      color: #388e3c;
+      text-align: justify;
+    }
+    h2, h3 {
+      color: #2e7d32;
+      border-bottom: 2px solid #a5d6a7;
+      padding-bottom: 5px;
+      margin-top: 25px;
+    }
+    button {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      font-weight: 600;
+    }
+    button:hover {
+      background: #66bb6a;
+    }
+    .test-section {
+      display: none;
+      background: #fff;
+      border: 2px solid #81c784;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+    .test-question {
+      margin-bottom: 20px;
+    }
+    .test-question label {
+      display: block;
+      background: #c8e6c9;
+      margin: 6px 0;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .test-question label:hover { background: #a5d6a7; }
+    .test-question label.selected {
+      background: #81c784;
+      border: 2px solid #2e7d32;
+      font-weight: 600;
+    }
+    input[type="radio"] { display: none; }
+    .test-result {
+      margin-top: 15px;
+      font-weight: 600;
+    }
+    .next-btn {
+      display: none;
+      background: #2e7d32;
+      color: white;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 25px;
+      margin-top: 15px;
+      display: inline-block;
+    }
+    .footer {
+      background: #f7faf8;
+      text-align: center;
+      padding: 20px 0;
+      color: #555;
+      border-top: 1px solid #e0e0e0;
+      margin-top: 40px;
+    }
+    .navigation-controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    .nav-btn {
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+    }
+    .prev-btn {
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+    }
+    .next-btn-static {
+      background: #e0e0e0;
+      color: #757575;
+      pointer-events: none;
+    }
+    .scientific-method {
+            font-family: Arial, sans-serif;
+            /* Устанавливаем точную ширину контейнера, чтобы стабилизировать стрелку */
+            width: 400px; 
+            margin: 30px auto;
+            padding: 10px;
+            position: relative; 
+            /* Добавляем небольшой отступ справа, чтобы стрелка поместилась */
+            padding-right: 50px; 
+        }
+
+        /* Заголовок */
+        .title {
+            color: #000080; /* Темно-синий, как на изображении */
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        /* Общие стили для шагов */
+        .step {
+            background-color: #388e3c; /* Оранжево-коричневый цвет */
+            color: white;
+            padding: 15px 10px;
+            margin-bottom: 15px; 
+            border-radius: 5px; 
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+        }
+        
+        /* Фиксированный отступ для шага "Эксперимент", чтобы стрелка попадала в цель */
+        .step-3 {
+            margin-bottom: 15px;
+        }
+
+        .main-text {
+            font-size: 1.5em;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .sub-text {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        /* Стили для SVG (стрелки) */
+        .flow-arrow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 90%;
+            height: 50%;
+            pointer-events: none; /* Не мешаем кликать по блокам */
+            overflow: visible; 
+            /* Задаем область просмотра для корректной работы координат */
+            /* 450 - чуть больше ширины контейнера, 650 - полная высота */
+            viewBox="0 0 450 650"; 
+        }
+        .paragraph-indent {
+            /* Барлық абзацтарға 1.5em (шамамен 1.5 әріп ені) шегініс беру */
+            text-indent: 3em; 
+            margin-bottom: 1em; /* Абзацтар арасындағы бос орын */
+            text-align: justify; /* Мәтінді ені бойынша тегістеу (қосымша) */
+        }
+        /* ✅ 2. НАВИГАЦИЯ БАТЫРМАЛАРЫНЫҢ СТИЛДЕРІ */
+/* -------------------------------------------------------------------------------- */
+.navigation-controls {
+    max-width: 900px;
+    margin: 20px auto 40px;
+    display: flex; /* Батырмаларды бір қатарға қою */
+    justify-content: space-between; /* Батырмаларды екі жаққа айыру */
+    padding: 0 10px;
+}
+
+.nav-btn {
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+    min-width: 180px;
+}
+
+.prev-btn {
+    background: #4caf50; /* Жасыл реңк */
+    color: white;
+    border: 2px solid #388e3c;
+}
+
+.prev-btn:hover {
+    background: #66bb6a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.next-btn-static {
+    /* Әлі ашылмаған, бірақ бар келесі дәрістің батырмасы */
+    background: #e0e0e0; /* Сұр түс - жабық екенін білдіреді */
+    color: #757575;
+    border: 2px solid #bdbdbd;
+    cursor: not-allowed;
+    pointer-events: none; /* Басуға тыйым салу */
+    display: none; /* Бастапқыда жасыру */
+}
+.steps-container {
+            display: grid;
+            /* Сетка: 1-я колонка для номера, 2-я для текста */
+            grid-template-columns: auto 1fr;
+            grid-gap: 20px 20px; 
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        .step-card {
+            /* Блок текста занимает 2-ю колонку */
+            grid-column: 2 / 3; 
+            
+            background-color: #FFFFFF; /* Фон карточек: белый */
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            font-weight: 500;
+            /* Мягкая тень */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
+            position: relative;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            color: #1E1E1E; /* Текст в карточках */
+        }
+        
+        /* Стили для номера (который будет в первой колонке) */
+        .step-number {
+            /* Размещаем номер в 1-й колонке сетки */
+            grid-column: 1 / 2;
+            
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            text-align: center;
+            border-radius: 50%;
+            background-color: #2C7BE5; /* Главный акцент */
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            
+            /* Выравнивание номера вверху, чтобы линия выглядела правильно */
+            align-self: flex-start;
+            position: relative;
+        }
+
+        /* СОЕДИНИТЕЛЬНАЯ ЛИНИЯ (ВЕРТИКАЛЬНАЯ) */
+        .step-number::before {
+            content: '';
+            position: absolute;
+            /* Линия сверху */
+            top: -20px; 
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px; /* Толщина линии */
+            height: 20px; /* Высота линии до предыдущего номера */
+            background-color: #17A2B8; /* Доп. акцент: голубовато-бирюзовый */
+        }
+
+        /* Убираем линию над первым шагом */
+        .step-card:first-of-type .step-number::before {
+            content: none;
+        }
+
+        /* ======================================= */
+        /* Цветовые акценты (как в оригинальной схеме) */
+        /* ======================================= */
+
+        .yellow-block { border-left: 8px solid #FFDA47; }
+        .light-yellow-block { border-left: 8px solid #F8F49D; }
+        .light-green-block { border-left: 8px solid #92E898; }
+        .green-block { border-left: 8px solid #3CB371; }
+        .dark-blue-block { border-left: 8px solid #3867D6; }
+        .blue-block { border-left: 8px solid #5D9CEC; }
+        .teal-block { border-left: 8px solid #17A2B8; }
+        
+        /* Текст внутри карточек */
+        .text-content {
+            padding-left: 10px;
+        }
+.governance-card {
+            flex: 1;
+            background-color: var(--color-card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid var(--color-accent-main); /* Главный акцент */
+            box-shadow: 0 4px 8px rgba(44, 123, 229, 0.2);
+            text-align: center;
+        }
+        .governance-card h3 {
+            color: var(--color-accent-main);
+            margin-top: 0;
+            font-size: 1.3em;
+        }
+        /* === ФОНДАҒЫ АНИМАЦИЯ === */
+    .science-bg {
+        position: fixed;
+        top: 0;
+        width: 120px;
+        height: 100%;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        opacity: 0.15;
+        pointer-events: none;
+        z-index: 1;
+        animation: float 12s ease-in-out infinite;
+    }
+
+    .science-bg.left {
+        left: 100px;
+        width: 250px;
+        background-size: 250px;
+        background-image: url('any1.png');
+
+    }
+
+    .science-bg.right {
+        right: 100px;
+   width: 250px;
+        background-image: url('any2.png');
+        animation-delay: 0s;
+        background-size: 250px;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-25px); }
+    }
+
+
+    @keyframes starsMove {
+        from { background-position: 0 0; }
+        to { background-position: 1000px 1000px; }
+    }
+
+    /* === МОБИЛЬДІК АДАПТАЦИЯ === */
+    @media (max-width: 768px) {
+        .literature-container {
+            padding: 20px;
+        }
+
+        .literature-container li {
+            padding-right: 15px;
+            padding-left: 45px;
+            font-size: 0.9rem;
+        }
+
+        .year-badge {
+            position: static;
+            display: block;
+            margin-top: 5px;
+            width: fit-content;
+        }
+
+        .literature-container li::before {
+            left: 15px;
+        }
+
+        /* Мобильде фон анимациясын өшіреміз */
+        .science-bg, .stars {
+            display: none;
+        }
+    }
+/* Келесі дәріс батырмасы тесттен өткен соң пайда болады.
+   nextLectureBtn - бұл тек нәтиже блогының ішіндегі батырма, 
+   ол 2 секундтан кейін бет ауыстыру үшін қолданылады. */
+  </style>
+</head>
+<body>
+<div class="science-bg left"></div>
+<div class="science-bg right"></div>
+<header class="header">
+  <h1>Lecture №4. Organization of research work in the Republic of Kazakhstan</h1>
+</header>
+
+<nav class="menu">
+  <ul>
+    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+    <li><a href="lectures.html" class="active"><i class="fas fa-book-open"></i> Lectures</a></li>
+  </ul>
+</nav>
+
+
+    <main>
+        <section class="lecture-block">
+            <div class="research-flow-new">
+           <h2>The purpose is to get acquainted with the organization of scientific construction.</h2>
+            <p class="paragraph-indent">The Supreme Council of the Republic of Kazakhstan manages the development of scientific research in the country through the management of a special inter-industrial state committee in the inter-industrial functions of ensuring scientific and technological progress.</p>
+            <p class="paragraph-indent">
+               In the field of research of the State Committee of the Republic of Kazakhstan introduces public knowledge as much as possible in the full use of the scientific potential of the university for relevant solutions to the culture and agriculture of scientific and scientific-technical problems of the country. To this end, for the widespread use of scientific research draws attention to the fact that the teaching staff of the university, which is the main scientific core of the university. The implementation of research is considered in the individual plan of each teacher and they are provided by the state budget.
+            </p>
+            <p class="paragraph-indent">In order to ensure the high efficiency of scientific research in the university, for the development of research areas, research institutions - problem research laboratories are organized, in some cases, their own research institutions - research institutes are created. Special scientific and scientific-technical staff will be allocated for problem laboratories and research institutes.</p>
+            <p class="paragraph-indent">Fundamental and research topics are mastered at the departments, problem laboratories and research institutes. The main research is carried out by professors and teachers, and it is carried out in accordance with the required additional working time (over six hours), with additional payment on the basis of economic agreements with institutions and organizations of the Ministry of Industry and the department. For the implementation of the Economic Agreement of the Department, students and graduate students have the right to create a certain level of additional staff, depending on the situation of teaching and support staff. The university will create a management system for business research organizations, called the Research Sector (SRS), which monitors the accuracy of financial statements, the quality and timeliness of research. For this purpose, the accounting department (accounting) is organized in the SRS.</p>
+            <p class="paragraph-indent">In order to ensure the high efficiency of scientific research in the university, for the development of research areas, research institutions - problem research laboratories are organized, in some cases, their own research institutions - research institutes are created. Special scientific and scientific-technical staff will be allocated for problem laboratories and research institutes.</p>
+        
+
+           <div class="navigation-controls">
+            <a id="prevLectureStaticBtn" class="prev-btn prev-btn-static" href="lecture3.html">⬅️
+ Previous lecture</a>
+    <a id="nextLectureStaticBtn" class="nav-btn next-btn-static" href="#">Next lecture ➡️</a>
+</div>
+            <button id="startTestBtn">🧠 Start the test</button>
+            
+
+
+  </section>
+
+  <section class="test-section" id="testSection">
+    <h3>Test on Lecture 4</h3>
+
+    <form id="testForm">
+      <div class="test-question">
+          <p>1. The main purpose of organizing research work in the Republic of Kazakhstan</p>
+          <label><input type="radio" name="q1" value="1" onclick="handleOptionSelect(this)"> development of scientific potential and support for innovation </label>
+          <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> execution of foreign projects only </label>
+          <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> reduction of Education </label>
+          <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> conducting economic calculations </label>
+          <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> conduct an individual study only </label>
+        </div>
+        <div class="test-question">
+          <p>2. The main body coordinating Science in Kazakhstan at the state level</p>
+          <label><input type="radio" name="q2" value="1" onclick="handleOptionSelect(this)"> Ministry of Science and higher education of the Republic of Kazakhstan </label>
+          <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> Ministry of ecology of the Republic of Kazakhstan </label>
+          <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> Ministry of health of the Republic of Kazakhstan </label>
+          <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> Ministry of internal affairs of the Republic of Kazakhstan </label>
+          <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> Ministry of energy of the Republic of Kazakhstan </label>
+        </div>
+        <div class="test-question">
+          <p>3. The main source of funding for Scientific Research</p>
+          <label><input type="radio" name="q3" value="1" onclick="handleOptionSelect(this)"> state budget and grant programs </label>
+          <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> private investment only </label>
+          <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> foreign loan </label>
+          <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> social projects </label>
+          <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> sponsorship </label>
+        </div>
+        <div class="test-question">
+          <p>4. Main function of research institutes</p>
+          <label><input type="radio" name="q4" value="1" onclick="handleOptionSelect(this)"> implementation of research projects and production of new knowledge </label>
+          <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> perform administrative activities only </label>
+          <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> conduct commercial activitiesу </label>
+          <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> control of the educational process </label>
+          <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> organization of cultural events </label>
+        </div>
+        <div class="test-question">
+          <p>5. Basic Law in the field of Science in the Republic of KazakhstanҚ</p>
+          <label><input type="radio" name="q5" value="1" onclick="handleOptionSelect(this)"> the law of the Republic of Kazakhstan "on Science" </label>
+          <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> law "on education" </label>
+          <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> the law" on innovation" </label>
+          <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> law" on public service" </label>
+          <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> the law" on Informatization" </label>
+        </div>
+        <div class="test-question">
+          <p>6. Main directions of research work</p>
+          <label><input type="radio" name="q6" value="1" onclick="handleOptionSelect(this)"> fundamental, applied and experimental research </label>
+          <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> social Research only </label>
+          <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> technical Research onlyр </label>
+          <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> foreign programs only </label>
+          <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> statistical reports only </label>
+        </div>
+        <div class="test-question">
+          <p>7. The role of national scientific councils in the Republic of Kazakhstan</p>
+          <label><input type="radio" name="q7" value="1" onclick="handleOptionSelect(this)"> submission of research projects for examination and financing </label>
+          <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> accreditation of universities </label>
+          <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> organization of library activities </label>
+          <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> conducting a Social Survey </label>
+          <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> approval of training programs </label>
+        </div>
+        <div class="test-question">
+          <p>8. How is the competition of scientific projects held</p>
+          <label><input type="radio" name="q8" value="1" onclick="handleOptionSelect(this)"> by accepting an application on the basis of an open competition </label>
+          <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> only to invited organizations </label>
+          <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> closed format </label>
+          <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> only through ministries </label>
+          <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> without foreign experts </label>
+        </div>
+        <div class="test-question">
+          <p>9. One of the main tasks of scientific organizations</p>
+          <label><input type="radio" name="q9" value="1" onclick="handleOptionSelect(this)"> application of research results in practice </label>
+          <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> write a report only </label>
+          <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> conference only </label>
+          <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> collecting literature </label>
+          <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> conducting the Test </label>
+        </div>
+        <div class="test-question">
+          <p>10. Criteria for evaluating the results of scientific research work</p>
+          <label><input type="radio" name="q10" value="1" onclick="handleOptionSelect(this)"> relevance, innovation, practical significance, number of publications </label>
+          <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> document volume </label>
+          <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> number of pages </label>
+          <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> financing amount </label>
+          <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> number of authors </label>
+        </div>
+
+      <button type="submit">✅ Submit</button>
+    </form>
+
+    <div class="test-result" id="testResult"></div>
+   
+  </section>
+</main>
+
+<footer class="footer">
+  <p>© Certificate No. 18588 dated June 10, 2021, on the inclusion of information in the State Register of Rights to Objects Protected by Copyright.</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const startBtn = document.getElementById("startTestBtn");
+  const testSection = document.getElementById("testSection");
+  const testForm = document.getElementById("testForm");
+  const testResult = document.getElementById("testResult");
+  const nextLectureBtn = document.getElementById("nextLectureBtn"); // ішкі "Келесі дәріс" (тест нәтижесінде көрсетілетін)
+  const nextLectureStaticBtn = document.getElementById("nextLectureStaticBtn"); // жоғарғы навигациядағы батырма
+
+  const lectureMatch = window.location.pathname.match(/lecture(\d+)\.html$/);
+  const currentLectureNumber = lectureMatch ? parseInt(lectureMatch[1], 10) : 1;
+  const nextLectureNum = currentLectureNumber + 1;
+
+  // --- Утилиталар: батырмаларды белсендіріп қою ---
+  function enableNextButtons() {
+    // ішкі батырға сілтеме қойып көрсетеміз
+    if (nextLectureBtn) {
+      nextLectureBtn.href = `lecture${nextLectureNum}.html`;
+      nextLectureBtn.style.display = "inline-block";
+      nextLectureBtn.style.pointerEvents = "auto";
+    }
+
+    // жоғарғы навигациядағы батырма
+    if (nextLectureStaticBtn) {
+      nextLectureStaticBtn.style.display = "inline-block";
+      nextLectureStaticBtn.classList.remove("next-btn-static");
+      nextLectureStaticBtn.classList.add("prev-btn");
+      nextLectureStaticBtn.href = `lecture${nextLectureNum}.html`;
+      nextLectureStaticBtn.style.pointerEvents = "auto";
+      nextLectureStaticBtn.textContent = "➡️ Next lecture";
+    }
+  }
+
+  function hideNextStatic() {
+    if (nextLectureStaticBtn) nextLectureStaticBtn.style.display = "none";
+  }
+
+  // Іске қосылғанда: егер localStorage-те келесі дәріс ашылған болса, батырманы белсендір
+  const unlocked = Number(localStorage.getItem("unlockedLectures")) || 1;
+  if (unlocked >= nextLectureNum) {
+    enableNextButtons();
+  } else {
+    hideNextStatic();
+  }
+
+  // --- Тест логикасы (қарапайым) ---
+  startBtn && startBtn.addEventListener("click", () => {
+    testSection.style.display = "block";
+    startBtn.style.display = "none";
+  });
+
+  // жауапты визуалды ерекшелеп қою
+  document.querySelectorAll("input[type='radio']").forEach(radio => {
+    radio.addEventListener("change", () => {
+      const group = document.querySelectorAll(`input[name='${radio.name}']`);
+      group.forEach(r => r.parentElement.classList.remove("selected"));
+      radio.parentElement.classList.add("selected");
+    });
+  });
+
+  // submit өңдеуші: нәтиже есептеліп, қажет болса батырма белсенеді
+  testForm && testForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const qDivs = Array.from(document.querySelectorAll(".test-question"));
+    const totalQuestions = qDivs.length;
+    let answeredAll = true;
+    let score = 0;
+
+    qDivs.forEach((q, idx) => {
+      const sel = q.querySelector(`input[name="q${idx+1}"]:checked`);
+      if (!sel) answeredAll = false;
+      else if (sel.value === "1") score++;
+    });
+
+    if (!answeredAll) {
+      testResult.innerHTML = "⚠️ Please answer all the questions.";
+      return;
+    }
+
+    const percent = Math.round((score / totalQuestions) * 100);
+
+    if (percent >= 50) {
+      // сақтаймыз және батырманы белсендрейміз
+      let unlockedLectures = Number(localStorage.getItem("unlockedLectures")) || 1;
+      if (unlockedLectures < nextLectureNum) {
+        unlockedLectures = nextLectureNum;
+        localStorage.setItem("unlockedLectures", String(unlockedLectures));
+      }
+
+      // егер lectures.js арқылы қосымша логика керек болса — шақырамыз
+      if (typeof window.unlockNextLecture === "function") {
+        try { window.unlockNextLecture(currentLectureNumber); } catch(e){ console.warn(e); }
+      }
+
+      // батырмаларды белсендер
+      enableNextButtons();
+
+      // хабар және автоматты маршрут
+      testResult.innerHTML = `🎉 Congratulations! Result: ${percent}% — The next lecture has been unlocked. Redirecting to the page in 2 seconds...`;
+      setTimeout(() => {
+        // сенімді түрде lectures.html-ге өтеміз
+        window.location.assign("lectures.html");
+      }, 2000);
+
+    } else {
+      // нәтиже нашар — көрсетеміз және "Қайта тапсыру" батырмасын шығарамыз
+      testResult.innerHTML = `😕 Result: ${percent}%. Please try again.`;
+      const retry = document.createElement("button");
+      retry.textContent = "🔁 Retake";
+      retry.style.marginTop = "10px";
+      retry.onclick = () => {
+        testForm.reset();
+        testResult.innerHTML = "";
+        document.querySelectorAll(".selected").forEach(s => s.classList.remove("selected"));
+      };
+      testResult.appendChild(document.createElement("br"));
+      testResult.appendChild(retry);
+    }
+  });
+
+  // Қате диагностикасы — егер батырма көрінеді, бірақ басылмай жатса, console-қа жазып береді
+  if (nextLectureStaticBtn) {
+    nextLectureStaticBtn.addEventListener("click", (ev) => {
+      if (!nextLectureStaticBtn.href || nextLectureStaticBtn.href.endsWith("#")) {
+        console.warn("nextLectureStaticBtn clicked but no valid href set. unlockedLectures:", localStorage.getItem("unlockedLectures"));
+      }
+    });
+  }
+});
+// 🌀 Варианттарды араластыру (әр жүктеген сайын реттілігі өзгереді)
+document.querySelectorAll(".test-question").forEach(div => {
+  // барлық label-дарды жинаймыз
+  const labels = Array.from(div.querySelectorAll("label"));
+  if (labels.length > 1) {
+    // Fisher–Yates араластыру алгоритмі
+    for (let i = labels.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [labels[i], labels[j]] = [labels[j], labels[i]];
+    }
+    // бұрынғы label-дарды өшіріп, жаңа реттілікпен қайта қосамыз
+    labels.forEach(label => div.appendChild(label));
+  }
+});
+
+</script>
+
+
+
+
+</body>
+</html>

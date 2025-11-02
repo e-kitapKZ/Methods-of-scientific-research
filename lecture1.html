@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecture №1. Classification of science. Stages of development and classification of research work</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lectures.css">
+
+  <style>
+    body {
+      font-family: "Times New Roman", Times, serif;
+
+      background: #e8f5e9;
+      margin: 0;
+      color: #1b5e20;
+        user-select: none; /* запрет выделения текста */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+    }
+    main {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 10px;
+    }
+    .lecture-block {
+      background: #fff;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+      color: #1b5e20;
+    }
+    .lecture-block p {
+      line-height: 1.6;
+      margin-bottom: 15px;
+      color: #388e3c;
+      text-align: justify;
+    }
+    h2, h3 {
+      color: #2e7d32;
+      border-bottom: 2px solid #a5d6a7;
+      padding-bottom: 5px;
+      margin-top: 25px;
+    }
+    button {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      font-weight: 600;
+    }
+    button:hover {
+      background: #66bb6a;
+    }
+    .test-section {
+      display: none;
+      background: #fff;
+      border: 2px solid #81c784;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+    .test-question {
+      margin-bottom: 20px;
+    }
+    .test-question label {
+      display: block;
+      background: #c8e6c9;
+      margin: 6px 0;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .test-question label:hover { background: #a5d6a7; }
+    .test-question label.selected {
+      background: #81c784;
+      border: 2px solid #2e7d32;
+      font-weight: 600;
+    }
+    input[type="radio"] { display: none; }
+    .test-result {
+      margin-top: 15px;
+      font-weight: 600;
+    }
+    .next-btn {
+      display: none;
+      background: #2e7d32;
+      color: white;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 25px;
+      margin-top: 15px;
+      display: inline-block;
+    }
+    .footer {
+      background: #f7faf8;
+      text-align: center;
+      padding: 20px 0;
+      color: #555;
+      border-top: 1px solid #e0e0e0;
+      margin-top: 40px;
+    }
+    .navigation-controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    .nav-btn {
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+    }
+    .prev-btn {
+      background: #4caf50;
+      color: white;
+    }
+    .next-btn-static {
+      background: #e0e0e0;
+      color: #757575;
+      pointer-events: none;
+    }
+    .scientific-method {
+            font-family: Arial, sans-serif;
+            /* Устанавливаем точную ширину контейнера, чтобы стабилизировать стрелку */
+            width: 400px; 
+            margin: 30px auto;
+            padding: 10px;
+            position: relative; 
+            /* Добавляем небольшой отступ справа, чтобы стрелка поместилась */
+            padding-right: 50px; 
+        }
+
+        /* Заголовок */
+        .title {
+            color: #000080; /* Темно-синий, как на изображении */
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        /* Общие стили для шагов */
+        .step {
+            background-color: #388e3c; /* Оранжево-коричневый цвет */
+            color: white;
+            padding: 15px 10px;
+            margin-bottom: 15px; 
+            border-radius: 5px; 
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+        }
+        
+        /* Фиксированный отступ для шага "Эксперимент", чтобы стрелка попадала в цель */
+        .step-3 {
+            margin-bottom: 15px;
+        }
+
+        .main-text {
+            font-size: 1.5em;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .sub-text {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        /* Стили для SVG (стрелки) */
+        .flow-arrow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 90%;
+            height: 50%;
+            pointer-events: none; /* Не мешаем кликать по блокам */
+            overflow: visible; 
+            /* Задаем область просмотра для корректной работы координат */
+            /* 450 - чуть больше ширины контейнера, 650 - полная высота */
+            viewBox="0 0 450 650"; 
+        }
+        .paragraph-indent {
+            /* Барлық абзацтарға 1.5em (шамамен 1.5 әріп ені) шегініс беру */
+            text-indent: 3em; 
+            margin-bottom: 1em; /* Абзацтар арасындағы бос орын */
+            text-align: justify; /* Мәтінді ені бойынша тегістеу (қосымша) */
+        }
+        /* ✅ 2. НАВИГАЦИЯ БАТЫРМАЛАРЫНЫҢ СТИЛДЕРІ */
+/* -------------------------------------------------------------------------------- */
+.navigation-controls {
+    max-width: 900px;
+    margin: 20px auto 40px;
+    display: flex; /* Батырмаларды бір қатарға қою */
+    justify-content: space-between; /* Батырмаларды екі жаққа айыру */
+    padding: 0 10px;
+}
+
+.nav-btn {
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+    min-width: 180px;
+}
+
+.prev-btn {
+    background: #4caf50; /* Жасыл реңк */
+    color: white;
+    border: 2px solid #388e3c;
+}
+
+.prev-btn:hover {
+    background: #66bb6a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.next-btn-static {
+    /* Әлі ашылмаған, бірақ бар келесі дәрістің батырмасы */
+    background: #e0e0e0; /* Сұр түс - жабық екенін білдіреді */
+    color: #757575;
+    border: 2px solid #bdbdbd;
+    cursor: not-allowed;
+    pointer-events: none; /* Басуға тыйым салу */
+    display: none; /* Бастапқыда жасыру */
+}
+.steps-container {
+            display: grid;
+            /* Сетка: 1-я колонка для номера, 2-я для текста */
+            grid-template-columns: auto 1fr;
+            grid-gap: 20px 20px; 
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        .step-card {
+            /* Блок текста занимает 2-ю колонку */
+            grid-column: 2 / 3; 
+            
+            background-color: #FFFFFF; /* Фон карточек: белый */
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            font-weight: 500;
+            /* Мягкая тень */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
+            position: relative;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            color: #1E1E1E; /* Текст в карточках */
+        }
+        
+        /* Стили для номера (который будет в первой колонке) */
+        .step-number {
+            /* Размещаем номер в 1-й колонке сетки */
+            grid-column: 1 / 2;
+            
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            text-align: center;
+            border-radius: 50%;
+            background-color: #2C7BE5; /* Главный акцент */
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            
+            /* Выравнивание номера вверху, чтобы линия выглядела правильно */
+            align-self: flex-start;
+            position: relative;
+        }
+
+        /* СОЕДИНИТЕЛЬНАЯ ЛИНИЯ (ВЕРТИКАЛЬНАЯ) */
+        .step-number::before {
+            content: '';
+            position: absolute;
+            /* Линия сверху */
+            top: -20px; 
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px; /* Толщина линии */
+            height: 20px; /* Высота линии до предыдущего номера */
+            background-color: #17A2B8; /* Доп. акцент: голубовато-бирюзовый */
+        }
+
+        /* Убираем линию над первым шагом */
+        .step-card:first-of-type .step-number::before {
+            content: none;
+        }
+
+        /* ======================================= */
+        /* Цветовые акценты (как в оригинальной схеме) */
+        /* ======================================= */
+
+        .yellow-block { border-left: 8px solid #FFDA47; }
+        .light-yellow-block { border-left: 8px solid #F8F49D; }
+        .light-green-block { border-left: 8px solid #92E898; }
+        .green-block { border-left: 8px solid #3CB371; }
+        .dark-blue-block { border-left: 8px solid #3867D6; }
+        .blue-block { border-left: 8px solid #5D9CEC; }
+        .teal-block { border-left: 8px solid #17A2B8; }
+        
+        /* Текст внутри карточек */
+        .text-content {
+            padding-left: 10px;
+        }
+/* === ФОНДАҒЫ АНИМАЦИЯ === */
+    .science-bg {
+        position: fixed;
+        top: 0;
+        width: 120px;
+        height: 100%;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        opacity: 0.15;
+        pointer-events: none;
+        z-index: 1;
+        animation: float 12s ease-in-out infinite;
+    }
+
+    .science-bg.left {
+        left: 100px;
+        width: 250px;
+        background-size: 250px;
+        background-image: url('any1.png');
+
+    }
+
+    .science-bg.right {
+        right: 100px;
+   width: 250px;
+        background-image: url('any2.png');
+        animation-delay: 0s;
+        background-size: 250px;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-25px); }
+    }
+
+
+    @keyframes starsMove {
+        from { background-position: 0 0; }
+        to { background-position: 1000px 1000px; }
+    }
+
+    /* === МОБИЛЬДІК АДАПТАЦИЯ === */
+    @media (max-width: 768px) {
+        .literature-container {
+            padding: 20px;
+        }
+
+        .literature-container li {
+            padding-right: 15px;
+            padding-left: 45px;
+            font-size: 0.9rem;
+        }
+
+        .year-badge {
+            position: static;
+            display: block;
+            margin-top: 5px;
+            width: fit-content;
+        }
+
+        .literature-container li::before {
+            left: 15px;
+        }
+
+        /* Мобильде фон анимациясын өшіреміз */
+        .science-bg, .stars {
+            display: none;
+        }
+    }
+/* Келесі дәріс батырмасы тесттен өткен соң пайда болады.
+   nextLectureBtn - бұл тек нәтиже блогының ішіндегі батырма, 
+   ол 2 секундтан кейін бет ауыстыру үшін қолданылады. */
+  </style>
+</head>
+<body>
+<div class="science-bg left"></div>
+<div class="science-bg right"></div>
+<header class="header">
+  <h1>Lecture №1. Classification of science. Stages of development and classification of research work</h1>
+</header>
+
+<nav class="menu">
+  <ul>
+    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+    <li><a href="lectures.html" class="active"><i class="fas fa-book-open"></i> Lectures</a></li>
+  </ul>
+</nav>
+
+
+    <main>
+        <section class="lecture-block">
+            <div class="research-flow-new">
+<img src="internet.png" height="500px;">
+
+    
+<h2><b>The purpose of the lecture is to </b>acquaint with the stages of development and classification of research work..</h2>
+            <p class="paragraph-indent">
+                <strong>Science</strong> is the <b>highest form of knowledge</b> that allows a person to form an <b>objective knowledge of nature and society</b>, one of the areas of his practical activity. In the course of the development of human society, science has become an important social institution and a direct productive force of that society. The <b>main purpose of science</b> is to <b>predict, explain and systematically describe</b> the phenomena and processes of existence, which are revealed on the basis of the laws of science. Science dates back to the <b>earliest times of human society</b>, when human cognitive and industrial needs were inseparable. In the ancient East (Egypt, India, China) formed the first signs of knowledge, which formed the basis of future science. Mythology as a prerequisite for science can be called. It was the first attempt to create a holistic, holistic, comprehensive cognitive system of the environment. However, due to its religious-anthropomorphic nature, this form of knowledge was far from true science. The formation of science required the testing and destruction of the mythological system. Other social conditions for the formation of science: a high level of social relations and industrial development (the ability of individuals to engage in science through the division of mental and physical labor), as well as a rich and vibrant environment that allows people to freely perceive different peoples and cultures. It was necessary to have a multicultural tradition. Such a situation arose in ancient Greece in the first century BC (Thales, Democritus, etc.), there was a theoretical system as opposed to mythology, which explains the existence of a natural origin. Separated from mythology, theoretical natural-philosophical knowledge syncretically combined science and philosophy in the cognitive direction. But it was a real theoretical knowledge, its objectivity, logical reasoning came to the fore. Science, developed in ancient Greece (Aristotle, etc.), reveals the laws of society and nature and plays a great role in the history of culture; they have introduced the practice of cognitive activity into the former system of abstract concepts that represent the worldview as a whole, make it a tradition to constantly search for objective, natural laws of the worldview, a special way of science forms the basis of proof. During this period, some areas of knowledge began to emerge from natural philosophy. In the Hellenistic period of ancient Greek science, geometry (Eucid), mechanics (Archimedes), astronomy (Ptolemy) were divided into separate branches of science.
+            </p>
+            <p class="paragraph-indent">In the Middle Ages, scientists from the East, Arab countries and Central Asia (al-Farabi, Abu Ali ibn Sina, Ibn Rushd, etc.) made a significant contribution to the development of science. They not only preserved the scientific achievements of ancient Greece, but also supplemented and developed it in many areas. Al-Farabi recognized the East as the "second teacher" after Aristotle. Philosophy in the Middle Ages in the Arab world and other regions where Islam spread.</p>
+            <p class="paragraph-indent">Science has become an independent factor of spiritual life and the mainstay of worldview. (Leonardo da Vinci, N. Copernicus). Science has also broadened the horizons of human knowledge through the study of natural phenomena.</p>
+            <p class="paragraph-indent">The rapid development of science, the growing role of science in the formation of a new image of the world, the choice of science as a high cultural value in the new era and the formation of trends in science. Changes in the field of recognition of the phenomena of public life, the search for the "natural origin" of religion, law, morality, etc. Reflected in the search for concepts of "human nature" (B. Spinoza, T. Hobbes, J. Locke, etc.). Science, which spreads the "light of the mind", was perceived as an antithesis to the shortcomings of real social life.</p>
+            <p class="paragraph-indent">Based on the results obtained in other areas of science, the task was set to generalize them comprehensively and deeply. Discovery of the law of conservation and circulation of energy (R. Mayer, J. Joule, G. Helmholtz). The formulation of the cell theory (T. Schwan, M. Schleiden) showed the homogeneous structure of all living organisms. The theory of evolution in biology (Charles Darwin) introduced the idea of development into natural science. The periodic table of elements (DI Mendeleev) showed the internal unity of all known types of matter.</p>
+            <p class="paragraph-indent">The activity of science aimed at revealing its laws is interpretation and prediction. Science begins and ends with facts, but these two facts are not the same thing, the original data is "complicated" by the theoretical content, and the concluding factborn from experience is the result of theoretical conclusions (discovery of laws).</p>
+            <p class="paragraph-indent">There is <b>no direct path from data to law</b>, and from it to scientific theory. Hypothesis as a form of theoretical knowledge is crucial in revealing the law of science. To present a hypothesis: a certain amount of minimum data (at least one classical fact); certain stages of formation of the concept of matter (phenomenon); there must be a problematic situation that characterizes the contradiction between the fact and the existing theory. The role of the subject in the recognition of the formation of modern laws of science is growing (for example: relativity theorem, quantum mechanics). It is important to analyze the basics of the laws of science. Leaving this initial basis, passing through a series of intermediate chains and continuing by solving objective contradictions, the complex chain undergoes change and becomes a developed theory (for example, the beginning of the theory of relativity was the principle of relativity). The search for the discovery of the law requires a distraction from the second-order properties and connections of the object under study, ignoring it, in other words, it should be considered in a "pure" state. Abstraction in science should not be understood as a subjective approach. Its role in science is determined by its contribution to the study of reality. And science as a social institution is a new quality productive force that develops as a result of the division of labor. Science has created a new mechanism for improving the labor process. The role of science in production is reflected in the form of new machines and technologies. The replacement of human power by the forces of nature led to the first industrial revolution. On the contrary, <b>machine building</b> has opened the way for the rapid development of science. Thus, in the 19th century in the world of technology, the same scientific discoveries (theory of machines and mechanisms, materials, resistance, etc.) were discovered. The second industrial revolution was associated with the birth of cybernetics, the emergence of new industrial automata.</p>
+            <p class="paragraph-indent"><b>Modern science</b> is not interested in energy as a productive force, and even its saving, on the contrary, the <b>processing of information</b>, on the basis of which the achievement of production format has come to the fore. Not only is man excluded directly from the production process, he has begun to work with information models, creating a completely new world of technical quality. Automation of management and planning is the main feature of the modern scientific and technological revolution. The <b>natural and technical sciences</b> are converging with the social sciences accordingly.</p>
+            
+
+           <div class="navigation-controls">
+    <a id="nextLectureStaticBtn" class="nav-btn next-btn-static" href="#">Next lecture ➡️</a>
+</div>
+            <button id="startTestBtn">🧠 Start the test</button>
+            
+
+
+  </section>
+
+  <section class="test-section" id="testSection">
+    <h3>Test on Lecture 1</h3>
+
+    <form id="testForm">
+      <div class="test-question">
+                    <p>1. The main goal of Science:</p>
+                    <label><input type="radio" name="q1" value="1" onclick="handleOptionSelect(this)"> obtaining new knowledge and interpreting objective reality </label>
+                    <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> conducting practical work </label>
+                    <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> storage of experimental results </label>
+                    <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> execution of application reports </label>
+                </div>
+                <div class="test-question">
+                    <p>2. Main types of Science:</p>
+                    <label><input type="radio" name="q2" value="1" onclick="handleOptionSelect(this)"> natural Science, Technical, social and humanitarian </label>
+                    <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> office management and management </label>
+                    <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> language and culture </label>
+                    <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> Law and policy </label>
+                </div>
+                <div class="test-question">
+                    <p>3. The stages of development of scientific research work are indicated in the correct order:</p>
+                    <label><input type="radio" name="q3" value="1" onclick="handleOptionSelect(this)"> setting the problem → creating a hypothesis → experiment → analysis of the results → conclusion </label>
+                    <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> experiment → hypothesis → problem setting → conclusion </label>
+                    <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> Conclusion → Result → Hypothesis → Verification </label>
+                    <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> setting the problem → conclusion → experiment → hypothesis </label>
+                </div>
+                <div class="test-question">
+                    <p>4. What does the classification of Science mean?</p>
+                    <label><input type="radio" name="q4" value="1" onclick="handleOptionSelect(this)"> grouping the branches of science according to their content and object of study </label>
+                    <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> determining the biographies of scientists </label>
+                    <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> creation of an experimental base </label>
+                    <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> systematization of lectures </label>
+                </div>
+                <div class="test-question">
+                    <p>5. What features are characterized by the type of theoretical research?</p>
+                    <label><input type="radio" name="q5" value="1" onclick="handleOptionSelect(this)"> explain phenomena through the creation of models and theories </label>
+                    <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> conducting experiments and measuring </label>
+                    <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> direct work with specific objects </label>
+                    <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> application of the survey and testing </label>
+                </div>
+                <div class="test-question">
+                    <p>6. Purpose of Applied Research work:</p>
+                    <label><input type="radio" name="q6" value="1" onclick="handleOptionSelect(this)"> use of theoretical knowledge in practice </label>
+                    <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> create a new theory </label>
+                    <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> explanation of the phenomenon </label>
+                    <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> creation of a Scientific School </label>
+                </div>
+                <div class="test-question">
+                    <p>7. Final stage of the stages of scientific research:</p>
+                    <label><input type="radio" name="q7" value="1" onclick="handleOptionSelect(this)"> draw conclusions and publish the results </label>
+                    <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> data collection </label>
+                    <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> conducting the analysis </label>
+                    <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> propose a hypothesis </label>
+                </div>
+                <div class="test-question">
+                    <p>8. The hallmark of Science:</p>
+                    <label><input type="radio" name="q8" value="1" onclick="handleOptionSelect(this)"> objectivity and validity </label>
+                    <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> cognitive interest </label>
+                    <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> social reputation </label>
+                    <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> practical experience </label>
+                </div>
+                <div class="test-question">
+                    <p>9. Empirical research methods include:</p>
+                    <label><input type="radio" name="q9" value="1" onclick="handleOptionSelect(this)"> control, experiment, measurement </label>
+                    <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> analysis and synthesis </label>
+                    <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> modeling and theoretical reasoning </label>
+                    <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> abstraction and deduction </label>
+                </div>
+                <div class="test-question">
+                    <p>10. In what form is the result of research work given?</p>
+                    <label><input type="radio" name="q10" value="1" onclick="handleOptionSelect(this)"> in the form of a report, Report, article, dissertation </label>
+                    <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> in the form of conversation and discussion </label>
+                    <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> in the form of an exhibition </label>
+                    <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> in the form of tests and questionnaires </label>
+                </div>
+
+      <button type="submit">✅ Submit </button>
+    </form>
+
+    <div class="test-result" id="testResult"></div>
+   
+  </section>
+</main>
+
+<footer class="footer">
+  <p>© Certificate No. 18588 dated June 10, 2021, on the inclusion of information in the State Register of Rights to Objects Protected by Copyright.</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const startBtn = document.getElementById("startTestBtn");
+  const testSection = document.getElementById("testSection");
+  const testForm = document.getElementById("testForm");
+  const testResult = document.getElementById("testResult");
+  const nextLectureBtn = document.getElementById("nextLectureBtn"); // ішкі "Келесі дәріс" (тест нәтижесінде көрсетілетін)
+  const nextLectureStaticBtn = document.getElementById("nextLectureStaticBtn"); // жоғарғы навигациядағы батырма
+
+  const lectureMatch = window.location.pathname.match(/lecture(\d+)\.html$/);
+  const currentLectureNumber = lectureMatch ? parseInt(lectureMatch[1], 10) : 1;
+  const nextLectureNum = currentLectureNumber + 1;
+
+  // --- Утилиталар: батырмаларды белсендіріп қою ---
+  function enableNextButtons() {
+    // ішкі батырға сілтеме қойып көрсетеміз
+    if (nextLectureBtn) {
+      nextLectureBtn.href = `lecture${nextLectureNum}.html`;
+      nextLectureBtn.style.display = "inline-block";
+      nextLectureBtn.style.pointerEvents = "auto";
+    }
+
+    // жоғарғы навигациядағы батырма
+    if (nextLectureStaticBtn) {
+      nextLectureStaticBtn.style.display = "inline-block";
+      nextLectureStaticBtn.classList.remove("next-btn-static");
+      nextLectureStaticBtn.classList.add("prev-btn");
+      nextLectureStaticBtn.href = `lecture${nextLectureNum}.html`;
+      nextLectureStaticBtn.style.pointerEvents = "auto";
+      nextLectureStaticBtn.textContent = "➡️ Next lecture";
+    }
+  }
+
+  function hideNextStatic() {
+    if (nextLectureStaticBtn) nextLectureStaticBtn.style.display = "none";
+  }
+
+  // Іске қосылғанда: егер localStorage-те келесі дәріс ашылған болса, батырманы белсендір
+  const unlocked = Number(localStorage.getItem("unlockedLectures")) || 1;
+  if (unlocked >= nextLectureNum) {
+    enableNextButtons();
+  } else {
+    hideNextStatic();
+  }
+
+  // --- Тест логикасы (қарапайым) ---
+  startBtn && startBtn.addEventListener("click", () => {
+    testSection.style.display = "block";
+    startBtn.style.display = "none";
+  });
+
+  // жауапты визуалды ерекшелеп қою
+  document.querySelectorAll("input[type='radio']").forEach(radio => {
+    radio.addEventListener("change", () => {
+      const group = document.querySelectorAll(`input[name='${radio.name}']`);
+      group.forEach(r => r.parentElement.classList.remove("selected"));
+      radio.parentElement.classList.add("selected");
+    });
+  });
+
+  // submit өңдеуші: нәтиже есептеліп, қажет болса батырма белсенеді
+  testForm && testForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const qDivs = Array.from(document.querySelectorAll(".test-question"));
+    const totalQuestions = qDivs.length;
+    let answeredAll = true;
+    let score = 0;
+
+    qDivs.forEach((q, idx) => {
+      const sel = q.querySelector(`input[name="q${idx+1}"]:checked`);
+      if (!sel) answeredAll = false;
+      else if (sel.value === "1") score++;
+    });
+
+    if (!answeredAll) {
+      testResult.innerHTML = "⚠️ Please answer all the questions.";
+      return;
+    }
+
+    const percent = Math.round((score / totalQuestions) * 100);
+
+    if (percent >= 50) {
+      // сақтаймыз және батырманы белсендрейміз
+      let unlockedLectures = Number(localStorage.getItem("unlockedLectures")) || 1;
+      if (unlockedLectures < nextLectureNum) {
+        unlockedLectures = nextLectureNum;
+        localStorage.setItem("unlockedLectures", String(unlockedLectures));
+      }
+
+      // егер lectures.js арқылы қосымша логика керек болса — шақырамыз
+      if (typeof window.unlockNextLecture === "function") {
+        try { window.unlockNextLecture(currentLectureNumber); } catch(e){ console.warn(e); }
+      }
+
+      // батырмаларды белсендер
+      enableNextButtons();
+
+      // хабар және автоматты маршрут
+      testResult.innerHTML = `🎉 Congratulations! Result: ${percent}% — The next lecture has been unlocked. Redirecting to the page in 2 seconds...`;
+      setTimeout(() => {
+        // сенімді түрде lectures.html-ге өтеміз
+        window.location.assign("lectures.html");
+      }, 2000);
+
+    } else {
+      // нәтиже нашар — көрсетеміз және "Қайта тапсыру" батырмасын шығарамыз
+      testResult.innerHTML = `😕 Result: ${percent}%. Please try again.`;
+      const retry = document.createElement("button");
+      retry.textContent = "🔁 Retake";
+      retry.style.marginTop = "10px";
+      retry.onclick = () => {
+        testForm.reset();
+        testResult.innerHTML = "";
+        document.querySelectorAll(".selected").forEach(s => s.classList.remove("selected"));
+      };
+      testResult.appendChild(document.createElement("br"));
+      testResult.appendChild(retry);
+    }
+  });
+
+  // Қате диагностикасы — егер батырма көрінеді, бірақ басылмай жатса, console-қа жазып береді
+  if (nextLectureStaticBtn) {
+    nextLectureStaticBtn.addEventListener("click", (ev) => {
+      if (!nextLectureStaticBtn.href || nextLectureStaticBtn.href.endsWith("#")) {
+        console.warn("nextLectureStaticBtn clicked but no valid href set. unlockedLectures:", localStorage.getItem("unlockedLectures"));
+      }
+    });
+  }
+});
+// 🌀 Варианттарды араластыру (әр жүктеген сайын реттілігі өзгереді)
+document.querySelectorAll(".test-question").forEach(div => {
+  // барлық label-дарды жинаймыз
+  const labels = Array.from(div.querySelectorAll("label"));
+  if (labels.length > 1) {
+    // Fisher–Yates араластыру алгоритмі
+    for (let i = labels.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [labels[i], labels[j]] = [labels[j], labels[i]];
+    }
+    // бұрынғы label-дарды өшіріп, жаңа реттілікпен қайта қосамыз
+    labels.forEach(label => div.appendChild(label));
+  }
+});
+
+</script>
+
+
+
+
+</body>
+</html>

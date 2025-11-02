@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecture №9. Preparation of the results</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lectures.css">
+
+  <style>
+    body {
+      font-family: "Times New Roman", Times, serif;
+      background: #e8f5e9;
+      margin: 0;
+      color: #1b5e20;
+      user-select: none; /* запрет выделения текста */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+    }
+    main {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 10px;
+    }
+    .lecture-block {
+      background: #fff;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+      color: #1b5e20;
+    }
+    .lecture-block p {
+      line-height: 1.6;
+      margin-bottom: 15px;
+      color: #388e3c;
+      text-align: justify;
+    }
+    h2, h3 {
+      color: #2e7d32;
+      border-bottom: 2px solid #a5d6a7;
+      padding-bottom: 5px;
+      margin-top: 25px;
+    }
+    button {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      font-weight: 600;
+    }
+    button:hover {
+      background: #66bb6a;
+    }
+    .test-section {
+      display: none;
+      background: #fff;
+      border: 2px solid #81c784;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+    .test-question {
+      margin-bottom: 20px;
+    }
+    .test-question label {
+      display: block;
+      background: #c8e6c9;
+      margin: 6px 0;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .test-question label:hover { background: #a5d6a7; }
+    .test-question label.selected {
+      background: #81c784;
+      border: 2px solid #2e7d32;
+      font-weight: 600;
+    }
+    input[type="radio"] { display: none; }
+    .test-result {
+      margin-top: 15px;
+      font-weight: 600;
+    }
+    .next-btn {
+      display: none;
+      background: #2e7d32;
+      color: white;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 25px;
+      margin-top: 15px;
+      display: inline-block;
+    }
+    .footer {
+      background: #f7faf8;
+      text-align: center;
+      padding: 20px 0;
+      color: #555;
+      border-top: 1px solid #e0e0e0;
+      margin-top: 40px;
+    }
+    .navigation-controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    .nav-btn {
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+    }
+    .prev-btn {
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+    }
+    .next-btn-static {
+      background: #e0e0e0;
+      color: #757575;
+      pointer-events: none;
+    }
+    .scientific-method {
+            font-family: Arial, sans-serif;
+            /* Устанавливаем точную ширину контейнера, чтобы стабилизировать стрелку */
+            width: 400px; 
+            margin: 30px auto;
+            padding: 10px;
+            position: relative; 
+            /* Добавляем небольшой отступ справа, чтобы стрелка поместилась */
+            padding-right: 50px; 
+        }
+
+        /* Заголовок */
+        .title {
+            color: #000080; /* Темно-синий, как на изображении */
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        /* Общие стили для шагов */
+        .step {
+            background-color: #388e3c; /* Оранжево-коричневый цвет */
+            color: white;
+            padding: 15px 10px;
+            margin-bottom: 15px; 
+            border-radius: 5px; 
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+        }
+        
+        /* Фиксированный отступ для шага "Эксперимент", чтобы стрелка попадала в цель */
+        .step-3 {
+            margin-bottom: 15px;
+        }
+
+        .main-text {
+            font-size: 1.5em;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .sub-text {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        /* Стили для SVG (стрелки) */
+        .flow-arrow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 90%;
+            height: 50%;
+            pointer-events: none; /* Не мешаем кликать по блокам */
+            overflow: visible; 
+            /* Задаем область просмотра для корректной работы координат */
+            /* 450 - чуть больше ширины контейнера, 650 - полная высота */
+            viewBox="0 0 450 650"; 
+        }
+        .paragraph-indent {
+            /* Барлық абзацтарға 1.5em (шамамен 1.5 әріп ені) шегініс беру */
+            text-indent: 3em; 
+            margin-bottom: 1em; /* Абзацтар арасындағы бос орын */
+            text-align: justify; /* Мәтінді ені бойынша тегістеу (қосымша) */
+        }
+        /* ✅ 2. НАВИГАЦИЯ БАТЫРМАЛАРЫНЫҢ СТИЛДЕРІ */
+/* -------------------------------------------------------------------------------- */
+.navigation-controls {
+    max-width: 900px;
+    margin: 20px auto 40px;
+    display: flex; /* Батырмаларды бір қатарға қою */
+    justify-content: space-between; /* Батырмаларды екі жаққа айыру */
+    padding: 0 10px;
+}
+
+.nav-btn {
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+    min-width: 180px;
+}
+
+.prev-btn {
+    background: #4caf50; /* Жасыл реңк */
+    color: white;
+    border: 2px solid #388e3c;
+}
+
+.prev-btn:hover {
+    background: #66bb6a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.next-btn-static {
+    /* Әлі ашылмаған, бірақ бар келесі дәрістің батырмасы */
+    background: #e0e0e0; /* Сұр түс - жабық екенін білдіреді */
+    color: #757575;
+    border: 2px solid #bdbdbd;
+    cursor: not-allowed;
+    pointer-events: none; /* Басуға тыйым салу */
+    display: none; /* Бастапқыда жасыру */
+}
+.steps-container {
+            display: grid;
+            /* Сетка: 1-я колонка для номера, 2-я для текста */
+            grid-template-columns: auto 1fr;
+            grid-gap: 20px 20px; 
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        .step-card {
+            /* Блок текста занимает 2-ю колонку */
+            grid-column: 2 / 3; 
+            
+            background-color: #FFFFFF; /* Фон карточек: белый */
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            font-weight: 500;
+            /* Мягкая тень */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
+            position: relative;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            color: #1E1E1E; /* Текст в карточках */
+        }
+        
+        /* Стили для номера (который будет в первой колонке) */
+        .step-number {
+            /* Размещаем номер в 1-й колонке сетки */
+            grid-column: 1 / 2;
+            
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            text-align: center;
+            border-radius: 50%;
+            background-color: #2C7BE5; /* Главный акцент */
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            
+            /* Выравнивание номера вверху, чтобы линия выглядела правильно */
+            align-self: flex-start;
+            position: relative;
+        }
+
+        /* СОЕДИНИТЕЛЬНАЯ ЛИНИЯ (ВЕРТИКАЛЬНАЯ) */
+        .step-number::before {
+            content: '';
+            position: absolute;
+            /* Линия сверху */
+            top: -20px; 
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px; /* Толщина линии */
+            height: 20px; /* Высота линии до предыдущего номера */
+            background-color: #17A2B8; /* Доп. акцент: голубовато-бирюзовый */
+        }
+
+        /* Убираем линию над первым шагом */
+        .step-card:first-of-type .step-number::before {
+            content: none;
+        }
+
+        /* ======================================= */
+        /* Цветовые акценты (как в оригинальной схеме) */
+        /* ======================================= */
+
+        .yellow-block { border-left: 8px solid #FFDA47; }
+        .light-yellow-block { border-left: 8px solid #F8F49D; }
+        .light-green-block { border-left: 8px solid #92E898; }
+        .green-block { border-left: 8px solid #3CB371; }
+        .dark-blue-block { border-left: 8px solid #3867D6; }
+        .blue-block { border-left: 8px solid #5D9CEC; }
+        .teal-block { border-left: 8px solid #17A2B8; }
+        
+        /* Текст внутри карточек */
+        .text-content {
+            padding-left: 10px;
+        }
+ /* Бақылау түрлері (Cards) */
+        .control-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .control-card {
+            background-color: var(--color-card-bg);
+            padding: 15px;
+            border-left: 4px solid var(--color-accent-secondary);
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .control-card h4 {
+            color: var(--color-accent-secondary);
+            margin-top: 0;
+            font-size: 1.1em;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 5px;
+        }
+      section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: var(--color-card-bg);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .definition {
+            font-style: italic;
+            background-color: #e9f7ff;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid #66bb6a;
+            margin-bottom: 20px;
+        }
+        /* === ФОНДАҒЫ АНИМАЦИЯ === */
+    .science-bg {
+        position: fixed;
+        top: 0;
+        width: 120px;
+        height: 100%;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        opacity: 0.15;
+        pointer-events: none;
+        z-index: 1;
+        animation: float 12s ease-in-out infinite;
+    }
+
+    .science-bg.left {
+        left: 100px;
+        width: 250px;
+        background-size: 250px;
+        background-image: url('any1.png');
+
+    }
+
+    .science-bg.right {
+        right: 100px;
+   width: 250px;
+        background-image: url('any2.png');
+        animation-delay: 0s;
+        background-size: 250px;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-25px); }
+    }
+
+
+    @keyframes starsMove {
+        from { background-position: 0 0; }
+        to { background-position: 1000px 1000px; }
+    }
+
+    /* === МОБИЛЬДІК АДАПТАЦИЯ === */
+    @media (max-width: 768px) {
+        .literature-container {
+            padding: 20px;
+        }
+
+        .literature-container li {
+            padding-right: 15px;
+            padding-left: 45px;
+            font-size: 0.9rem;
+        }
+
+        .year-badge {
+            position: static;
+            display: block;
+            margin-top: 5px;
+            width: fit-content;
+        }
+
+        .literature-container li::before {
+            left: 15px;
+        }
+
+        /* Мобильде фон анимациясын өшіреміз */
+        .science-bg, .stars {
+            display: none;
+        }
+    }
+/* Келесі дәріс батырмасы тесттен өткен соң пайда болады.
+   nextLectureBtn - бұл тек нәтиже блогының ішіндегі батырма, 
+   ол 2 секундтан кейін бет ауыстыру үшін қолданылады. */
+  </style>
+</head>
+<body>
+<div class="science-bg left"></div>
+<div class="science-bg right"></div>
+<header class="header">
+  <h1>Lecture №9. Preparation of the results</h1>
+</header>
+
+<nav class="menu">
+  <ul>
+    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+    <li><a href="lectures.html" class="active"><i class="fas fa-book-open"></i> Lectures</a></li>
+  </ul>
+</nav>
+
+
+    <main>
+        <section class="lecture-block">
+            <div class="research-flow-new">
+   <h2><b>Aim </b> - scientific work to formulate the results of scientific work.</h2>
+        <p class="paragraph-indent"><strong>Preparation of research results</strong></p>   
+        <p class="paragraph-indent">After the conclusion and generalization, the evidence is considered and an illustration is prepared. Then the next stage begins - report, report, articles, etc. literary decoration obtained in the form of.</p>   
+        <p class="paragraph-indent">The process of literary design of the results of creative work in the content of scientific publications requires some control and knowledge. Consistency and sequence in the flow of materials, especially reflects the clarity of the work.</p>  
+        <p class="paragraph-indent">The process of literary design of the results of creative work in the content of scientific publications requires some control and knowledge. Consistency and sequence in the flow of materials, especially reflects the clarity of the work.</p>  
+        <p class="paragraph-indent">First of all, the name is name of the invented (the work, which is classified in the material catalog, corresponds to the content of the work, is descriptive, short). The title page contains the title of the work. It contains the name and position of the supervisor, last name, the proposed work performed in the field, the name of the city and place, the time of writing the work, the name of the author, the full name.</p>  
+        <p class="paragraph-indent">In other sections of the subscription and by summarizing the chapter, section, main sections, the introduction should be written briefly in front of consumers. Sometimes adesign a research paper foreword is needed to. It contains internal links in the creation of a scientific work: where and when the work was performed, indicates the association in the performance of the work.</p>  
+        <p class="paragraph-indent">The author's briefoutlines the report introduces students to the range of issues andmain research questions to prepare them for a better understanding of the material.</p>  
+         <p class="paragraph-indent">After the author's report on the issues under consideration Briefly the list of references is displayed. The mainwork includes content of the materials, methods, the results of the study, generalizations and experimental data.</p>  
+          <p class="paragraph-indent">There at hat responds only to the necessary materials that are included in the work solution should be. The decision is briefly numbered individual abstracts, written at the end of the work as the final material.</p>  
+          <p class="paragraph-indent">In conclusion, the rules of scientific research are summarized. It shows the fairness of the new rule initiated by the author, and its end. Issues that still need to be addressed will be discussed. The conclusion is never to repeat the decision. An annotation summary of the is a content, title, type and other features of the report or other work. Abstract - shows the main facts of the first documents and a summary of the decisions. A review is a typical small article. It is a critical evaluation or analysis of work. Each review includes the beginning of the reviewed source, the disadvantages and main advantages of the reviewed work, and includes a short list of key issues.</p> 
+        <p class="paragraph-indent"><strong>Oral presentation of information</strong></p>  
+        <p class="paragraph-indent"><strong>Oral reports and letters</strong> from scientists and specialists are an important part of scientific information - speeches at meetings, seminars, symposia, conferences and personal meetings. The meeting is a collective contact of scientists and specialists of one scientific direction. The composition of the meeting and the duration of the report are strictly controlled.</p>  
+        <p class="paragraph-indent"><strong>Colloquium</strong>is a type of collective meeting, which, as a rule, replaces different approaches to learning. The symposium is an average special story of pre-prepared reports. It also tells about the emergence of impromptu. Symposium participants can participate in all presentations and meet in the corridors.</p>  
+        <p class="paragraph-indent"><strong>Reporting</strong>is a scientifically responsible workload. The report provides an opportunity to approve the results of research from the point of view of others and verifies the conclusions made by various experts.</p>  
+        <p class="paragraph-indent">Before the report Abstracts are prepared. This includes the report, message, etc. abbreviated basic condition.</p>  
+        <p class="paragraph-indent"><strong>Discussion</strong>  is a useful form of collective thinking. The different perspectives in the discussion teach active thinking. Participation in the discussion is the best way to develop critical thinking and rethinking, which tests the quality of human knowledge.</p>  
+        <p class="paragraph-indent"><strong>Discussion</strong>  is the best exercise that allows you to appear in public. The type of participation in the discussion can be different. For example, listening and writing. It's not just attention, it requires independent thinking, as well as writing an individual assessment of the idea. The most active form of participation in the discussion. It's about talking about your point of view. At the same time, the discussion is brief: it may not be about defeating the opponent, but about the best, or the latter may be right.</p>  
+       
+
+           <div class="navigation-controls">
+            <a id="prevLectureStaticBtn" class="prev-btn prev-btn-static" href="lecture8.html">⬅️
+ Previous lecture</a>
+    <a id="nextLectureStaticBtn" class="nav-btn next-btn-static" href="#">Next lecture ➡️</a>
+</div>
+            <button id="startTestBtn">🧠 Start the test</button>
+            
+
+
+  </section>
+
+  <section class="test-section" id="testSection">
+    <h3>Test on lecture 9</h3>
+
+    <form id="testForm">
+      <div class="test-question">
+          <p>1. What is the main goal of preparing research results?</p>
+          <label><input type="radio" name="q1" value="1" onclick="handleOptionSelect(this)"> To organize and present findings clearly and logically </label>
+          <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> To collect additional data </label>
+          <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> To rewrite the research question </label>
+          <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> To start a new experiment </label>
+          <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> To increase the number of citationsу </label>
+        </div>
+        <div class="test-question">
+          <p>2. Why is the preparation of results important?</p>
+          <label><input type="radio" name="q2" value="1" onclick="handleOptionSelect(this)"> It ensures that the conclusions are based on accurate data </label>
+          <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> It helps expand the theoretical framework </label>
+          <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> It eliminates the need for analysis </label>
+          <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> It replaces the introduction section </label>
+          <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> It focuses only on visual design </label>
+        </div>
+        <div class="test-question">
+          <p>3. What is the first step in preparing research results?</p>
+          <label><input type="radio" name="q3" value="1" onclick="handleOptionSelect(this)"> Analyzing and interpreting collected data </label>
+          <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> Writing the bibliography </label>
+          <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> Choosing a research topic </label>
+          <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> Designing the cover page </label>
+          <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> Formatting references </label>
+        </div>
+        <div class="test-question">
+          <p>4. Which element is NOT part of result preparation?</p>
+          <label><input type="radio" name="q4" value="1" onclick="handleOptionSelect(this)"> Random guessing of outcomes </label>
+          <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> Data analysis </label>
+          <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> Visualization of results </label>
+          <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> Interpretation of findings </label>
+          <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> Discussion of implications </label>
+        </div>
+        <div class="test-question">
+          <p>5. What does data visualization help with in research results?</p>
+          <label><input type="radio" name="q5" value="1" onclick="handleOptionSelect(this)"> Better understanding and communication of findings </label>
+          <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> Repeating the experiment </label>
+          <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> Avoiding interpretation </label>
+          <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> Deleting unnecessary data </label>
+          <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> Hiding negative results </label>
+        </div>
+        <div class="test-question">
+          <p>6. What is the difference between results and conclusions?</p>
+          <label><input type="radio" name="q6" value="1" onclick="handleOptionSelect(this)"> Results present the data; conclusions interpret them </label>
+          <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> Results contain opinions; conclusions contain data </label>
+          <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> Both mean the same </label>
+          <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> Conclusions come before results </label>
+          <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> Conclusions are always numeric </label>
+        </div>
+        <div class="test-question">
+          <p>7. What should be avoided when preparing results?</p>
+          <label><input type="radio" name="q7" value="1" onclick="handleOptionSelect(this)"> Manipulating or altering data </label>
+          <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> Using graphs and tables </label>
+          <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> Explaining trends</label>
+          <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> Comparing with previous research </label>
+          <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> Including objective evidence </label>
+        </div>
+        <div class="test-question">
+          <p>8. What section of a research paper usually includes the prepared results?</p>
+          <label><input type="radio" name="q8" value="1" onclick="handleOptionSelect(this)"> The “Results” or “Findings” section </label>
+          <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> The “Introduction” section </label>
+          <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> The “Abstract” </label>
+          <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> The “References” list </label>
+          <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> The “Appendix” </label>
+        </div>
+        <div class="test-question">
+          <p>9. What is the main criterion of high-quality research results?</p>
+          <label><input type="radio" name="q9" value="1" onclick="handleOptionSelect(this)"> Accuracy, clarity, and logical consistency </label>
+          <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> Length of the text </label>
+          <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> Number of tables </label>
+          <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> Use of complex language </label>
+          <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> Amount of color in graphs </label>
+        </div>
+        <div class="test-question">
+          <p>10. When preparing results, why is comparison important?</p>
+          <label><input type="radio" name="q10" value="1" onclick="handleOptionSelect(this)"> It helps to relate findings to previous studies and theories </label>
+          <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> It replaces the need for discussion</label>
+          <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> It adds decoration to the report </label>
+          <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> It makes the study shorter </label>
+          <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> It reduces the need for data analysis </label>
+        </div>
+
+      <button type="submit">✅ Submit</button>
+    </form>
+
+    <div class="test-result" id="testResult"></div>
+   
+  </section>
+</main>
+
+<footer class="footer">
+  <p>© Certificate No. 18588 dated June 10, 2021, on the inclusion of information in the State Register of Rights to Objects Protected by Copyright.</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const startBtn = document.getElementById("startTestBtn");
+  const testSection = document.getElementById("testSection");
+  const testForm = document.getElementById("testForm");
+  const testResult = document.getElementById("testResult");
+  const nextLectureBtn = document.getElementById("nextLectureBtn"); // ішкі "Келесі дәріс" (тест нәтижесінде көрсетілетін)
+  const nextLectureStaticBtn = document.getElementById("nextLectureStaticBtn"); // жоғарғы навигациядағы батырма
+
+  const lectureMatch = window.location.pathname.match(/lecture(\d+)\.html$/);
+  const currentLectureNumber = lectureMatch ? parseInt(lectureMatch[1], 10) : 1;
+  const nextLectureNum = currentLectureNumber + 1;
+
+  // --- Утилиталар: батырмаларды белсендіріп қою ---
+  function enableNextButtons() {
+    // ішкі батырға сілтеме қойып көрсетеміз
+    if (nextLectureBtn) {
+      nextLectureBtn.href = `lecture${nextLectureNum}.html`;
+      nextLectureBtn.style.display = "inline-block";
+      nextLectureBtn.style.pointerEvents = "auto";
+    }
+
+    // жоғарғы навигациядағы батырма
+    if (nextLectureStaticBtn) {
+      nextLectureStaticBtn.style.display = "inline-block";
+      nextLectureStaticBtn.classList.remove("next-btn-static");
+      nextLectureStaticBtn.classList.add("prev-btn");
+      nextLectureStaticBtn.href = `lecture${nextLectureNum}.html`;
+      nextLectureStaticBtn.style.pointerEvents = "auto";
+      nextLectureStaticBtn.textContent = "Next lecture ➡️";
+    }
+  }
+
+  function hideNextStatic() {
+    if (nextLectureStaticBtn) nextLectureStaticBtn.style.display = "none";
+  }
+
+  // Іске қосылғанда: егер localStorage-те келесі дәріс ашылған болса, батырманы белсендір
+  const unlocked = Number(localStorage.getItem("unlockedLectures")) || 1;
+  if (unlocked >= nextLectureNum) {
+    enableNextButtons();
+  } else {
+    hideNextStatic();
+  }
+
+  // --- Тест логикасы (қарапайым) ---
+  startBtn && startBtn.addEventListener("click", () => {
+    testSection.style.display = "block";
+    startBtn.style.display = "none";
+  });
+
+  // жауапты визуалды ерекшелеп қою
+  document.querySelectorAll("input[type='radio']").forEach(radio => {
+    radio.addEventListener("change", () => {
+      const group = document.querySelectorAll(`input[name='${radio.name}']`);
+      group.forEach(r => r.parentElement.classList.remove("selected"));
+      radio.parentElement.classList.add("selected");
+    });
+  });
+
+  // submit өңдеуші: нәтиже есептеліп, қажет болса батырма белсенеді
+  testForm && testForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const qDivs = Array.from(document.querySelectorAll(".test-question"));
+    const totalQuestions = qDivs.length;
+    let answeredAll = true;
+    let score = 0;
+
+    qDivs.forEach((q, idx) => {
+      const sel = q.querySelector(`input[name="q${idx+1}"]:checked`);
+      if (!sel) answeredAll = false;
+      else if (sel.value === "1") score++;
+    });
+
+    if (!answeredAll) {
+      testResult.innerHTML = "⚠️ Please answer all the questions";
+      return;
+    }
+
+    const percent = Math.round((score / totalQuestions) * 100);
+
+    if (percent >= 50) {
+      // сақтаймыз және батырманы белсендрейміз
+      let unlockedLectures = Number(localStorage.getItem("unlockedLectures")) || 1;
+      if (unlockedLectures < nextLectureNum) {
+        unlockedLectures = nextLectureNum;
+        localStorage.setItem("unlockedLectures", String(unlockedLectures));
+      }
+
+      // егер lectures.js арқылы қосымша логика керек болса — шақырамыз
+      if (typeof window.unlockNextLecture === "function") {
+        try { window.unlockNextLecture(currentLectureNumber); } catch(e){ console.warn(e); }
+      }
+
+      // батырмаларды белсендер
+      enableNextButtons();
+
+      // хабар және автоматты маршрут
+      testResult.innerHTML = `🎉 Congratulations! Result: ${percent}% — The next lecture has been unlocked. Redirecting to the page in 2 seconds...`;
+      setTimeout(() => {
+        // сенімді түрде lectures.html-ге өтеміз
+        window.location.assign("lectures.html");
+      }, 2000);
+
+    } else {
+      // нәтиже нашар — көрсетеміз және "Қайта тапсыру" батырмасын шығарамыз
+      testResult.innerHTML = `😕 Result: ${percent}%. Please try again.`;
+      const retry = document.createElement("button");
+      retry.textContent = "🔁 Retake";
+      retry.style.marginTop = "10px";
+      retry.onclick = () => {
+        testForm.reset();
+        testResult.innerHTML = "";
+        document.querySelectorAll(".selected").forEach(s => s.classList.remove("selected"));
+      };
+      testResult.appendChild(document.createElement("br"));
+      testResult.appendChild(retry);
+    }
+  });
+
+  // Қате диагностикасы — егер батырма көрінеді, бірақ басылмай жатса, console-қа жазып береді
+  if (nextLectureStaticBtn) {
+    nextLectureStaticBtn.addEventListener("click", (ev) => {
+      if (!nextLectureStaticBtn.href || nextLectureStaticBtn.href.endsWith("#")) {
+        console.warn("nextLectureStaticBtn clicked but no valid href set. unlockedLectures:", localStorage.getItem("unlockedLectures"));
+      }
+    });
+  }
+});
+// 🌀 Варианттарды араластыру (әр жүктеген сайын реттілігі өзгереді)
+document.querySelectorAll(".test-question").forEach(div => {
+  // барлық label-дарды жинаймыз
+  const labels = Array.from(div.querySelectorAll("label"));
+  if (labels.length > 1) {
+    // Fisher–Yates араластыру алгоритмі
+    for (let i = labels.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [labels[i], labels[j]] = [labels[j], labels[i]];
+    }
+    // бұрынғы label-дарды өшіріп, жаңа реттілікпен қайта қосамыз
+    labels.forEach(label => div.appendChild(label));
+  }
+});
+
+</script>
+
+
+
+<script type="text/javascript" 
+  async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+
+</body>
+</html>

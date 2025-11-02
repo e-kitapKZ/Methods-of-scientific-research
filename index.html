@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Methods of scientific research</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<!-- Обложка книги -->
+<div id="cover">
+  <div class="cover-top">
+    <p class="university">S. Seifullin Kazakh Agrotechnical University</p>
+    <hr class="line">
+  </div>
+  <h1 class="cover-title">METHODS OF SCIENTIFIC RESEARCH</h1>
+  <div class="cover-authors">
+    <p>Anargul Shaushenova</p>
+    <p>Ardak Nurpeisova</p>
+  </div>
+  <p class="year">2021</p>
+  <button id="openBookBtn">📖 Open the book</button>
+</div>
+
+<!-- Основной контент -->
+<div id="mainContent">
+  <header class="header">
+    <h1>METHODS OF SCIENTIFIC RESEARCH</h1>
+  </header>
+
+  <nav class="menu">
+    <ul>
+      <li><a href="index.html" class="active"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="lectures.html"><i class="fas fa-book-open"></i> Lectures</a></li>
+      <li><a href="experiments.html"><i class="fas fa-flask"></i> Practical work</a></li>
+      <li><a href="test.html"><i class="fas fa-question-circle"></i>Test</a></li>
+      <li><a href="glossary.html"><i class="fas fa-language"></i> Glossary</a></li>
+      <li><a href="references.html"><i class="fas fa-book"></i> References</a></li>
+      
+    </ul>
+  </nav>
+
+<main class="content">
+  <section class="book-info">
+    <div class="authors-section">
+      <h2 class="authors-title">• Authors</h2>
+      <div class="authors">
+        <div class="author-card">
+          <img src="author1.jpg" alt="Шаушенова Анаргүл" class="author-img">
+          <h3>Anargul Shaushenova</h3>
+          <p>Candidate of Technical Sciences, Senior Lecturer</p>
+        </div>
+        <div class="author-card">
+          <img src="author2.jpg" alt="Нұрпейісова Ардақ" class="author-img">
+          <h3>Ardak Nurpeisova</h3>
+          <p>Senior Lecturer</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="university-info"><strong>•  S. Seifullin Kazakh Agrotechnical University</strong></p>
+  </section>
+</main>
+
+
+  <footer class="footer">
+    <p>© Certificate No. 18588 dated June 10, 2021, on the inclusion of information in the State Register of Rights to Objects Protected by Copyright.</p>
+  </footer>
+</div>
+
+<script>
+document.getElementById("openBookBtn").addEventListener("click", () => {
+  document.getElementById("cover").style.display = "none";
+  document.getElementById("mainContent").style.display = "block";
+});
+</script>
+
+</body>
+</html>

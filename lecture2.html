@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecture №2. Organization of information retrieval</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lectures.css">
+
+  <style>
+    body {
+      font-family: "Times New Roman", Times, serif;
+;
+      background: #e8f5e9;
+      margin: 0;
+      color: #1b5e20;
+        user-select: none; /* запрет выделения текста */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+    }
+    main {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 10px;
+    }
+    .lecture-block {
+      background: #fff;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+      color: #1b5e20;
+    }
+    .lecture-block p {
+      line-height: 1.6;
+      margin-bottom: 15px;
+      color: #388e3c;
+      text-align: justify;
+    }
+    h2, h3 {
+      color: #2e7d32;
+      border-bottom: 2px solid #a5d6a7;
+      padding-bottom: 5px;
+      margin-top: 25px;
+    }
+    button {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      font-weight: 600;
+    }
+    button:hover {
+      background: #66bb6a;
+    }
+    .test-section {
+        
+      display: none;
+      background: #fff;
+      border: 2px solid #81c784;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+    .test-question {
+      margin-bottom: 20px;
+    }
+    .test-question label {
+      display: block;
+      background: #c8e6c9;
+      margin: 6px 0;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .test-question label:hover { background: #a5d6a7; }
+    .test-question label.selected {
+      background: #81c784;
+      border: 2px solid #2e7d32;
+      font-weight: 600;
+    }
+    input[type="radio"] { display: none; }
+    .test-result {
+      margin-top: 15px;
+      font-weight: 600;
+    }
+    .next-btn {
+      display: none;
+      background: #2e7d32;
+      color: white;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 25px;
+      margin-top: 15px;
+      display: inline-block;
+    }
+    .footer {
+      background: #f7faf8;
+      text-align: center;
+      padding: 20px 0;
+      color: #555;
+      border-top: 1px solid #e0e0e0;
+      margin-top: 40px;
+    }
+    .navigation-controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    .nav-btn {
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+    }
+    .prev-btn {
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+    }
+    .next-btn-static {
+      background: #e0e0e0;
+      color: #757575;
+      pointer-events: none;
+    }
+    .scientific-method {
+            font-family: "Times New Roman", Times, serif;
+
+            /* Устанавливаем точную ширину контейнера, чтобы стабилизировать стрелку */
+            width: 400px; 
+            margin: 30px auto;
+            padding: 10px;
+            position: relative; 
+            /* Добавляем небольшой отступ справа, чтобы стрелка поместилась */
+            padding-right: 50px; 
+        }
+
+        /* Заголовок */
+        .title {
+            color: #000080; /* Темно-синий, как на изображении */
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        /* Общие стили для шагов */
+        .step {
+            background-color: #388e3c; /* Оранжево-коричневый цвет */
+            color: white;
+            padding: 15px 10px;
+            margin-bottom: 15px; 
+            border-radius: 5px; 
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+        }
+        
+        /* Фиксированный отступ для шага "Эксперимент", чтобы стрелка попадала в цель */
+        .step-3 {
+            margin-bottom: 15px;
+        }
+
+        .main-text {
+            font-size: 1.5em;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .sub-text {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        /* Стили для SVG (стрелки) */
+        .flow-arrow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 90%;
+            height: 50%;
+            pointer-events: none; /* Не мешаем кликать по блокам */
+            overflow: visible; 
+            /* Задаем область просмотра для корректной работы координат */
+            /* 450 - чуть больше ширины контейнера, 650 - полная высота */
+            viewBox="0 0 450 650"; 
+        }
+        .paragraph-indent {
+            /* Барлық абзацтарға 1.5em (шамамен 1.5 әріп ені) шегініс беру */
+            text-indent: 3em; 
+            margin-bottom: 1em; /* Абзацтар арасындағы бос орын */
+            text-align: justify; /* Мәтінді ені бойынша тегістеу (қосымша) */
+        }
+        /* ✅ 2. НАВИГАЦИЯ БАТЫРМАЛАРЫНЫҢ СТИЛДЕРІ */
+/* -------------------------------------------------------------------------------- */
+.navigation-controls {
+    max-width: 900px;
+    margin: 20px auto 40px;
+    display: flex; /* Батырмаларды бір қатарға қою */
+    justify-content: space-between; /* Батырмаларды екі жаққа айыру */
+    padding: 0 10px;
+}
+
+.nav-btn {
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+    min-width: 180px;
+}
+
+.prev-btn {
+    background: #4caf50; /* Жасыл реңк */
+    color: white;
+    border: 2px solid #388e3c;
+}
+
+.prev-btn:hover {
+    background: #66bb6a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.next-btn-static {
+    /* Әлі ашылмаған, бірақ бар келесі дәрістің батырмасы */
+    background: #e0e0e0; /* Сұр түс - жабық екенін білдіреді */
+    color: #757575;
+    border: 2px solid #bdbdbd;
+    cursor: not-allowed;
+    pointer-events: none; /* Басуға тыйым салу */
+    display: none; /* Бастапқыда жасыру */
+}
+.steps-container {
+            display: grid;
+            /* Сетка: 1-я колонка для номера, 2-я для текста */
+            grid-template-columns: auto 1fr;
+            grid-gap: 20px 20px; 
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        .step-card {
+            /* Блок текста занимает 2-ю колонку */
+            grid-column: 2 / 3; 
+            
+            background-color: #FFFFFF; /* Фон карточек: белый */
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            font-weight: 500;
+            /* Мягкая тень */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
+            position: relative;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            color: #1E1E1E; /* Текст в карточках */
+        }
+        
+        /* Стили для номера (который будет в первой колонке) */
+        .step-number {
+            /* Размещаем номер в 1-й колонке сетки */
+            grid-column: 1 / 2;
+            
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            text-align: center;
+            border-radius: 50%;
+            background-color: #2C7BE5; /* Главный акцент */
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            
+            /* Выравнивание номера вверху, чтобы линия выглядела правильно */
+            align-self: flex-start;
+            position: relative;
+        }
+
+        /* СОЕДИНИТЕЛЬНАЯ ЛИНИЯ (ВЕРТИКАЛЬНАЯ) */
+        .step-number::before {
+            content: '';
+            position: absolute;
+            /* Линия сверху */
+            top: -20px; 
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px; /* Толщина линии */
+            height: 20px; /* Высота линии до предыдущего номера */
+            background-color: #17A2B8; /* Доп. акцент: голубовато-бирюзовый */
+        }
+
+        /* Убираем линию над первым шагом */
+        .step-card:first-of-type .step-number::before {
+            content: none;
+        }
+
+        /* ======================================= */
+        /* Цветовые акценты (как в оригинальной схеме) */
+        /* ======================================= */
+
+        .yellow-block { border-left: 8px solid #FFDA47; }
+        .light-yellow-block { border-left: 8px solid #F8F49D; }
+        .light-green-block { border-left: 8px solid #92E898; }
+        .green-block { border-left: 8px solid #3CB371; }
+        .dark-blue-block { border-left: 8px solid #3867D6; }
+        .blue-block { border-left: 8px solid #5D9CEC; }
+        .teal-block { border-left: 8px solid #17A2B8; }
+        
+        /* Текст внутри карточек */
+        .text-content {
+            padding-left: 10px;
+        }
+    /* === ФОНДАҒЫ АНИМАЦИЯ === */
+    .science-bg {
+        position: fixed;
+        top: 0;
+        width: 120px;
+        height: 100%;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        opacity: 0.15;
+        pointer-events: none;
+        z-index: 1;
+        animation: float 12s ease-in-out infinite;
+    }
+
+    .science-bg.left {
+        left: 100px;
+        width: 250px;
+        background-size: 250px;
+        background-image: url('any1.png');
+
+    }
+
+    .science-bg.right {
+        right: 100px;
+   width: 250px;
+        background-image: url('any2.png');
+        animation-delay: 0s;
+        background-size: 250px;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-25px); }
+    }
+
+
+    @keyframes starsMove {
+        from { background-position: 0 0; }
+        to { background-position: 1000px 1000px; }
+    }
+
+    /* === МОБИЛЬДІК АДАПТАЦИЯ === */
+    @media (max-width: 768px) {
+        .literature-container {
+            padding: 20px;
+        }
+
+        .literature-container li {
+            padding-right: 15px;
+            padding-left: 45px;
+            font-size: 0.9rem;
+        }
+
+        .year-badge {
+            position: static;
+            display: block;
+            margin-top: 5px;
+            width: fit-content;
+        }
+
+        .literature-container li::before {
+            left: 15px;
+        }
+
+        /* Мобильде фон анимациясын өшіреміз */
+        .science-bg, .stars {
+            display: none;
+        }
+    }
+/* Келесі дәріс батырмасы тесттен өткен соң пайда болады.
+   nextLectureBtn - бұл тек нәтиже блогының ішіндегі батырма, 
+   ол 2 секундтан кейін бет ауыстыру үшін қолданылады. */
+  </style>
+</head>
+<body>
+
+<div class="science-bg left"></div>
+<div class="science-bg right"></div>
+<header class="header">
+  <h1>Lecture №2. Organization of information retrieval</h1>
+</header>
+
+<nav class="menu">
+  <ul>
+    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+    <li><a href="lectures.html" class="active"><i class="fas fa-book-open"></i> Lectures</a></li>
+  </ul>
+</nav>
+
+
+    <main>
+        <section class="lecture-block">
+        
+
+            <h2><b>The purpose of the lecture is to </b> acquaint with the search for scientific information.</h2>
+            <p class="paragraph-indent">
+                <strong>Keywords:</strong> scientific documents, publications.
+            </p>
+            <p class="paragraph-indent">At present, there are various scientific communication systems. Some of them are information centers and libraries in the traditional form, and the other part - through a given network. Such principles include the State System of Scientific and Technical Information (SCSS) and, accordingly, the International System of Scientific Research.</p>
+            <p class="paragraph-indent"><strong>Scientific documents and publications</strong></p>
+            <p class="paragraph-indent"><strong>A scientific document</strong> is a material object consisting of scientific and technical information and intended for their use and storage. It is also a structural unit that quantitatively describes information resources and information products.</p>
+            <p class="paragraph-indent">Documents on the methods of presentation of information: <i>text</i>, ie books, magazines, calculations, etc .; <i>graphic</i>, ie tables, diagrams, charts; <i>audiovisual</i>, ie movies and videos, voice recordings (sound recordings); machine-readable (machine-readable), for example: microphone readings (data bases), etc. is divided into.
+               </p>
+            <p class="paragraph-indent"><strong>Primary documents and publications. </strong> The first documents, like the second documents, are divided into published (unpublished) and unpublished (unpublished).</p>
+            <p class="paragraph-indent"><i>The first documents</i> are books (ie the volume of the text edition exceeds 48 pages); brochures(ie text edition from 4 to 48 pages);</p>
+            <p class="paragraph-indent">Books and brochures are paid and free, and are divided into scientific, educational, reference-documentary, popular-scientific and scientific disciplines and scientific productions. Books and pamphlets often scientific monographs include. They consist of a comprehensive study of an issue or topic by one or more authors. There are also consisting of a series of works by one or more authors abstracts, of consisting of various special or scientific materials collections scientific works.</p>
+            <p class="paragraph-indent"><I>Textbooks</I> are for the purpose of publishing and manuals published text books. They are non-periodical publications of scientific and basic characteristics data in a special form for teaching and learning. Some publications published on behalf of public or government agencies special publications are called(official). They consist of materials that reflect legal, regulatory or directive characteristics.</p>
+            <p class="paragraph-indent">The main operational source of scientific and technical research is periodicals. They are published annually and for a certain period of time. Traditional periodicals include newspapers and magazines. Periodicals include continuous editions, i.e additional editions due to the accumulation of materials. In particular, they include collections of scientific works of the scientific community, universities, institutes.</p>
+            <p class="paragraph-indent">Special types of technical publications include normative and technical documentation indicating the quality of the product (standard, instructions, standard condition, methodical instructions, etc.) and scientific and technical level.</p>
+            <p class="paragraph-indent">Standard is a normative and technical document approved by the competent authorities and created in accordance with the rules and regulations of the object of standardization. Standards are divided into 4 depending on the category: state (GOST); production (OST), republican standard (PCT) and institutional standard (combined) (STP).</p>
+            <p class="paragraph-indent"><I>Depending on the content of the standards:</I> technical condition and requirements; parameters and dimensions; types; construction; stamps; assortments; admission rules; methods of supervision; rules of repair and operation; typical technological processes, etc.</p>
+            <p class="paragraph-indent">For the creation of research work Patent documents are important. Patent documents are of high importance. They touch on new and necessary examinations.</p>
+            <p class="paragraph-indent">Documents not published in the first edition that are can be reproduced as required and apply the laws of the publication.</p>
+            <p class="paragraph-indent">The main types of the first non-published documents: scientific and technical reports, dissertations, deposit subscriptions, scientific translations, design documentation, information from scientific and technical conferences, congresses, symposiums, seminars.</p>
+            <p class="paragraph-indent"><I>Secondary documents and publications:</I> are divided into reference, review, abstract and bibliographic.</p>
+            <p class="paragraph-indent">References include: conclusions of theoretical values, various parameters and their values, materials of production characteristics.</p>
+            <p class="paragraph-indent"><I>Review publications include:</I> the concentration of information from the collection, systematization and logical generalization of the results obtained from a large volume of primary sources identified over a period of time. Abstract publications include: abstract journals, abstract collections, abridged works of the first documents or their main facts and conclusions.</p>
+            <p class="paragraph-indent">Abstract journals are periodicals of the journal or published documents or abstracts consisting of their sections.</p>
+            <p class="paragraph-indent">Abstract collections are non-periodic or continuous periodicals consisting of abstracts of documents that are not published. (they can include abstracts of published foreign materials).</p>
+            <p class="paragraph-indent">Bibliographic indexes include journals or book-type publications that contain bibliographic indexes of publishers. Bibliographic indicators are based on the principles of location: system, i.e system classification indicators according to the areas of science and technology; material, i.e an indicator of the required number of items arranged in alphabetical order.</p>
+            <p class="paragraph-indent">Documents not included in the second edition include: registration and information cards, dissertation registration cards, unplanned translations and handwritten indicators, "Design documentation of non-standard documents" cards. They also include: secondary documents that are published but sent by subscription (registration ballots for research, a collection of research abstracts, etc.).</p>
+            <p class="paragraph-indent">Documentary classification is a traditional item in the documentary collection, which is a library-bibliographic (documentary) classification. The most common of these is the Universal Decimal Classification (Universal Decimal Classification). The Universal Decimal Classification (Universal Decimal Classification) is the legal basis for the International Federation Document, which is distributed in 50 countries around the world and is responsible for the further development, status and publication of the Universal Decimal Classification (Universal Decimal Classification).</p>
+            <p class="paragraph-indent">The Universal Decimal Classification (UCC) consists of main and auxiliary tables. The main table is a corresponding concept and its index through the systematization of human knowledge. The numbers in the first row of the main table are divided into the following classes: 0-General section, Science. Institution. Educational activity. Symbols and signs. Documents and publications; 1- Philosophy; 2- Religion; 3- Economics. Labor. Law; 4- vacant since 1961; 5- Mathematics. Natural sciences; 6- Basic sciences. Medicine. Technique; 7- Art. Basic art. Photography: Music; 8- Linguistics. Philology. Fiction. Literary studies; 9-Cosmology. Geography. Biology. History.</p>
+            <p class="paragraph-indent">Each class is divided into dozens of sections. And the sections themselves are divided into several subdivisions. A dot is placed after every three digits to read the index accurately. (dots are not pronounced when read, only visible through a pause). The number after the digit does not change the meaning, it only identifies them. For example: 5- Mathematics. Natural science; 53- Physics; 536- Thermodynamics and so on.</p>
+            <p class="paragraph-indent">The main table of the Universal Decimal Classification (UCC) includes auxiliary tables, which further determine the details of the index. They are special, that is, tables that use a specific section diagram; general, that is, applicable to all sections.</p>
+            <p class="paragraph-indent">General Universal Decimal Classification (UCC) identifiers represent categories and symbols used in all systems. Time (quotation marks); place (in parentheses); language (equality sign); materials (hyphen, zero, five); countries and races (parentheses, equality); description and shape of materials (parentheses, zeros); in different ways (point, zero, zero). For example: use of general identifiers; = 20 (in English); (083.74) - (standards and other regulations); (47 + 57) (USSR); (-20) (English) "August 22, 1982" (July 22, 1982); 003.1 (economically); 621.789.1-033.5 (glass container); 622-05 (miners).</p>
+            <p class="paragraph-indent">Punctuation marks (+) are pronounced "plus" or "and", ie the addition of two or more concepts. For example: 629.76 + 629.73 accidents and equipment. The (/) sign means division or before and after it. For example: 622.332 / 335 coals containing anthracite and hard coal, magnets, black coal.</p>
+            <p class="paragraph-indent">(:) means a colon or relative to it. For example: 31:63 Agricultural statistics, 31 statistics, and 63 - agriculture.</p>
+           
+           <div class="navigation-controls">
+            <a id="prevLectureStaticBtn" class="prev-btn prev-btn-static" href="lecture1.html">⬅️
+ Previous lecture</a>
+    <a id="nextLectureStaticBtn" class="nav-btn next-btn-static" href="#">Next lecture ➡️</a>
+</div>
+            <button id="startTestBtn">🧠 Start the test</button>
+            
+
+
+  </section>
+
+  <section class="test-section" id="testSection">
+    <h3>Test on Lecture 2</h3>
+
+    <form id="testForm">
+      <div class="test-question">
+          <p>1. The main purpose of organizing information retrieval:</p>
+          <label><input type="radio" name="q1" value="1" onclick="handleOptionSelect(this)"> find the necessary scientific information efficiently and accurately </label>
+          <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> storage of information </label>
+          <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> delete data </label>
+          <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> copy documents </label>
+        </div>
+        <div class="test-question">
+          <p>2. Main types of information sources:</p>
+          <label><input type="radio" name="q2" value="1" onclick="handleOptionSelect(this)"> primary and secondary </label>
+          <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> individual and collective </label>
+          <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> Digital and analog </label>
+          <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> open and closed </label>
+        </div>
+        <div class="test-question">
+          <p>3. Primary refers to the source of information:</p>
+          <label><input type="radio" name="q3" value="1" onclick="handleOptionSelect(this)"> ) scientific article, dissertation, report </label>
+          <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> Encyclopedia </label>
+          <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> review or abstract </label>
+          <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> Catalog </label>
+        </div>
+        <div class="test-question">
+          <p>4. Secondary source is:</p>
+          <label><input type="radio" name="q4" value="1" onclick="handleOptionSelect(this)"> information that analyzes and summarizes primary data </label>
+          <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> experimental data </label>
+          <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> the result of direct observation </label>
+          <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> experimental measurement </label>
+        </div>
+        <div class="test-question">
+          <p>5. The main stages of the information search process:</p>
+          <label><input type="radio" name="q5" value="1" onclick="handleOptionSelect(this)"> defining the task → creating a search strategy → selecting information sources → analyzing the results </label>
+          <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> save information → evaluate result → close search engine </label>
+          <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> write a conclusion → analyze → go to the library </label>
+          <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> copy data → Save → check </label>
+        </div>
+        <div class="test-question">
+          <p>6. The most used tool to search for information:</p>
+          <label><input type="radio" name="q6" value="1" onclick="handleOptionSelect(this)"> electronic databases and search engines </label>
+          <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> paper notebook </label>
+          <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> radio and television</label>
+          <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> social networks </label>
+        </div>
+        <div class="test-question">
+          <p>7. А way to improve the efficiency of Information Retrieval:</p>
+          <label><input type="radio" name="q7" value="1" onclick="handleOptionSelect(this)"> correct use of key words and logical operators </label>
+          <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> view all sources equally </label>
+          <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> use only one site </label>
+          <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> random search </label>
+        </div>
+        <div class="test-question">
+          <p>8. Example of an information search engine:</p>
+          <label><input type="radio" name="q8" value="1" onclick="handleOptionSelect(this)"> Google Scholar, Scopus, Web of Science </label>
+          <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> Microsoft Word </label>
+          <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> Paint </label>
+          <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> Excel </label>
+        </div>
+        <div class="test-question">
+          <p>9. For what purpose are logical operators used to search for information?</p>
+          <label><input type="radio" name="q9" value="1" onclick="handleOptionSelect(this)"> to clarify and limit search terms </label>
+          <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> to decorate the text </label>
+          <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> to create links </label>
+          <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> to copy data </label>
+        </div>
+        <div class="test-question">
+          <p>10. Main criteria for evaluating scientific information:</p>
+          <label><input type="radio" name="q10" value="1" onclick="handleOptionSelect(this)"> reliability, relevance, accuracy, innovation </label>
+          <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> length and volume </label>
+          <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> cost and location </label>
+          <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> color and font type </label>
+        </div>
+
+      <button type="submit">✅ Submit</button>
+    </form>
+
+    <div class="test-result" id="testResult"></div>
+   
+  </section>
+</main>
+
+<footer class="footer">
+  <p>© Certificate No. 18588 dated June 10, 2021, on the inclusion of information in the State Register of Rights to Objects Protected by Copyright.</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const startBtn = document.getElementById("startTestBtn");
+  const testSection = document.getElementById("testSection");
+  const testForm = document.getElementById("testForm");
+  const testResult = document.getElementById("testResult");
+  const nextLectureBtn = document.getElementById("nextLectureBtn"); // ішкі "Келесі дәріс" (тест нәтижесінде көрсетілетін)
+  const nextLectureStaticBtn = document.getElementById("nextLectureStaticBtn"); // жоғарғы навигациядағы батырма
+
+  const lectureMatch = window.location.pathname.match(/lecture(\d+)\.html$/);
+  const currentLectureNumber = lectureMatch ? parseInt(lectureMatch[1], 10) : 1;
+  const nextLectureNum = currentLectureNumber + 1;
+
+  // --- Утилиталар: батырмаларды белсендіріп қою ---
+  function enableNextButtons() {
+    // ішкі батырға сілтеме қойып көрсетеміз
+    if (nextLectureBtn) {
+      nextLectureBtn.href = `lecture${nextLectureNum}.html`;
+      nextLectureBtn.style.display = "inline-block";
+      nextLectureBtn.style.pointerEvents = "auto";
+    }
+
+    // жоғарғы навигациядағы батырма
+    if (nextLectureStaticBtn) {
+      nextLectureStaticBtn.style.display = "inline-block";
+      nextLectureStaticBtn.classList.remove("next-btn-static");
+      nextLectureStaticBtn.classList.add("prev-btn");
+      nextLectureStaticBtn.href = `lecture${nextLectureNum}.html`;
+      nextLectureStaticBtn.style.pointerEvents = "auto";
+      nextLectureStaticBtn.textContent = "➡️ Next lecture";
+    }
+  }
+
+  function hideNextStatic() {
+    if (nextLectureStaticBtn) nextLectureStaticBtn.style.display = "none";
+  }
+
+  // Іске қосылғанда: егер localStorage-те келесі дәріс ашылған болса, батырманы белсендір
+  const unlocked = Number(localStorage.getItem("unlockedLectures")) || 1;
+  if (unlocked >= nextLectureNum) {
+    enableNextButtons();
+  } else {
+    hideNextStatic();
+  }
+
+  // --- Тест логикасы (қарапайым) ---
+  startBtn && startBtn.addEventListener("click", () => {
+    testSection.style.display = "block";
+    startBtn.style.display = "none";
+  });
+
+  // жауапты визуалды ерекшелеп қою
+  document.querySelectorAll("input[type='radio']").forEach(radio => {
+    radio.addEventListener("change", () => {
+      const group = document.querySelectorAll(`input[name='${radio.name}']`);
+      group.forEach(r => r.parentElement.classList.remove("selected"));
+      radio.parentElement.classList.add("selected");
+    });
+  });
+
+  // submit өңдеуші: нәтиже есептеліп, қажет болса батырма белсенеді
+  testForm && testForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const qDivs = Array.from(document.querySelectorAll(".test-question"));
+    const totalQuestions = qDivs.length;
+    let answeredAll = true;
+    let score = 0;
+
+    qDivs.forEach((q, idx) => {
+      const sel = q.querySelector(`input[name="q${idx+1}"]:checked`);
+      if (!sel) answeredAll = false;
+      else if (sel.value === "1") score++;
+    });
+
+    if (!answeredAll) {
+      testResult.innerHTML = "⚠️ Please answer all the questions.";
+      return;
+    }
+
+    const percent = Math.round((score / totalQuestions) * 100);
+
+    if (percent >= 50) {
+      // сақтаймыз және батырманы белсендрейміз
+      let unlockedLectures = Number(localStorage.getItem("unlockedLectures")) || 1;
+      if (unlockedLectures < nextLectureNum) {
+        unlockedLectures = nextLectureNum;
+        localStorage.setItem("unlockedLectures", String(unlockedLectures));
+      }
+
+      // егер lectures.js арқылы қосымша логика керек болса — шақырамыз
+      if (typeof window.unlockNextLecture === "function") {
+        try { window.unlockNextLecture(currentLectureNumber); } catch(e){ console.warn(e); }
+      }
+
+      // батырмаларды белсендер
+      enableNextButtons();
+
+      // хабар және автоматты маршрут
+      testResult.innerHTML = `🎉 Congratulations! Result: ${percent}% — The next lecture has been unlocked. Redirecting to the page in 2 seconds...`;
+      setTimeout(() => {
+        // сенімді түрде lectures.html-ге өтеміз
+        window.location.assign("lectures.html");
+      }, 2000);
+
+    } else {
+      // нәтиже нашар — көрсетеміз және "Қайта тапсыру" батырмасын шығарамыз
+      testResult.innerHTML = `😕 Result: ${percent}%. Please try again.`;
+      const retry = document.createElement("button");
+      retry.textContent = "🔁 Retake";
+      retry.style.marginTop = "10px";
+      retry.onclick = () => {
+        testForm.reset();
+        testResult.innerHTML = "";
+        document.querySelectorAll(".selected").forEach(s => s.classList.remove("selected"));
+      };
+      testResult.appendChild(document.createElement("br"));
+      testResult.appendChild(retry);
+    }
+  });
+
+  // Қате диагностикасы — егер батырма көрінеді, бірақ басылмай жатса, console-қа жазып береді
+  if (nextLectureStaticBtn) {
+    nextLectureStaticBtn.addEventListener("click", (ev) => {
+      if (!nextLectureStaticBtn.href || nextLectureStaticBtn.href.endsWith("#")) {
+        console.warn("nextLectureStaticBtn clicked but no valid href set. unlockedLectures:", localStorage.getItem("unlockedLectures"));
+      }
+    });
+  }
+});
+// 🌀 Варианттарды араластыру (әр жүктеген сайын реттілігі өзгереді)
+document.querySelectorAll(".test-question").forEach(div => {
+  // барлық label-дарды жинаймыз
+  const labels = Array.from(div.querySelectorAll("label"));
+  if (labels.length > 1) {
+    // Fisher–Yates араластыру алгоритмі
+    for (let i = labels.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [labels[i], labels[j]] = [labels[j], labels[i]];
+    }
+    // бұрынғы label-дарды өшіріп, жаңа реттілікпен қайта қосамыз
+    labels.forEach(label => div.appendChild(label));
+  }
+});
+
+</script>
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecture №7. Mathematical and computer modeling</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lectures.css">
+
+  <style>
+    body {
+      font-family: "Times New Roman", Times, serif;
+      background: #e8f5e9;
+      margin: 0;
+      color: #1b5e20;
+      user-select: none; /* запрет выделения текста */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+    }
+    main {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 10px;
+    }
+    .lecture-block {
+      background: #fff;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+      color: #1b5e20;
+    }
+    .lecture-block p {
+      line-height: 1.6;
+      margin-bottom: 15px;
+      color: #388e3c;
+      text-align: justify;
+    }
+    h2, h3 {
+      color: #2e7d32;
+      border-bottom: 2px solid #a5d6a7;
+      padding-bottom: 5px;
+      margin-top: 25px;
+    }
+    button {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      font-weight: 600;
+    }
+    button:hover {
+      background: #66bb6a;
+    }
+    .test-section {
+      display: none;
+      background: #fff;
+      border: 2px solid #81c784;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+    .test-question {
+      margin-bottom: 20px;
+    }
+    .test-question label {
+      display: block;
+      background: #c8e6c9;
+      margin: 6px 0;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .test-question label:hover { background: #a5d6a7; }
+    .test-question label.selected {
+      background: #81c784;
+      border: 2px solid #2e7d32;
+      font-weight: 600;
+    }
+    input[type="radio"] { display: none; }
+    .test-result {
+      margin-top: 15px;
+      font-weight: 600;
+    }
+    .next-btn {
+      display: none;
+      background: #2e7d32;
+      color: white;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 25px;
+      margin-top: 15px;
+      display: inline-block;
+    }
+    .footer {
+      background: #f7faf8;
+      text-align: center;
+      padding: 20px 0;
+      color: #555;
+      border-top: 1px solid #e0e0e0;
+      margin-top: 40px;
+    }
+    .navigation-controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    .nav-btn {
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+    }
+    .prev-btn {
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+    }
+    .next-btn-static {
+      background: #e0e0e0;
+      color: #757575;
+      pointer-events: none;
+    }
+    .scientific-method {
+            font-family: Arial, sans-serif;
+            /* Устанавливаем точную ширину контейнера, чтобы стабилизировать стрелку */
+            width: 400px; 
+            margin: 30px auto;
+            padding: 10px;
+            position: relative; 
+            /* Добавляем небольшой отступ справа, чтобы стрелка поместилась */
+            padding-right: 50px; 
+        }
+
+        /* Заголовок */
+        .title {
+            color: #000080; /* Темно-синий, как на изображении */
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        /* Общие стили для шагов */
+        .step {
+            background-color: #388e3c; /* Оранжево-коричневый цвет */
+            color: white;
+            padding: 15px 10px;
+            margin-bottom: 15px; 
+            border-radius: 5px; 
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+        }
+        
+        /* Фиксированный отступ для шага "Эксперимент", чтобы стрелка попадала в цель */
+        .step-3 {
+            margin-bottom: 15px;
+        }
+
+        .main-text {
+            font-size: 1.5em;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .sub-text {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        /* Стили для SVG (стрелки) */
+        .flow-arrow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 90%;
+            height: 50%;
+            pointer-events: none; /* Не мешаем кликать по блокам */
+            overflow: visible; 
+            /* Задаем область просмотра для корректной работы координат */
+            /* 450 - чуть больше ширины контейнера, 650 - полная высота */
+            viewBox="0 0 450 650"; 
+        }
+        .paragraph-indent {
+            /* Барлық абзацтарға 1.5em (шамамен 1.5 әріп ені) шегініс беру */
+            text-indent: 3em; 
+            margin-bottom: 1em; /* Абзацтар арасындағы бос орын */
+            text-align: justify; /* Мәтінді ені бойынша тегістеу (қосымша) */
+        }
+        /* ✅ 2. НАВИГАЦИЯ БАТЫРМАЛАРЫНЫҢ СТИЛДЕРІ */
+/* -------------------------------------------------------------------------------- */
+.navigation-controls {
+    max-width: 900px;
+    margin: 20px auto 40px;
+    display: flex; /* Батырмаларды бір қатарға қою */
+    justify-content: space-between; /* Батырмаларды екі жаққа айыру */
+    padding: 0 10px;
+}
+
+.nav-btn {
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+    min-width: 180px;
+}
+
+.prev-btn {
+    background: #4caf50; /* Жасыл реңк */
+    color: white;
+    border: 2px solid #388e3c;
+}
+
+.prev-btn:hover {
+    background: #66bb6a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.next-btn-static {
+    /* Әлі ашылмаған, бірақ бар келесі дәрістің батырмасы */
+    background: #e0e0e0; /* Сұр түс - жабық екенін білдіреді */
+    color: #757575;
+    border: 2px solid #bdbdbd;
+    cursor: not-allowed;
+    pointer-events: none; /* Басуға тыйым салу */
+    display: none; /* Бастапқыда жасыру */
+}
+.steps-container {
+            display: grid;
+            /* Сетка: 1-я колонка для номера, 2-я для текста */
+            grid-template-columns: auto 1fr;
+            grid-gap: 20px 20px; 
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        .step-card {
+            /* Блок текста занимает 2-ю колонку */
+            grid-column: 2 / 3; 
+            
+            background-color: #FFFFFF; /* Фон карточек: белый */
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            font-weight: 500;
+            /* Мягкая тень */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
+            position: relative;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            color: #1E1E1E; /* Текст в карточках */
+        }
+        
+        /* Стили для номера (который будет в первой колонке) */
+        .step-number {
+            /* Размещаем номер в 1-й колонке сетки */
+            grid-column: 1 / 2;
+            
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            text-align: center;
+            border-radius: 50%;
+            background-color: #2C7BE5; /* Главный акцент */
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            
+            /* Выравнивание номера вверху, чтобы линия выглядела правильно */
+            align-self: flex-start;
+            position: relative;
+        }
+
+        /* СОЕДИНИТЕЛЬНАЯ ЛИНИЯ (ВЕРТИКАЛЬНАЯ) */
+        .step-number::before {
+            content: '';
+            position: absolute;
+            /* Линия сверху */
+            top: -20px; 
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px; /* Толщина линии */
+            height: 20px; /* Высота линии до предыдущего номера */
+            background-color: #17A2B8; /* Доп. акцент: голубовато-бирюзовый */
+        }
+
+        /* Убираем линию над первым шагом */
+        .step-card:first-of-type .step-number::before {
+            content: none;
+        }
+
+        /* ======================================= */
+        /* Цветовые акценты (как в оригинальной схеме) */
+        /* ======================================= */
+
+        .yellow-block { border-left: 8px solid #FFDA47; }
+        .light-yellow-block { border-left: 8px solid #F8F49D; }
+        .light-green-block { border-left: 8px solid #92E898; }
+        .green-block { border-left: 8px solid #3CB371; }
+        .dark-blue-block { border-left: 8px solid #3867D6; }
+        .blue-block { border-left: 8px solid #5D9CEC; }
+        .teal-block { border-left: 8px solid #17A2B8; }
+        
+        /* Текст внутри карточек */
+        .text-content {
+            padding-left: 10px;
+        }
+ /* Бақылау түрлері (Cards) */
+        .control-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .control-card {
+            background-color: var(--color-card-bg);
+            padding: 15px;
+            border-left: 4px solid var(--color-accent-secondary);
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .control-card h4 {
+            color: var(--color-accent-secondary);
+            margin-top: 0;
+            font-size: 1.1em;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 5px;
+        }
+      section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: var(--color-card-bg);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        /* === ФОНДАҒЫ АНИМАЦИЯ === */
+    .science-bg {
+        position: fixed;
+        top: 0;
+        width: 120px;
+        height: 100%;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        opacity: 0.15;
+        pointer-events: none;
+        z-index: 1;
+        animation: float 12s ease-in-out infinite;
+    }
+
+    .science-bg.left {
+        left: 100px;
+        width: 250px;
+        background-size: 250px;
+        background-image: url('any1.png');
+
+    }
+
+    .science-bg.right {
+        right: 100px;
+   width: 250px;
+        background-image: url('any2.png');
+        animation-delay: 0s;
+        background-size: 250px;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-25px); }
+    }
+
+
+    @keyframes starsMove {
+        from { background-position: 0 0; }
+        to { background-position: 1000px 1000px; }
+    }
+
+    /* === МОБИЛЬДІК АДАПТАЦИЯ === */
+    @media (max-width: 768px) {
+        .literature-container {
+            padding: 20px;
+        }
+
+        .literature-container li {
+            padding-right: 15px;
+            padding-left: 45px;
+            font-size: 0.9rem;
+        }
+
+        .year-badge {
+            position: static;
+            display: block;
+            margin-top: 5px;
+            width: fit-content;
+        }
+
+        .literature-container li::before {
+            left: 15px;
+        }
+
+        /* Мобильде фон анимациясын өшіреміз */
+        .science-bg, .stars {
+            display: none;
+        }
+    }
+/* Келесі дәріс батырмасы тесттен өткен соң пайда болады.
+   nextLectureBtn - бұл тек нәтиже блогының ішіндегі батырма, 
+   ол 2 секундтан кейін бет ауыстыру үшін қолданылады. */
+  </style>
+</head>
+<body>
+<div class="science-bg left"></div>
+<div class="science-bg right"></div>
+<header class="header">
+  <h1>Lecture №7. Mathematical and computer modeling</h1>
+</header>
+
+<nav class="menu">
+  <ul>
+    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+    <li><a href="lectures.html" class="active"><i class="fas fa-book-open"></i> Lectures</a></li>
+  </ul>
+</nav>
+
+
+    <main>
+        <section class="lecture-block">
+            <div class="research-flow-new">
+   <h2>The purpose to get acquainted with mathematical and computer modeling.</h2>
+            <p class="paragraph-indent">
+               When using all the different real-world systems modeling work, each computer modeling requires six steps, which are performed in the following sequence:
+               <p><ol>
+                <li>problem statement;</li>
+                <li>creation of a mathematical model;</li>
+                <li>development of computer programs;</li>
+                <li>assessment of the adequacy of the model;</li>
+                <li>design of the experiment;</li>
+                <li>interpretation of modeling results.</li>
+            </ol></p>
+            </p>
+           <p class="paragraph-indent"><strong>Statement of the report. </strong>  Computer modeling should begin with the statement of the modeling problem, that is, it is necessary to take into account the limitations and the content of the modeling goal when creating a model. The goal is usually in the form of a question that needs to be answered; or in the form of a hypothesis to be tested; or in the form of an effect that must be evaluated. For example, computer modeling can be used to address the following issues: how the proposed algorithm affects the request of sensors in the operation of an automated control system with a complex set of technological processes, or the effect of a specific procedure in operational design on production costs. In addition, before modeling, it is necessary not only to ask questions, but also to formulate criteria for evaluating the possible answers to them.
+            </p>
+            <p class="paragraph-indent">The purpose of modeling may be to test one or more hypotheses about the behavior of some complex systems. How will the change of bus route affect the loading of cars, will it not lead to the violation of the ecological balance of artificial migration of some species of animals in the reserve? The hypothesis that is tested in each case, as well as the "acceptance" or "rejection" criteria that determine thecan be clearly formulated. Computer modeling can be used to evaluate the effects of dependent variables that describe the state of a system or some variables in revenue management. For example, the effect of the percentage of oxygen in blown air containing SO2 should be evaluated.</p>
+            <p class="paragraph-indent">To determine the limitations of modeling problems, it is necessary to determine the characteristics of the system to be studied. The first step in this path is to set boundary conditions. Further, the important parameters and variables of the system that characterize the object of study and allow to place the main limits of the modeling problem are identified.</p>
+            <p class="paragraph-indent"><strong>Creating a model.</strong> In a mathematical model, we will understand a set of relationships that relate its parameters, input signals, and cash conditions to the description time of a process in a system. The diversity of the elements of a complex system leads to different mathematical schemes. Among the mathematical schemes used in the study of complex systems, differential and various equations, Markov processes, systems of mass action, dynamic systems, aggregate systems, probabilistic automata have a special place.</p>
+            <p class="paragraph-indent">These schemes can be called typical mathematical schemes, apparently they are widely used in the study of complex systems. Manually developed mathematical methods increase the value of these schemes when used as a model of a complex system element in the study. But do not send in kind; any mathematical model is never an adequate process, only the basic appearance of the problem is represented by the problem before the researcher. This raises questions about the complexity of the mathematical model.</p>
+            <p class="paragraph-indent">On the one hand, we have to admit that truth systems are much more complex, and therefore mathematical models must be much more complex than they need to be. But this will only be true to some degree, creating a model is much more difficult, and distributing it will require a large amount of time. It is necessary to build a mathematical model that provides an accurate description of the state of the system and does not take much time to calculate and program.</p>
+            <p class="paragraph-indent">In mathematical modeling of complex systems, the mathematical model is transformed into a modeling algorithm, which limits the simple products that make up the process under study. To do this, the algorithm preserves the logical structure, the composition and nature of the information about the state of the process.</p>
+            <p class="paragraph-indent"><strong>Creating a program for a computer.</strong>At this stage, the developers of the model face the problem of describing it in a computer language in order to use a computer. The rapid transition to computer modeling leads to the development of a large number of special programming languages designed for this purpose. Experimentally, most of the proposed languages are focused on a specific mathematical scheme. For example, the GPSS language was designed to study mass service problems, while the simulation language was designed to simulate a large economic system characterized by econometric models.</p>
+            <p class="paragraph-indent">The use of special languages saves programming time. The advantage of special imitation languages is the presence of an error in their method, coincidence with the universal language. It should be borne in mind that in imitation research, universal languages are also widely used, mastering them with very necessary and useful properties for research. If there is a task to choose languages, then the correctness of this choice depends on the degree to which the researcher can master modeling methods. In some cases, a simple language that is easy to read and understand may be more valuable than other "rich" languages that are more difficult to use.</p>
+            <p class="paragraph-indent">In recent years, an impressive toolkit of computer modeling has been developed. Among them, the most famous tool for modeling visuvl, which is part of the MATLAB mathematical package, is SIMULINK.</p>
+            <p class="paragraph-indent"><strong>Evaluation of an adequate model.</strong>  In a complex system to which the objects of computer modeling belong, any model reflects a real process. The model is considered good if, despite its incompleteness, it literally expresses the effect of changes in the system. Therefore, it is necessary to check the degree of compliance of the actual process and model. there are three ways to check adequacy. Using the first of them, we make sure that the model is correct in the first approximation. For example, you should ask the following question: if its parameters take the thresholds, will the model not return false answers. The second approach to assessing the adequacy of the model consists in checking the initial assumptions. For example, what variables and parameters of the model are important and all important parameters of the object can be considered covered by the model. To explain the degree of coverage in the model of all parameters of an object, the modern method of statistical analysis is used. The third approach to assessing the adequacy of the model consists in checking the transformation of information from input to output. This approach is designed to use statistical selections for estimating average values and dipersions, for variance analysis, regression analysis, factor analysis, and spectral analysis.</p>
+            <p class="paragraph-indent">Thus, we should not always forget about consumers of information obtained through computer modeling. The development of a computer model should not be justified if it does not benefit the consumer. Paying attention to all this, we note the specific criteria that satisfy a good model. Such a model – user</p>
+            <p>
+                <ol>
+                    <li>friendly and simple;</li>
+                    <li>supportable in management;</li>
+                    <li>in a confident mind;</li>
+                    <li>a complete view of the possibilities of solving the main problem;</li>
+                    <li>be adaptive, allowing you to easily update data or make other modifications.</li>
+                </ol>
+            </p>
+            <p class="paragraph-indent"><strong>Designing an experiment. </strong>At the end of the model validity assessment period, it is necessary to launch (distribute) models in order to obtain the necessary information. The modeling result obtained during the process distribution described by the model of the force of interaction of random factors cannot objectively characterize the process of Model functionalization. Therefore, the values sought when studying a process by computer modeling methods are taken as the average value based on data from a large number of process distributions. Processing the modeling result. After experimenting with the model, you need to process its result. For a complex system and for a large number of distributions carried out during modeling, the amount of information about the state of the system can be so important that it is impossible to process and analyze it for storage in computer memory. Therefore, in order for the price of the sought value to gradually formalize along the course of modeling, it is necessary to organize the processing and fixing of the modeling result.</p>
+           <p class="paragraph-indent">If random factors are taken into account in the modeling of some systems, then random variables will be included in the modeling results. In this case, the mean of the other probabilistic characteristics and variance corresponding to the random variable obtained by multiplication modeling is used as the estimate of the sought value.</p>
+           <p class="paragraph-indent">The simulation steps described above will be required in any other study, such as system analysis and operations research.</p>
+           
+
+           <div class="navigation-controls">
+            <a id="prevLectureStaticBtn" class="prev-btn prev-btn-static" href="lecture6.html">⬅️
+ Previous lecture</a>
+    <a id="nextLectureStaticBtn" class="nav-btn next-btn-static" href="#">Next lecture ➡️</a>
+</div>
+            <button id="startTestBtn">🧠 Start the test</button>
+            
+
+
+  </section>
+
+  <section class="test-section" id="testSection">
+    <h3>Test on Lecture 7</h3>
+
+    <form id="testForm">
+      <div class="test-question">
+          <p>1. What is a model:</p>
+          <label><input type="radio" name="q1" value="1" onclick="handleOptionSelect(this)"> simplified image of a real object, phenomenon or process </label>
+          <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> direct Observation of the phenomenon </label>
+          <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> data collection </label>
+          <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> hypothesis</label>
+          <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> program code </label>
+        </div>
+        <div class="test-question">
+          <p>2. Purpose of mathematical modeling:</p>
+          <label><input type="radio" name="q2" value="1" onclick="handleOptionSelect(this)"> description and prediction of specific processes </label>
+          <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> conducting a survey </label>
+          <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> data collection only </label>
+          <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> documentation </label>
+          <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> failure to conduct an analysis </label>
+        </div>
+        <div class="test-question">
+          <p>3. Computer modeling means:</p>
+          <label><input type="radio" name="q3" value="1" onclick="handleOptionSelect(this)"> Implementation and analysis of mathematical models through a computer </label>
+          <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> manual calculation only </label>
+          <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> drawing up a table </label>
+          <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> data storage </label>
+          <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> writing </label>
+        </div>
+        <div class="test-question">
+          <p>4. Basic elements of the mathematical model:</p>
+          <label><input type="radio" name="q4" value="1" onclick="handleOptionSelect(this)"> Variables, parameters, equations</label>
+          <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> graphics, images, text </label>
+          <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> database </label>
+          <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> test questions </label>
+          <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> tables and drawings </label>
+        </div>
+        <div class="test-question">
+          <p>5. Advantages of computer modeling:</p>
+          <label><input type="radio" name="q5" value="1" onclick="handleOptionSelect(this)"> calculation and visualization of complex processes in a short time </label>
+          <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> extend the time </label>
+          <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> calculation of the result manually </label>
+          <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)">restriction of Mathematical Methods </label>
+          <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> data reduction </label>
+        </div>
+        <div class="test-question">
+          <p>6. Stages of the modeling process:</p>
+          <label><input type="radio" name="q6" value="1" onclick="handleOptionSelect(this)"> problem setting, model building, calculation, analysis of the result </label>
+          <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> copy the result </label>
+          <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> table filling </label>
+          <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> data recording </label>
+          <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> control </label>
+        </div>
+        <div class="test-question">
+          <p>7. Programs used in computer modeling:</p>
+          <label><input type="radio" name="q7" value="1" onclick="handleOptionSelect(this)"> MATLAB, Simulink, Python, AnyLogic </label>
+          <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> Word, Excel </label>
+          <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> Paint, Photoshop </label>
+          <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> PowerPoint </label>
+          <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> Access </label>
+        </div>
+        <div class="test-question">
+          <p>8. Types of mathematical models:</p>
+          <label><input type="radio" name="q8" value="1" onclick="handleOptionSelect(this)"> analytical, statistical, simulation </label>
+          <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> artistic, musical </label>
+          <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> Visual only </label>
+          <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> Test </label>
+          <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> Literary </label>
+        </div>
+        <div class="test-question">
+          <p>9. Simulation modeling means:</p>
+          <label><input type="radio" name="q9" value="1" onclick="handleOptionSelect(this)"> computer simulation of the operation of a real system over time </label>
+          <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> copy document </label>
+          <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> data storage </label>
+          <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> writing a theory </label>
+          <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> conducting the Test </label>
+        </div>
+        <div class="test-question">
+          <p>10. The role of modeling in scientific research:</p>
+          <label><input type="radio" name="q10" value="1" onclick="handleOptionSelect(this)"> allows you to make predictions, make decisions and optimize processes </label>
+          <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> increases scientific unemployment </label>
+          <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> reduces data </label>
+          <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> gives random results </label>
+          <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> only helps in monitoring </label>
+        </div>
+
+      <button type="submit">✅ Тапсыру</button>
+    </form>
+
+    <div class="test-result" id="testResult"></div>
+   
+  </section>
+</main>
+
+<footer class="footer">
+  <p>© Certificate No. 18588 dated June 10, 2021, on the inclusion of information in the State Register of Rights to Objects Protected by Copyright.</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const startBtn = document.getElementById("startTestBtn");
+  const testSection = document.getElementById("testSection");
+  const testForm = document.getElementById("testForm");
+  const testResult = document.getElementById("testResult");
+  const nextLectureBtn = document.getElementById("nextLectureBtn"); // ішкі "Келесі дәріс" (тест нәтижесінде көрсетілетін)
+  const nextLectureStaticBtn = document.getElementById("nextLectureStaticBtn"); // жоғарғы навигациядағы батырма
+
+  const lectureMatch = window.location.pathname.match(/lecture(\d+)\.html$/);
+  const currentLectureNumber = lectureMatch ? parseInt(lectureMatch[1], 10) : 1;
+  const nextLectureNum = currentLectureNumber + 1;
+
+  // --- Утилиталар: батырмаларды белсендіріп қою ---
+  function enableNextButtons() {
+    // ішкі батырға сілтеме қойып көрсетеміз
+    if (nextLectureBtn) {
+      nextLectureBtn.href = `lecture${nextLectureNum}.html`;
+      nextLectureBtn.style.display = "inline-block";
+      nextLectureBtn.style.pointerEvents = "auto";
+    }
+
+    // жоғарғы навигациядағы батырма
+    if (nextLectureStaticBtn) {
+      nextLectureStaticBtn.style.display = "inline-block";
+      nextLectureStaticBtn.classList.remove("next-btn-static");
+      nextLectureStaticBtn.classList.add("prev-btn");
+      nextLectureStaticBtn.href = `lecture${nextLectureNum}.html`;
+      nextLectureStaticBtn.style.pointerEvents = "auto";
+      nextLectureStaticBtn.textContent = "➡️ Next lecture";
+    }
+  }
+
+  function hideNextStatic() {
+    if (nextLectureStaticBtn) nextLectureStaticBtn.style.display = "none";
+  }
+
+  // Іске қосылғанда: егер localStorage-те келесі дәріс ашылған болса, батырманы белсендір
+  const unlocked = Number(localStorage.getItem("unlockedLectures")) || 1;
+  if (unlocked >= nextLectureNum) {
+    enableNextButtons();
+  } else {
+    hideNextStatic();
+  }
+
+  // --- Тест логикасы (қарапайым) ---
+  startBtn && startBtn.addEventListener("click", () => {
+    testSection.style.display = "block";
+    startBtn.style.display = "none";
+  });
+
+  // жауапты визуалды ерекшелеп қою
+  document.querySelectorAll("input[type='radio']").forEach(radio => {
+    radio.addEventListener("change", () => {
+      const group = document.querySelectorAll(`input[name='${radio.name}']`);
+      group.forEach(r => r.parentElement.classList.remove("selected"));
+      radio.parentElement.classList.add("selected");
+    });
+  });
+
+  // submit өңдеуші: нәтиже есептеліп, қажет болса батырма белсенеді
+  testForm && testForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const qDivs = Array.from(document.querySelectorAll(".test-question"));
+    const totalQuestions = qDivs.length;
+    let answeredAll = true;
+    let score = 0;
+
+    qDivs.forEach((q, idx) => {
+      const sel = q.querySelector(`input[name="q${idx+1}"]:checked`);
+      if (!sel) answeredAll = false;
+      else if (sel.value === "1") score++;
+    });
+
+    if (!answeredAll) {
+      testResult.innerHTML = "⚠️ Please answer all the questions.";
+      return;
+    }
+
+    const percent = Math.round((score / totalQuestions) * 100);
+
+    if (percent >= 50) {
+      // сақтаймыз және батырманы белсендрейміз
+      let unlockedLectures = Number(localStorage.getItem("unlockedLectures")) || 1;
+      if (unlockedLectures < nextLectureNum) {
+        unlockedLectures = nextLectureNum;
+        localStorage.setItem("unlockedLectures", String(unlockedLectures));
+      }
+
+      // егер lectures.js арқылы қосымша логика керек болса — шақырамыз
+      if (typeof window.unlockNextLecture === "function") {
+        try { window.unlockNextLecture(currentLectureNumber); } catch(e){ console.warn(e); }
+      }
+
+      // батырмаларды белсендер
+      enableNextButtons();
+
+      // хабар және автоматты маршрут
+      testResult.innerHTML = `🎉 Congratulations! Result: ${percent}% — The next lecture has been unlocked. Redirecting to the page in 2 seconds...`;
+      setTimeout(() => {
+        // сенімді түрде lectures.html-ге өтеміз
+        window.location.assign("lectures.html");
+      }, 2000);
+
+    } else {
+      // нәтиже нашар — көрсетеміз және "Қайта тапсыру" батырмасын шығарамыз
+      testResult.innerHTML = `😕 Result: ${percent}%. Please try again.`;
+      const retry = document.createElement("button");
+      retry.textContent = "🔁 Retake";
+      retry.style.marginTop = "10px";
+      retry.onclick = () => {
+        testForm.reset();
+        testResult.innerHTML = "";
+        document.querySelectorAll(".selected").forEach(s => s.classList.remove("selected"));
+      };
+      testResult.appendChild(document.createElement("br"));
+      testResult.appendChild(retry);
+    }
+  });
+
+  // Қате диагностикасы — егер батырма көрінеді, бірақ басылмай жатса, console-қа жазып береді
+  if (nextLectureStaticBtn) {
+    nextLectureStaticBtn.addEventListener("click", (ev) => {
+      if (!nextLectureStaticBtn.href || nextLectureStaticBtn.href.endsWith("#")) {
+        console.warn("nextLectureStaticBtn clicked but no valid href set. unlockedLectures:", localStorage.getItem("unlockedLectures"));
+      }
+    });
+  }
+});
+// 🌀 Варианттарды араластыру (әр жүктеген сайын реттілігі өзгереді)
+document.querySelectorAll(".test-question").forEach(div => {
+  // барлық label-дарды жинаймыз
+  const labels = Array.from(div.querySelectorAll("label"));
+  if (labels.length > 1) {
+    // Fisher–Yates араластыру алгоритмі
+    for (let i = labels.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [labels[i], labels[j]] = [labels[j], labels[i]];
+    }
+    // бұрынғы label-дарды өшіріп, жаңа реттілікпен қайта қосамыз
+    labels.forEach(label => div.appendChild(label));
+  }
+});
+
+</script>
+
+
+
+<script type="text/javascript" 
+  async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+
+</body>
+</html>

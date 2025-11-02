@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecture №5. Application</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lectures.css">
+
+  <style>
+    body {
+      font-family: "Times New Roman", Times, serif;
+      background: #e8f5e9;
+      margin: 0;
+      color: #1b5e20;
+        user-select: none; /* запрет выделения текста */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+    }
+    main {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 10px;
+    }
+    .lecture-block {
+      background: #fff;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+      color: #1b5e20;
+    }
+    .lecture-block p {
+      line-height: 1.6;
+      margin-bottom: 15px;
+      color: #388e3c;
+      text-align: justify;
+    }
+    h2, h3 {
+      color: #2e7d32;
+      border-bottom: 2px solid #a5d6a7;
+      padding-bottom: 5px;
+      margin-top: 25px;
+    }
+    button {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      font-weight: 600;
+    }
+    button:hover {
+      background: #66bb6a;
+    }
+    .test-section {
+      display: none;
+      background: #fff;
+      border: 2px solid #81c784;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+    .test-question {
+      margin-bottom: 20px;
+    }
+    .test-question label {
+      display: block;
+      background: #c8e6c9;
+      margin: 6px 0;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .test-question label:hover { background: #a5d6a7; }
+    .test-question label.selected {
+      background: #81c784;
+      border: 2px solid #2e7d32;
+      font-weight: 600;
+    }
+    input[type="radio"] { display: none; }
+    .test-result {
+      margin-top: 15px;
+      font-weight: 600;
+    }
+    .next-btn {
+      display: none;
+      background: #2e7d32;
+      color: white;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 25px;
+      margin-top: 15px;
+      display: inline-block;
+    }
+    .footer {
+      background: #f7faf8;
+      text-align: center;
+      padding: 20px 0;
+      color: #555;
+      border-top: 1px solid #e0e0e0;
+      margin-top: 40px;
+    }
+    .navigation-controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    .nav-btn {
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+    }
+    .prev-btn {
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+    }
+    .next-btn-static {
+      background: #e0e0e0;
+      color: #757575;
+      pointer-events: none;
+    }
+    .scientific-method {
+            font-family: Arial, sans-serif;
+            /* Устанавливаем точную ширину контейнера, чтобы стабилизировать стрелку */
+            width: 400px; 
+            margin: 30px auto;
+            padding: 10px;
+            position: relative; 
+            /* Добавляем небольшой отступ справа, чтобы стрелка поместилась */
+            padding-right: 50px; 
+        }
+
+        /* Заголовок */
+        .title {
+            color: #000080; /* Темно-синий, как на изображении */
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        /* Общие стили для шагов */
+        .step {
+            background-color: #388e3c; /* Оранжево-коричневый цвет */
+            color: white;
+            padding: 15px 10px;
+            margin-bottom: 15px; 
+            border-radius: 5px; 
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+        }
+        
+        /* Фиксированный отступ для шага "Эксперимент", чтобы стрелка попадала в цель */
+        .step-3 {
+            margin-bottom: 15px;
+        }
+
+        .main-text {
+            font-size: 1.5em;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .sub-text {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        /* Стили для SVG (стрелки) */
+        .flow-arrow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 90%;
+            height: 50%;
+            pointer-events: none; /* Не мешаем кликать по блокам */
+            overflow: visible; 
+            /* Задаем область просмотра для корректной работы координат */
+            /* 450 - чуть больше ширины контейнера, 650 - полная высота */
+            viewBox="0 0 450 650"; 
+        }
+        .paragraph-indent {
+            /* Барлық абзацтарға 1.5em (шамамен 1.5 әріп ені) шегініс беру */
+            text-indent: 3em; 
+            margin-bottom: 1em; /* Абзацтар арасындағы бос орын */
+            text-align: justify; /* Мәтінді ені бойынша тегістеу (қосымша) */
+        }
+        /* ✅ 2. НАВИГАЦИЯ БАТЫРМАЛАРЫНЫҢ СТИЛДЕРІ */
+/* -------------------------------------------------------------------------------- */
+.navigation-controls {
+    max-width: 900px;
+    margin: 20px auto 40px;
+    display: flex; /* Батырмаларды бір қатарға қою */
+    justify-content: space-between; /* Батырмаларды екі жаққа айыру */
+    padding: 0 10px;
+}
+
+.nav-btn {
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+    min-width: 180px;
+}
+
+.prev-btn {
+    background: #4caf50; /* Жасыл реңк */
+    color: white;
+    border: 2px solid #388e3c;
+}
+
+.prev-btn:hover {
+    background: #66bb6a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.next-btn-static {
+    /* Әлі ашылмаған, бірақ бар келесі дәрістің батырмасы */
+    background: #e0e0e0; /* Сұр түс - жабық екенін білдіреді */
+    color: #757575;
+    border: 2px solid #bdbdbd;
+    cursor: not-allowed;
+    pointer-events: none; /* Басуға тыйым салу */
+    display: none; /* Бастапқыда жасыру */
+}
+.steps-container {
+            display: grid;
+            /* Сетка: 1-я колонка для номера, 2-я для текста */
+            grid-template-columns: auto 1fr;
+            grid-gap: 20px 20px; 
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        .step-card {
+            /* Блок текста занимает 2-ю колонку */
+            grid-column: 2 / 3; 
+            
+            background-color: #FFFFFF; /* Фон карточек: белый */
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            font-weight: 500;
+            /* Мягкая тень */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
+            position: relative;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            color: #1E1E1E; /* Текст в карточках */
+        }
+        
+        /* Стили для номера (который будет в первой колонке) */
+        .step-number {
+            /* Размещаем номер в 1-й колонке сетки */
+            grid-column: 1 / 2;
+            
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            text-align: center;
+            border-radius: 50%;
+            background-color: #2C7BE5; /* Главный акцент */
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            
+            /* Выравнивание номера вверху, чтобы линия выглядела правильно */
+            align-self: flex-start;
+            position: relative;
+        }
+
+        /* СОЕДИНИТЕЛЬНАЯ ЛИНИЯ (ВЕРТИКАЛЬНАЯ) */
+        .step-number::before {
+            content: '';
+            position: absolute;
+            /* Линия сверху */
+            top: -20px; 
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px; /* Толщина линии */
+            height: 20px; /* Высота линии до предыдущего номера */
+            background-color: #17A2B8; /* Доп. акцент: голубовато-бирюзовый */
+        }
+
+        /* Убираем линию над первым шагом */
+        .step-card:first-of-type .step-number::before {
+            content: none;
+        }
+
+        /* ======================================= */
+        /* Цветовые акценты (как в оригинальной схеме) */
+        /* ======================================= */
+
+        .yellow-block { border-left: 8px solid #FFDA47; }
+        .light-yellow-block { border-left: 8px solid #F8F49D; }
+        .light-green-block { border-left: 8px solid #92E898; }
+        .green-block { border-left: 8px solid #3CB371; }
+        .dark-blue-block { border-left: 8px solid #3867D6; }
+        .blue-block { border-left: 8px solid #5D9CEC; }
+        .teal-block { border-left: 8px solid #17A2B8; }
+        
+        /* Текст внутри карточек */
+        .text-content {
+            padding-left: 10px;
+        }
+ /* Бақылау түрлері (Cards) */
+        .control-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .control-card {
+            background-color: var(--color-card-bg);
+            padding: 15px;
+            border-left: 4px solid var(--color-accent-secondary);
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .control-card h4 {
+            color: var(--color-accent-secondary);
+            margin-top: 0;
+            font-size: 1.1em;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 5px;
+        }
+      section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: var(--color-card-bg);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        /* === ФОНДАҒЫ АНИМАЦИЯ === */
+    .science-bg {
+        position: fixed;
+        top: 0;
+        width: 120px;
+        height: 100%;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        opacity: 0.15;
+        pointer-events: none;
+        z-index: 1;
+        animation: float 12s ease-in-out infinite;
+    }
+
+    .science-bg.left {
+        left: 100px;
+        width: 250px;
+        background-size: 250px;
+        background-image: url('any1.png');
+
+    }
+
+    .science-bg.right {
+        right: 100px;
+   width: 250px;
+        background-image: url('any2.png');
+        animation-delay: 0s;
+        background-size: 250px;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-25px); }
+    }
+
+
+    @keyframes starsMove {
+        from { background-position: 0 0; }
+        to { background-position: 1000px 1000px; }
+    }
+
+    /* === МОБИЛЬДІК АДАПТАЦИЯ === */
+    @media (max-width: 768px) {
+        .literature-container {
+            padding: 20px;
+        }
+
+        .literature-container li {
+            padding-right: 15px;
+            padding-left: 45px;
+            font-size: 0.9rem;
+        }
+
+        .year-badge {
+            position: static;
+            display: block;
+            margin-top: 5px;
+            width: fit-content;
+        }
+
+        .literature-container li::before {
+            left: 15px;
+        }
+
+        /* Мобильде фон анимациясын өшіреміз */
+        .science-bg, .stars {
+            display: none;
+        }
+    }
+/* Келесі дәріс батырмасы тесттен өткен соң пайда болады.
+   nextLectureBtn - бұл тек нәтиже блогының ішіндегі батырма, 
+   ол 2 секундтан кейін бет ауыстыру үшін қолданылады. */
+  </style>
+</head>
+<body>
+<div class="science-bg left"></div>
+<div class="science-bg right"></div>
+<header class="header">
+  <h1>Lecture №5. Application</h1>
+</header>
+
+<nav class="menu">
+  <ul>
+    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+    <li><a href="lectures.html" class="active"><i class="fas fa-book-open"></i> Lectures</a></li>
+  </ul>
+</nav>
+
+
+    <main>
+        <section class="lecture-block">
+            <div class="research-flow-new">
+   
+
+            <h2>Purpose: learn how to use mathematical methods in research.</h2>
+            <p class="paragraph-indent">
+               Solving practical problems by mathematical methods is carried out through the mathematical structure of problems (ie mastering mathematical models). Methods are selected for the analysis of mathematical results, the study of mathematical models.
+            </p>
+            
+            <p class="paragraph-indent"> The <B>mathematical structure of problems</B> is usually a geometric representation, function, system of equations, numbers, and so on. as follows. The representation of an object can be continuous or discrete, deterministic or stochastic and other mathematical forms.</p>
+            <p class="paragraph-indent"><strong>Mathematical module</strong> is a system of mathematical relations that represents the object, process, scene under study through a system of formulas, functions, equations, equations. The first stage of mathematical modeling is the creation of problems, the definition of the purpose of the study and the object, the memorization of the object and the definition of criteria for their management.</p>
+            <p class="paragraph-indent">If the reports are incorrect or incomplete, it will negatively affect the results of all subsequent stages. At this stage, the creation of the boundaries of the area of influence of the object under study plays a very important role.</p>
+            <p class="paragraph-indent">The boundary of the object's area of influence is determined by the interaction with the internal object.</p>
+            <p class="paragraph-indent">The next stage of modeling is to choose the type of mathematical model. The choice of the type of mathematical model determines the direction of all research. They are usually created by several models. In the study, they compare their findings and get the best fit. </p>
+            <p class="paragraph-indent">When choosing the type of mathematical models, the analysis of the processing experiment determines whether the object or process is linear or nonlinear, dynamic or statistical, stationary or non-stationary, as well as deterministic.</p>
+            <p class="paragraph-indent">The process of choosing a mathematical model ends with the creation of several controls: types of controllers, measurements, series, relationship characteristics, extreme conditions, boundary conditions, mathematical closure, physical meaning, stability of models.</p>
+
+            <div class="control-grid">
+            
+            <div class="control-card">
+                <h3>1. Measurement control</h3>
+                <p>is usually carried out only if the same measurements are collected and equated.</p>
+            </div>
+
+            <div class="control-card">
+                <h3>2. Row control</h3>
+                <p>is aimed at expanding models. Here, the rows are defined by the sum of the values and when the low-value connectors are obtained.</p>
+            </div>
+            
+            <div class="control-card">
+                <h3>3. Access characteristics control</h3>
+                <p>is performed when selecting the rate and direction of change from one value to another. The direction and velocity of the mathematical model must correspond to the physical value of the problem.</p>
+            </div>
+
+            <div class="control-card">
+                <h3>4. Extreme conditions control</h3>
+                <p>is used when solving parameter modules when approaching zero or infinity.</p>
+            </div>
+            
+            <div class="control-card">
+                <h3>5. Boundary condition control</h3>
+                <p>is the verification of the conformity of mathematical models with the boundary condition, derived from the calculated value. In this case, it is checked that the boundary condition is set during the creation of the function and that this function is satisfied in this case.</p>
+            </div>
+
+            <div class="control-card">
+                <h3>6. Mathematical closure control</h3>
+                <p>is checked when the mathematical model gives the same solution.</p>
+            </div>
+
+            <div class="control-card">
+                <h3>7. Control of physical values</h3>
+                <p>includes checking the physical structure of the intermediate connection when creating mathematical models.</p>
+            </div>
+
+            <div class="control-card">
+                <h3>8. Models stability control</h3>
+                <p>the values of the object at certain intervals, which do not lead to changes in the solution, are checked.</p>
+            </div>
+
+        </div>
+
+           <div class="navigation-controls">
+            <a id="prevLectureStaticBtn" class="prev-btn prev-btn-static" href="lecture4.html">⬅️
+ Previous lecture</a>
+    <a id="nextLectureStaticBtn" class="nav-btn next-btn-static" href="#">Next lecture ➡️</a>
+</div>
+            <button id="startTestBtn">🧠 Start the test</button>
+            
+
+
+  </section>
+
+  <section class="test-section" id="testSection">
+    <h3>Test on Lecture 5</h3>
+
+    <form id="testForm">
+      <div class="test-question">
+          <p>1. What does the term “application” generally refer to in research?</p>
+          <label><input type="radio" name="q1" value="1" onclick="handleOptionSelect(this)"> The practical use of research results in real-world situations </label>
+          <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> Theoretical background of the study </label>
+          <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> Data collection methods only</label>
+          <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> The process of writing a literature review </label>
+          <label><input type="radio" name="q1" value="0" onclick="handleOptionSelect(this)"> The selection of research participants </label>
+        </div>
+        <div class="test-question">
+          <p>2. The main goal of applying research results is to:</p>
+          <label><input type="radio" name="q2" value="1" onclick="handleOptionSelect(this)"> Solve real-life problems using scientific findings </label>
+          <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> Extend the literature base </label>
+          <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> Improve academic writing </label>
+          <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> Increase the number of citations </label>
+          <label><input type="radio" name="q2" value="0" onclick="handleOptionSelect(this)"> Simplify data collection </label>
+        </div>
+        <div class="test-question">
+          <p>3. Which field is most closely related to applied research?</p>
+          <label><input type="radio" name="q3" value="1" onclick="handleOptionSelect(this)"> Engineering and technology </label>
+          <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> Linguistics only </label>
+          <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> Pure mathematics </label>
+          <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> Philosophy </label>
+          <label><input type="radio" name="q3" value="0" onclick="handleOptionSelect(this)"> Art history </label>
+        </div>
+        <div class="test-question">
+          <p>4. What distinguishes applied research from basic research?</p>
+          <label><input type="radio" name="q4" value="1" onclick="handleOptionSelect(this)"> Applied research focuses on practical outcomes </label>
+          <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> Basic research always involves experiments </label>
+          <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> Applied research ignores theory </label>
+          <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> Basic research is not scientific </label>
+          <label><input type="radio" name="q4" value="0" onclick="handleOptionSelect(this)"> Applied research does not require data </label>
+        </div>
+        <div class="test-question">
+          <p>5. An example of an application of scientific research is:</p>
+          <label><input type="radio" name="q5" value="1" onclick="handleOptionSelect(this)"> Using AI models in healthcare for diagnosis </label>
+          <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> Writing a theoretical paper on gravity </label>
+          <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> Discussing past discoveries </label>
+          <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> Reviewing historical methods </label>
+          <label><input type="radio" name="q5" value="0" onclick="handleOptionSelect(this)"> Explaining scientific terminology </label>
+        </div>
+        <div class="test-question">
+          <p>6. What is the first step in applying research results?</p>
+          <label><input type="radio" name="q6" value="1" onclick="handleOptionSelect(this)"> Identifying areas where results can be used </label>
+          <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> Publishing the study </label>
+          <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> Presenting at a conference </label>
+          <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> Creating new hypotheses </label>
+          <label><input type="radio" name="q6" value="0" onclick="handleOptionSelect(this)"> Writing a conclusion </label>
+        </div>
+        <div class="test-question">
+          <p>7. Why is evaluation important in the application process?</p>
+          <label><input type="radio" name="q7" value="1" onclick="handleOptionSelect(this)"> To assess how effective the applied solution is </label>
+          <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> To rewrite the research question </label>
+          <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> To find new literature sources </label>
+          <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> To reduce the experiment duration </label>
+          <label><input type="radio" name="q7" value="0" onclick="handleOptionSelect(this)"> To make the study shorter </label>
+        </div>
+        <div class="test-question">
+          <p>8. What is meant by “implementation” in applied research?</p>
+          <label><input type="radio" name="q8" value="1" onclick="handleOptionSelect(this)"> Putting theoretical findings into practical use </label>
+          <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> Creating new theories only </label>
+          <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> Editing the research report </label>
+          <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> Translating materials into another language </label>
+          <label><input type="radio" name="q8" value="0" onclick="handleOptionSelect(this)"> Listing all used references </label>
+        </div>
+        <div class="test-question">
+          <p>9. Which of the following is an example of technological application?</p>
+          <label><input type="radio" name="q9" value="1" onclick="handleOptionSelect(this)"> Developing renewable energy systems </label>
+          <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> Writing a novel about science </label>
+          <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> Teaching grammar rules </label>
+          <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> Reading research articles </label>
+          <label><input type="radio" name="q9" value="0" onclick="handleOptionSelect(this)"> Memorizing data tables </label>
+        </div>
+        <div class="test-question">
+          <p>10. Why is application important for society?</p>
+          <label><input type="radio" name="q10" value="1" onclick="handleOptionSelect(this)"> It transforms scientific knowledge into useful innovations </label>
+          <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> It increases the number of academic journals </label>
+          <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> It limits scientific progress </label>
+          <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> It replaces education systems </label>
+          <label><input type="radio" name="q10" value="0" onclick="handleOptionSelect(this)"> It reduces the need for experiments </label>
+        </div>
+
+      <button type="submit">✅ Submit</button>
+    </form>
+
+    <div class="test-result" id="testResult"></div>
+   
+  </section>
+</main>
+
+<footer class="footer">
+  <p>© Certificate No. 18588 dated June 10, 2021, on the inclusion of information in the State Register of Rights to Objects Protected by Copyright.</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const startBtn = document.getElementById("startTestBtn");
+  const testSection = document.getElementById("testSection");
+  const testForm = document.getElementById("testForm");
+  const testResult = document.getElementById("testResult");
+  const nextLectureBtn = document.getElementById("nextLectureBtn"); // ішкі "Келесі дәріс" (тест нәтижесінде көрсетілетін)
+  const nextLectureStaticBtn = document.getElementById("nextLectureStaticBtn"); // жоғарғы навигациядағы батырма
+
+  const lectureMatch = window.location.pathname.match(/lecture(\d+)\.html$/);
+  const currentLectureNumber = lectureMatch ? parseInt(lectureMatch[1], 10) : 1;
+  const nextLectureNum = currentLectureNumber + 1;
+
+  // --- Утилиталар: батырмаларды белсендіріп қою ---
+  function enableNextButtons() {
+    // ішкі батырға сілтеме қойып көрсетеміз
+    if (nextLectureBtn) {
+      nextLectureBtn.href = `lecture${nextLectureNum}.html`;
+      nextLectureBtn.style.display = "inline-block";
+      nextLectureBtn.style.pointerEvents = "auto";
+    }
+
+    // жоғарғы навигациядағы батырма
+    if (nextLectureStaticBtn) {
+      nextLectureStaticBtn.style.display = "inline-block";
+      nextLectureStaticBtn.classList.remove("next-btn-static");
+      nextLectureStaticBtn.classList.add("prev-btn");
+      nextLectureStaticBtn.href = `lecture${nextLectureNum}.html`;
+      nextLectureStaticBtn.style.pointerEvents = "auto";
+      nextLectureStaticBtn.textContent = "➡️ Next lecture";
+    }
+  }
+
+  function hideNextStatic() {
+    if (nextLectureStaticBtn) nextLectureStaticBtn.style.display = "none";
+  }
+
+  // Іске қосылғанда: егер localStorage-те келесі дәріс ашылған болса, батырманы белсендір
+  const unlocked = Number(localStorage.getItem("unlockedLectures")) || 1;
+  if (unlocked >= nextLectureNum) {
+    enableNextButtons();
+  } else {
+    hideNextStatic();
+  }
+
+  // --- Тест логикасы (қарапайым) ---
+  startBtn && startBtn.addEventListener("click", () => {
+    testSection.style.display = "block";
+    startBtn.style.display = "none";
+  });
+
+  // жауапты визуалды ерекшелеп қою
+  document.querySelectorAll("input[type='radio']").forEach(radio => {
+    radio.addEventListener("change", () => {
+      const group = document.querySelectorAll(`input[name='${radio.name}']`);
+      group.forEach(r => r.parentElement.classList.remove("selected"));
+      radio.parentElement.classList.add("selected");
+    });
+  });
+
+  // submit өңдеуші: нәтиже есептеліп, қажет болса батырма белсенеді
+  testForm && testForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const qDivs = Array.from(document.querySelectorAll(".test-question"));
+    const totalQuestions = qDivs.length;
+    let answeredAll = true;
+    let score = 0;
+
+    qDivs.forEach((q, idx) => {
+      const sel = q.querySelector(`input[name="q${idx+1}"]:checked`);
+      if (!sel) answeredAll = false;
+      else if (sel.value === "1") score++;
+    });
+
+    if (!answeredAll) {
+      testResult.innerHTML = "⚠️ Please answer all the questions.";
+      return;
+    }
+
+    const percent = Math.round((score / totalQuestions) * 100);
+
+    if (percent >= 50) {
+      // сақтаймыз және батырманы белсендрейміз
+      let unlockedLectures = Number(localStorage.getItem("unlockedLectures")) || 1;
+      if (unlockedLectures < nextLectureNum) {
+        unlockedLectures = nextLectureNum;
+        localStorage.setItem("unlockedLectures", String(unlockedLectures));
+      }
+
+      // егер lectures.js арқылы қосымша логика керек болса — шақырамыз
+      if (typeof window.unlockNextLecture === "function") {
+        try { window.unlockNextLecture(currentLectureNumber); } catch(e){ console.warn(e); }
+      }
+
+      // батырмаларды белсендер
+      enableNextButtons();
+
+      // хабар және автоматты маршрут
+      testResult.innerHTML = `🎉 Congratulations! Result: ${percent}% — The next lecture has been unlocked. Redirecting to the page in 2 seconds...`;
+      setTimeout(() => {
+        // сенімді түрде lectures.html-ге өтеміз
+        window.location.assign("lectures.html");
+      }, 2000);
+
+    } else {
+      // нәтиже нашар — көрсетеміз және "Қайта тапсыру" батырмасын шығарамыз
+      testResult.innerHTML = `😕 Result: ${percent}%. Please try again.`;
+      const retry = document.createElement("button");
+      retry.textContent = "🔁 Retake";
+      retry.style.marginTop = "10px";
+      retry.onclick = () => {
+        testForm.reset();
+        testResult.innerHTML = "";
+        document.querySelectorAll(".selected").forEach(s => s.classList.remove("selected"));
+      };
+      testResult.appendChild(document.createElement("br"));
+      testResult.appendChild(retry);
+    }
+  });
+
+  // Қате диагностикасы — егер батырма көрінеді, бірақ басылмай жатса, console-қа жазып береді
+  if (nextLectureStaticBtn) {
+    nextLectureStaticBtn.addEventListener("click", (ev) => {
+      if (!nextLectureStaticBtn.href || nextLectureStaticBtn.href.endsWith("#")) {
+        console.warn("nextLectureStaticBtn clicked but no valid href set. unlockedLectures:", localStorage.getItem("unlockedLectures"));
+      }
+    });
+  }
+});
+// 🌀 Варианттарды араластыру (әр жүктеген сайын реттілігі өзгереді)
+document.querySelectorAll(".test-question").forEach(div => {
+  // барлық label-дарды жинаймыз
+  const labels = Array.from(div.querySelectorAll("label"));
+  if (labels.length > 1) {
+    // Fisher–Yates араластыру алгоритмі
+    for (let i = labels.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [labels[i], labels[j]] = [labels[j], labels[i]];
+    }
+    // бұрынғы label-дарды өшіріп, жаңа реттілікпен қайта қосамыз
+    labels.forEach(label => div.appendChild(label));
+  }
+});
+
+</script>
+
+
+
+
+</body>
+</html>

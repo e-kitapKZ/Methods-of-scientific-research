@@ -1,0 +1,216 @@
+/* ======== Общий стиль страницы ======== */
+body {
+  background: #f6fff7; /* светло-зелёный фон, как на глоссарии */
+  font-family: "Times New Roman", Times, serif;
+
+  margin: 0;
+  color: #333;
+}
+
+/* ======== Секция лекций ======== */
+.lectures-section {
+  text-align: center;
+  max-width: 1000px;
+  margin: 60px auto 40px;
+  padding: 0 20px;
+}
+
+.lectures-section h2 {
+  color: #2e7d32;
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.lectures-section p {
+  color: #444;
+  margin-bottom: 35px;
+  font-size: 1rem;
+}
+
+/* ======== Сетка карточек ======== */
+.lectures-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 25px;
+  padding: 10px;
+}
+
+/* ======== Карточки лекций ======== */
+.lecture-card {
+  background: white;
+  border-radius: 15px;
+  padding: 25px 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.lecture-card.unlocked:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+/* ======== Заголовки и текст ======== */
+.lecture-card h3 {
+  color: #2e7d32;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+.lecture-card p {
+  color: #555;
+  font-size: 0.95rem;
+  min-height: 55px;
+  line-height: 1.5;
+}
+
+/* ======== Кнопка “Оқу” ======== */
+.lecture-btn {
+  display: inline-block;
+  margin-top: 18px;
+  background: #2e7d32;
+  color: white;
+  text-decoration: none;
+  padding: 10px 22px;
+  border-radius: 25px;
+  transition: background 0.3s ease;
+  font-weight: 500;
+}
+
+.lecture-btn:hover {
+  background: #66bb6a;
+}
+
+/* ======== Заблокированные карточки ======== */
+.locked {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.lock {
+  position: absolute;
+  bottom: 15px;
+  right: 20px;
+  background: #c8e6c9;
+  color: #2e7d32;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+/* ======== Меню ======== */
+.header {
+            background: #2e7d32;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .menu {
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 9;
+        }
+        .menu ul {
+            background: white;
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .menu a {
+            color: #2e7d32;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+            transition: background 0.3s ease;
+        }
+        .menu a:hover,
+        .menu a.active {
+           background: #2e7d32;
+  color: #fff;
+        }
+
+/* ======== Шапка ======== */
+
+
+.header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+/* === ФОНДАҒЫ АНИМАЦИЯ === */
+    .science-bg {
+        position: fixed;
+        top: 0;
+        width: 120px;
+        height: 100%;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        opacity: 0.15;
+        pointer-events: none;
+        z-index: 1;
+        animation: float 12s ease-in-out infinite;
+    }
+
+    .science-bg.left {
+        left: 100px;
+        width: 250px;
+        background-size: 250px;
+        background-image: url('any1.png');
+
+    }
+
+    .science-bg.right {
+        right: 100px;
+   width: 250px;
+        background-image: url('any2.png');
+        animation-delay: 0s;
+        background-size: 250px;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-25px); }
+    }
+
+
+    @keyframes starsMove {
+        from { background-position: 0 0; }
+        to { background-position: 1000px 1000px; }
+    }
+
+    /* === МОБИЛЬДІК АДАПТАЦИЯ === */
+    @media (max-width: 768px) {
+        .literature-container {
+            padding: 20px;
+        }
+
+        .literature-container li {
+            padding-right: 15px;
+            padding-left: 45px;
+            font-size: 0.9rem;
+        }
+
+        .year-badge {
+            position: static;
+            display: block;
+            margin-top: 5px;
+            width: fit-content;
+        }
+
+        .literature-container li::before {
+            left: 15px;
+        }
+
+        /* Мобильде фон анимациясын өшіреміз */
+        .science-bg, .stars {
+            display: none;
+        }
+    }

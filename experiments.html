@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRACTICAL LESSON </title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* ================================================= */
+        /* ЖАЛПЫ СТИЛЬДЕР */
+        /* ================================================= */
+        body {
+            background: #f6fff7;
+            font-family: "Times New Roman", Times, serif;
+            margin: 0;
+            color: #333;
+            scroll-behavior: smooth;
+            user-select: none; /* запрет выделения текста */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none; 
+        }
+
+        .header {
+            background: #2e7d32;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .menu {
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 9;
+        }
+        .menu ul {
+            background: white;
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .menu a {
+            color: #2e7d32;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+            transition: background 0.3s ease;
+        }
+        .menu a:hover,
+        .menu a.active {
+            background: #2e7d32;
+  color: #fff;
+        }
+        
+        main {
+            max-width: 1000px;
+            margin: 60px auto 40px;
+            padding: 0 20px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+            color: #555;
+            background: #e8f5e9;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            .menu ul {
+                flex-direction: column;
+            }
+            .menu a {
+                text-align: center;
+            }
+        }
+        
+        /* ================================================= */
+        /* ТӘЖІРИБЕЛІК САБАҚ СТИЛЬДЕРІ */
+        /* ================================================= */
+
+        .practical-lesson {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            padding-top: 80px; 
+            margin-top: -50px; 
+        }
+        
+        .lesson-header {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 1px solid #c8e6c9;
+        }
+        
+        .lesson-header h2 {
+            color: #2e7d32;
+            margin: 0 0 5px 0;
+            font-size: 1.6rem;
+        }
+        .lesson-header p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #388e3c;
+        }
+
+        .discussion-points {
+            margin-bottom: 30px;
+        }
+        .discussion-points h3 {
+            color: #2e7d32;
+            border-bottom: 2px solid #a5d6a7;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+        .discussion-points ol {
+            padding-left: 20px;
+        }
+        .discussion-points li {
+            margin-bottom: 8px;
+        }
+
+        /* Тапсырмалар блогы */
+        .task-block {
+            background: #fafafa;
+            border: 1px solid #eee;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+        .task-block h4 {
+            color: #d32f2f;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        /* Бос жолдың стилі */
+        .blank-space {
+            display: inline-block;
+            width: 200px; 
+            border-bottom: 1px dashed #333;
+            margin: 0 5px;
+            vertical-align: middle;
+        }
+        /* Бос орынды кеңейту үшін арнайы класс */
+        .blank-space-large {
+            width: 95%; 
+            min-height: 20px;
+        }
+
+        /* Кестелер стилі */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            min-height: 50px; 
+            vertical-align: top;
+        }
+        th {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            font-weight: 700;
+        }
+        
+        /* Кестелердегі жауап ұяшықтарына арналған арнайы стиль */
+        .answer-cell {
+            background-color: #ffffff;
+            font-weight: 600;
+            color: #d32f2f; 
+            text-align: center;
+        }
+
+        /* Жаңа Оглавление стилі */
+        .content-navigation {
+            background: #c8e6c9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .content-navigation h3 {
+            color: #1b5e20;
+            margin-top: 0;
+            border-bottom: 2px solid #a5d6a7;
+            padding-bottom: 5px;
+        }
+
+        .content-navigation ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .content-navigation li {
+            flex: 1 1 300px;
+            text-align: center; 
+        }
+
+        .content-navigation a {
+            text-decoration: none;
+            color: #2e7d32;
+            font-weight: 600;
+            display: block;
+            padding: 8px;
+            border: 1px solid #a5d6a7;
+            border-radius: 5px;
+            background: #e8f5e9;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .content-navigation a:hover {
+            background: #a5d6a7;
+            color: #1b5e20;
+            transform: translateY(-2px);
+        }
+        
+        /* Қосымша әдебиеттер блогы */
+        .literature {
+            border-top: 2px solid #a5d6a7;
+            padding-top: 15px;
+            margin-top: 20px;
+        }
+        .literature h4 {
+            color: #1b5e20;
+            font-size: 1.1rem;
+        }
+        .literature ol {
+            font-size: 0.95rem;
+            margin: 10px 0;
+        }
+        
+        .text-reading-task {
+            border-left: 4px solid #4caf50;
+            padding-left: 15px;
+            margin-top: 15px;
+            font-size: 0.95em;
+        }
+        
+        .annotation-block {
+            background: #fff8e1;
+            padding: 15px;
+            border: 1px solid #ffcc80;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-style: italic;
+        }
+.practice-section {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #f5f8f5; /* дәрістер бетімен үйлеседі */
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.practice-section h2 {
+  color: #2e7d32;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.accordion-item {
+  border-bottom: 1px solid #ccc;
+}
+
+.accordion-header {
+    font-family: "Times New Roman", Times, serif;
+  width: 100%;
+  background: #e8f5e9;
+  color: #1b5e20;
+  text-align: left;
+  padding: 15px 20px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.accordion-header:hover {
+  background: #c8e6c9;
+}
+
+.accordion-content {
+  display: none;
+  padding: 15px 20px;
+  background: #fff;
+  color: #333;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.accordion-content p {
+  margin: 0;
+}
+
+.accordion-item.active .accordion-content {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>METHODS OF SCIENTIFIC RESEARCH</h1>
+    </header>
+
+    <nav class="menu">
+        <ul>
+      <li><a href="index.html" ><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="lectures.html"><i class="fas fa-book-open"></i> Lectures</a></li>
+      <li><a href="experiments.html" class="active"><i class="fas fa-flask"></i> Practical work</a></li>
+      <li><a href="test.html"><i class="fas fa-question-circle"></i> Test</a></li>
+      <li><a href="glossary.html"><i class="fas fa-language"></i> Glossary</a></li>
+      <li><a href="references.html"><i class="fas fa-book"></i> References</a></li>
+      
+    </ul>
+    </nav>
+
+    <main>
+        <section class="practice-section">
+  <h2>🧪 PRACTICAL LESSONS</h2>
+  <p>Select the necessary practical lesson from the list below:</p>
+
+<div class="accordion">
+    <div class="accordion-item">
+      <button class="accordion-header">№1 PRACTICAL LESSON </button>
+      <div class="accordion-content">       
+        <div class="practical-lesson" id="lesson2">
+            <div class="lesson-header">
+                <h2>№1 PRACTICAL LESSON </h2>
+                <p>Topic: Science, its structure and significance </p>
+            </div>
+
+
+
+            
+            <div class="discussion-points">
+                <h3>Questions for discussion: </h3>
+                <ol>
+                    <li>Science, its goals, subject, and main functions. Classification of sciences</li>
+                    <li>The emergence and development of science. Scientific revolutions; </li>
+                    <li>The role of science in the life of modern society. Scientism and anti-scientism; </li>
+                    <li>Science and non-science; </li>
+                    <li>Scientific knowledge as a system, its structure; </li>
+                    <li>The role of science in education and the need for scientific activity.</li>
+                </ol>
+            </div>
+
+            <div class="task-block fill-in-the-blank">
+                <h4>Task 1. Insert the missing word: </h4>
+                <ol>
+                    <li><span class="blank-space" style="width: 350px;"></span> a system of knowledge about nature, society, thinking, and the objective laws of their development. </li>
+                    <li><span class="blank-space" style="width: 350px;"></span> a continuously developing system of knowledge of the objective laws of nature, society and thinking, which is preserved and developed by the efforts of scientists. </li>
+                    <li><span class="blank-space" style="width: 350px;"></span> creative activity of the subject, focused on obtaining reliable knowledge about the world.</li>
+                    <li><span class="blank-space" style="width: 350px;"></span> a proven result of cognition of reality, its adequate display in the human mind. </li>
+                    <li>Cultural and ideological function: science provides a person with knowledge about the world around them, helps to systematize them and forms them <span class="blank-space"></span> as an integral part  <span class="blank-space"></span>.</li>
+                    <li>A representative of science who carries out meaningful activities to form a scientific picture of the world, whose scientific activity and qualifications in one form or another have received recognition from the scientific community is  <span class="blank-space"></span>.</li>
+                    <li>Science gives a person knowledge about the world around them, helps to systematize them and forms them  <span class="blank-space"></span> as an integral part <span class="blank-space"></span>.</li>
+                </ol>
+            </div>
+
+            <div class="task-block">
+                <h4>Task 2. Who owns the following definition: </h4>
+                <p>"Science is a human activity for the development, systematization and verification of knowledge. Not all knowledge is scientific, but only well-tested and well-founded." </p>
+                <p><strong>Answer:</strong> <span class="blank-space" style="width: 300px;"></span></p>
+            </div>
+
+            <div class="task-block">
+                <h4>Task 3. Formulate the concepts. If necessary, refer to the explanatory dictionary: </h4>
+                <p><strong>Concepts:</strong> Variability, humanization, intuition, cognition, concept, criterion, knowledge, subject, justification, potential, principle, regulation, scientific revolutions, status, translation, requirement, philosophy, paradigm, scientism, paroscience. </p>
+               
+            </div>
+
+            <div class="task-block problem-task">
+                <h4>Task 4. Problematic task.</h4>
+                <p>- Science as knowledge exists by itself - - knowledge for the sake of knowledge - is it a myth or a reality?     Write an essay (a prose essay of small volume and free composition). Express your opinion and reasoning on the issue of the problem task and the proposed conclusion. </p>
+                <p style="font-size: 0.9em; color: #cc7000;">**Conclusion:** the result of scientific knowledge-scientific knowledge – is mostly used in practice. Analysis of the historical development of science shows that it is often ahead of time, and the results are used only in the future. This proves the importance of science and its role in the development of scientific, technological and social progress.  </p>
+                
+            </div>
+            
+            <div class="task-block">
+                <h4>Task 5. Analyze the article in the journal at your discretion:</h4>
+                <p>"The paradigm of modern science through the eyes of young people in the context of modernization of public consciousness: materials of the Xlll international scientific conference dedicated to the memory of the founders of the Kostanay branch of Chelyabinsk State University T. Zh. Atzhanov and A.M. Rodnov". Kostanay, April 12, 2019 </p>
+                
+                <h5 style="color: #388e3c; margin-bottom: 5px;">Stages of scientific article analysis: </h5>
+                <ol>
+                    <li>Read the article once without writing anything down. The first reading should be used to understand the general concept of the material and get a general understanding of its content.  </li>
+                    <li>Check the meaning of any terms or words that you don't understand. You need to make sure that you understand all the data before you start analyzing it. </li>
+                    <li>Try to write a short summary of the article in 3-4 sentences. If you can't do this, you may need to read it again. </li>
+                    <li>Reread the article a second time to emphasize the underlying data. Read it more slowly than the first time, and make notes in the margins as you read.  </li>
+                    <li>Highlight the main points in the article. This should be the main argument that the author emphasizes or tries to prove in his material. Your analysis will return to this point as you decide how successfully the author was able to convince his audience.  </li>
+                </ol>
+             
+            </div>
+
+            <div class="task-block" style="background: #e8f5e9;">
+                <h4> Questions to consolidate your knowledge: </h4>
+                <ol>
+                    <li>What is science? Name its main tasks and functions. </li>
+                    <li>What is the role of science in shaping the picture of the world? </li>
+                    <li>What is the role of science in modern society? </li>
+                    <li>Define the concepts of scientism and anti-scientism. </li>
+                    <li>Can scientific progress lead to the end of the world?</li>
+                    <li>What are the main functions of science that you know about? What is their purpose? </li>
+                    <li>What is the significant role of science in education? </li>
+                    <li>What is the specific nature of scientific activity? </li>
+                    <li>What kind of knowledge can be considered scientific? </li>
+                    <li>What is relevant to the main goals and objectives of science? </li>
+                    <li>What elements make up the structure of science? </li>
+                    <li>Can astrology be considered a science? </li>
+                    <li>What is the classification of sciences? What classifications can you name? </li>
+                    <li>What, in your opinion, is the meaning of a real scientist's life?</li>
+                    <li>Forexample, you understand A. Einstein's statement about different types of people staying in the "temple of science".</li>
+                    <li>Object and subject of science. What are the differences between these concepts? </li>
+                    <li>What is the essence of differentiation and integration of sciences? </li>
+                    <li>List the main achievements of science in the twentieth century.</li>
+                    <li>What is the source material for science? </li>
+                    <li>Why some scientists do not consider philosophy a science. </li>
+                    <li>How the validity of scientific knowledge is checked. </li>
+                    <li>Describe the classification of the sciences studied at the higher education institution. </li>
+                    <li>What are technical sciences? </li>
+                    <li>Give a forecast of science for the near future until 2050 </li>
+                    <li>Name the problems that need to be solved as soon as possible in the XXI century.</li>
+                </ol>
+            </div>
+        </div>
+</div></div>
+
+<div class="accordion">
+    <div class="accordion-item">
+      <button class="accordion-header">№2 PRACTICAL LESSON </button>
+      <div class="accordion-content">       
+        <div class="practical-lesson" id="lesson2">
+            <div class="lesson-header">
+                <h2>№2 PRACTICAL LESSON </h2>
+                <p>Topic: Science management andе its organizational structure</p>
+            </div>
+            
+            <div class="discussion-points">
+                <h3>Questions for discussion: </h3>
+                <ol>
+                    <li>Ministry of Education and Science of the Russian Federation, Ministry of Education and Science of the Republic of Kazakhstan. Functions in the field of university science; </li>
+                    <li>Main tasks of the Higher Attestation Commission (HAC);</li>
+                    <li>Russian Academy of Sciences; </li>
+                    <li>Types of scientific activities in higher education institutions. RESEARCH PROJECTS; </li>
+                    <li>Organization of training of scientific and scientific-pedagogical workers. </li>
+                    <li>Postgraduate and doctoral studies; </li>
+                    <li>Academic degrees, academic degrees, academic titles. </li>
+                </ol>
+            </div>
+            
+            <div class="task-block fill-in-the-blank">
+                <h4>Task 1. Insert the missing word: :</h4>
+                <ol>
+                    <li><span class="blank-space" style="width: 350px;"></span> the central executive body of the Government of the Republic of Kazakhstan, which manages, within the limits stipulated by the legislation, inter-sectoral coordination in the fields of education, science, protection of children's rights and youth policy.  </li>
+                    <li><span class="blank-space" style="width: 350px;"></span> federal орган executive body of the Russian Federation responsible for the development of state policy and regulatory regulation in the field of education, scientific, scientific-technical and innovative activities development of federal centers of science and high technologies, state research centers and science cities, intellectual property, as well as in the field of youth policy, education, guardianship, social support and social protection of students and pupils of educational institutions. </li>
+                 <li>The highest scientific institution of the country is <span class="blank-space" style="width: 350px;"></span> </li>
+                </ol>
+            </div>
+            
+            <div class="task-block">
+                <h4>Task:2. American psychologist A. Katz identified four types of scientists. Compare the concepts and definitions:</h4>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>Enter the letter that matches the definition (A, B, C, or D)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1. Initiators </td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <td>2. Methodologists</td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <td>3. Performers</td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <td>4. Aesthetes </td>
+                            <td>&nbsp;</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="font-size: 0.9em; margin-top: 10px;"<b>Definitions:</b> <br>
+                <b>A)</b> They are undisciplined, arrogant, and reserved. They are usually not interested in the events happening around them. However, they do have a knack for making sense out of what appears to be nonsense at first glance. They love simplicity and prefer to work on problems that can have an elegant and rigorous solution.<br>
+                <b>B)</b> Are calm and obliging, perhaps they have a more modest intellectual potential than scientists of other groups. Their talent lies in the ability to solve problems that have already been set.  <br>
+                <b>C)</b> Have a quick mind, they have a lot of good ideas, but they do not like to think through the details and give their thoughts a strict finished form. They are serious and thoughtful, but with great ambitions, they are often vain and arrogant. <br>
+                <b>D)</b> They are most gifted with creative abilities. They are emotional, at ease, and modest in dealing with others.  </p>
+            </div>
+
+             <div class="task-block">
+                <h4>Task 3. Analyze the article in the journal: </h4>
+                <p>"The paradigm of modern science through the eyes of young people in the context of modernization of public consciousness: materials of the Xlll international scientific conference dedicated to the memory of the founders of the Kostanay branch of Chelyabinsk State University T. Zh. Atzhanov and A.M. Rodnov". Kostanay, April 12.    </p>
+                
+            </div>
+        </div>
+        </div>
+    </div>
+        <div class="accordion">
+    <div class="accordion-item">
+      <button class="accordion-header">№3 PRACTICAL LESSON </button>
+      <div class="accordion-content">  
+        <div class="practical-lesson" id="lesson3">
+            <div class="lesson-header">
+                <h2>№3 PRACTICAL LESSON </h2>
+                <p>Topic: Information and bibliographic resources</p>
+            </div>
+            
+            <div class="discussion-points">
+                <h3>Questions for discussion: </h3>
+                <ol>
+                    <li>Informational and bibliographic sources of information, bibliographic products; </li>
+                    <li>Traditional (printed) bibliographic manuals; 3. Document as an artifact; </li>
+                    <li>Film and photo documents. </li>
+                    <li>The latest forms of information resources. </li>
+                </ol>
+            </div>
+            
+            <div class="task-block fill-in-the-blank">
+                <h4>Task 1. Insert the missing word: </h4>
+                <ol>
+                    <li><span class="blank-space" style="width: 300px;"></span> a collection of data organized to efficiently obtain reliable information. </li>
+                    <li><span class="blank-space" style="width: 300px;"></span> information, material, technical, and human resources that the library has at its disposal to perform its functions. </li>
+                    <li><span class="blank-space" style="width: 300px;"></span> This is a set of various sources of information about documents, facts, etc. used to meet the needs of society and its individual members (consumers of information).  </li>
+                </ol>
+            </div>
+            
+            <div class="task-block">
+                <h4>Task 2. Give an abbreviated name to the definitions andinformation publications: </h4>
+                <ol>
+                    <li>1. Institutes and information centers<span class="blank-space" style="width: 250px;"></span>and scientific and technical support services</li>
+                    <li>2. They are combined into the State System of scientific and technical Information, which performs centralized collection and processing of the main types of documents.<span class="blank-space" style="width: 250px;"></span></li>
+                    <li>The Institute of Scientific and Technical Information is engaged in processing domestic and foreign literature on natural sciences and technical sciences <span class="blank-space" style="width: 250px;"></span></li>
+                    <li>In Social Sciences <span class="blank-space" style="width: 250px;"></span></li>
+                    <li>5.  On patent documentation <span class="blank-space" style="width: 250px;"></span></li>
+                    <li>6.  Reports on research and development work, defended dissertations, Research Institute of Technical Coding<span class="blank-space" style="width: 250px;"></span></li>
+                </ol>
+            </div>
+            
+            <div class="task-block">
+                <h4>Task 3. Compare concepts and definitions:</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>Enter the corresponding letter (A, B, C)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1. Bibliographic index </td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <td>2. Bibliographic review </td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <td>3. Bibliographic list in research </td>
+                            <td>&nbsp;</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="font-size: 0.9em; margin-top: 10px;"><b>Definitions:</b> <br>
+                <strong>A)</strong> A bibliographic guide that is a coherent narrative.  <br>
+                <strong>B)</strong> This is a bibliographic manual with a simple structure, including BZ for materials on a narrow topic or issue, usually small in volume and uncomplicated in structure, and does not have a reference search engine.    <br>
+                <strong>C)</strong> A large-volume bibliographic manual with a complex structure and scientific reference apparatus. It reflects documents and other materials that reveal either a narrow, specific topic (problem), or a multidimensional, and often even a branch of knowledge or field of science.  </p>
+            </div>
+
+        
+            
+            <div class="task-block">
+                <h4>Task 5: Organize information sources into a tabular form:</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 50%;">Information sources </th>
+                            <th>Types</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Of printed publications </td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <td>Advertising products</td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <td>Legal documents</td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <td>Special publications</td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <td>Public events</td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <td>Media channels Internet resources</td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <td>Personal communication channels</td>
+                            <td>&nbsp;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="task-block">
+                <h4>Task 7. Read the text and complete the task:</h4>
+                
+                <h5 style="color: #388e3c;">Excerpt from the text: methods for collecting information</h5>
+                <p style="font-size: 0.9em;">Information is information about someone or something that is transmitted in the form of signs and signals.  The subject content of information allows you to understand the properties-reliability and completeness, value and relevance, clarity and clarity. Information can be collected, stored, transmitted, organized, etc. All these actions are called information processes. In practice, the following basic methods of collecting primary information are used:  <br> <strong>- Monitoring<br>- An experiment<br>- Imitation<br>- A survey</strong>. <br>Observation is a method of collecting information through purposeful and systematic perception of the studied objects, the results of which are recorded by the observer. At the same time, the observer does not establish contacts with the objects under study and there is no control over the factors affecting their behavior. Observation is usually used in exploratory research. It allows you to maintain stable conditions and use technical means. It can be hidden (with the use of TV cameras, for example) or open (with the direct participation of the researcher). Depending on the goals pursued, observation can be free and standardized (certain criteria are set for the study).  Advantages of this method:<br>
+                    <strong> - simplicity and relative cheapness<br>
+                    - elimination of distortions caused by objects ' contacts with the researcher. </strong><br>
+                Disadvantages of this method:  <br>
+                - it does not allow us to clearly establish the internal motives of objects ' behavior and their decision-making processes, - it takes a lot of time, - some phenomena are inaccessible to the observer.    Experiment - a method of collecting information about the behavior of objects under study in specially created conditions, providing for the establishment of control over all factors. Experiments that take place in an artificial environment (tests of goods, prices, advertising) are called laboratory experiments, and those carried out in real conditions are called field experiments.  The first - allow you to control extraneous factors, the second-do not exclude the influence of extraneous factors.  Field research allows you to quickly and comprehensively get acquainted with the object under study and many other conditions. Advantages of the experiment: - objective nature, - the possibility of establishing causal relationships between factors. Disadvantages of the experiment: - difficulties in organizing control over all factors in natural conditions, - difficulties in reproducing the normal behavior of the object in laboratory conditions, - high costs. Simulation is a mathematical, graphical, or other model of controlled and uncontrolled factors that determine the strategy and tactics of an enterprise.  Simulation as a method of collecting information is the process of creating a model and applying it experimentally in order to investigate and understand its properties, behavior, and characteristics.  <br>
+              Simulation modeling allows a comprehensive study of many factors and properties of the object under study.  The advantage of simulation lies in the fact that simulation modeling sometimes turns out to be the only way to study; simulation modeling allows you to give an idea of which of the properties of an object are the most significant. The disadvantage of simulation is the complexity and complexity of creating a model, which requires a lot of time and cost. A survey is a method of collecting information by establishing contacts with research subjects. The source of information when conducting mass surveys is the population that is not related to the subject of analysis by its type of activity. Continuous surveys are usually used when studying the opinion of users of industrial goods. The advantage of the questionnaire is that it has an almost unlimited range of possible applications, allowing you to get information about the current behavior of the object, its behavior in the past, and its intentions in the future. The disadvantages of the questionnaire are that it is very labor-intensive, it is very expensive to conduct surveys, and it may reduce the accuracy of the information received due to incorrect or distorted answers.  Task: Organize the received information into a tabular form 
+
+                </p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 15%;">Method of collecting information</th>
+                            <th style="width: 30%;">The essence of the method </th>
+                            <th style="width: 30%;">Advantages of the method </th>
+                            <th style="width: 25%;">Disadvantages of the method</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Observation</td>
+                            <td>&nbsp;</td>
+                            <td>&nbsp;</td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <td>Experiment </td>
+                            <td>&nbsp;</td>
+                            <td>&nbsp;</td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <td>Simulation</td>
+                            <td>&nbsp;</td>
+                            <td>&nbsp;</td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <td>Survey</td>
+                            <td>&nbsp;</td>
+                            <td>&nbsp;</td>
+                            <td>&nbsp;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+</div></div>
+        
+        <div class="accordion">
+    <div class="accordion-item">
+      <button class="accordion-header">№4 PRACTICAL LESSON </button>
+      <div class="accordion-content">  
+        <div class="practical-lesson" id="lesson4">
+            <div class="lesson-header">
+                <h2>№4 PRACTICAL LESSON </h2>
+                <p>Topic: Scientific research: its essence and features.    Classification of scientific research. Stages of scientific research.  </p>
+            </div>
+            
+            <div class="discussion-points">
+                <h3>Questions for discussion: </h3>
+                <ol>
+                    <li>Scientific research its types and classification;</li>
+                    <li>Basic forms of scientific knowledge: fact, theory, hypothesis; </li>
+                    <li>Choosing a research topic, setting goals and objectives; </li>
+                    <li>Development of the problem field and research problems; </li>
+                    <li>Stages of scientific research; </li>
+                    <li>Methods of scientific research; </li>
+                    <li>Selection of scientific and popular science literature; </li>
+                    <li>Methods of working with sources. </li>
+                    <li>Presentation of research. </li>
+                </ol>
+            </div>
+
+            <div class="task-block">
+                <h4>Task 1. Compare the concepts and definitions :</h4>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Concept</th>
+                            <th>Enter the letter that matches the definition (A, B, C, D, or E)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1.</td>
+                            <td>Object</td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <td>2.</td>
+                            <td>Subject </td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <td>3.</td>
+                            <td>Knowledge </td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <td>4.</td>
+                            <td>MOiN RK </td>
+                            <td>&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <td>5.</td>
+                            <td>Cognition </td>
+                            <td>&nbsp;</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="font-size: 0.9em; margin-top: 10px;"><strong>Анықтамалар:</strong><br>
+                <strong>A)</strong> The Central Executive Body within the Government of the Republic of Kazakhstan. <br>
+                <strong>B)</strong> Creative activity of the subject, focused on obtaining reliable knowledge about the world.  <br>
+                <strong>C)</strong> Is a product of social material and spiritual activity of people. <br>
+                <strong>D)</strong> Researcher or research team performing cognition.  <br>
+                <strong>E)</strong> The subject of study, the phenomenon of the surrounding world, to which the scientist's attention is directed. </p>
+            </div>
+
+            <div class="task-block">
+                <h4>Task 2. Give a definition and answer the following questions: </h4>
+                <ol>
+                    <li>Define the concept of cognition. </li>
+                    <li>Describe the levels of the cognitive process. </li>
+                    <li>List the forms of cognition.  </li>
+                </ol>
+            </div>
+
+            <div class="task-block problem-task">
+                <h4>Task 3. Problematic task. Please give your opinion on each research approach:</h4>
+                <ol>
+                    <li>Systematic approach-focuses the researcher on revealing the integrity of the object, identifying its internal connections and relationships. </p>
+                    </li>
+                    <li>2. Integrated approach-provides for the consideration of a group of phenomena in the aggregate. 
+                    </li>
+                    <li>3. Activity-based approach-takes into account the unity of the psyche and activity. 
+                    </li>
+                </ol>
+            </div>
+
+            <div class="task-block">
+                <h4>Task 4. General scientific principles: </h4>
+                <p style="font-style: italic;">*Understand the wording of the basic concepts: </p>
+                <ol>
+                    <li>1. The principle of objectivity-is expressed in a comprehensive account of the factors and conditions in which phenomena arise and develop. This principle dictates the requirement of proof, the essence of which is to identify and evaluate all possible solutions, to identify all points of view on the issue under study; </li>
+                    <li>Compliance with the principle of essential analysis is associated with the disclosure of the laws of the existence and functioning of phenomena, conditions and factors of their development, and the possibilities of purposeful change. This principle implies the movement of research thought from description to explanation, and from it to forecasting the development of phenomena and processes;  </li>
+                    <li>3. The essence of the genetic principle is the consideration of the studied fact or phenomenon based on the analysis of the conditions of its origin and subsequent development;  </li>
+                    <li>4. The variety of aspects, elements, relationships, internal and external factors of the functioning and development of the process determines the principle of system learning. The system approach is based on the assumption that the specifics of a complex object (system) are not limited to the features of its constituent elements, but are primarily related to the nature of interaction between all its elements. The task of understanding the nature and mechanism of these connections and relationships is brought to the fore. This principle implies compliance with the requirement of a holistic approach. </li>
+                </ol>
+            </div>
+
+            <div class="task-block">
+                <h4>Task 5. Working with text. On the law of universal gravitation: </h4>
+                
+                <h5 style="color: #388e3c;">Text: </h5>
+                <p style="font-size: 0.9em; border: 1px dashed #ccc; padding: 10px;">
+                    Everyday observations convince us that all bodies are attracted to the Earth.  In 1667, while analyzing the materials of astronomical observations, Newton applied the laws of dynamics formulated by him to the motion of the Moon. He knew that the Moon orbits the Earth in an almost circular orbit. But motion in a circular orbit is possible only when some force acts on the body, which gives it centripetal acceleration... Newton suggested that this force is the force of mutual attraction of the Moon and the Earth. Newton did not stop there, but suggested that using the formula he obtained, it is possible to calculate the force of attraction of any bodies, if their sizes are small compared to the distance between them. Therefore, the law discovered by him was called the law of universal gravitation... Two bodies (considered as material points) are attracted to each other in a straight line connecting them, with forces directly proportional to the product of their masses and inversely proportional to the square of the distance between them. (Shakhmaev N. M. et al. Physics. Textbook for the 9th grade of secondary school). Task: List what methods and methods of scientific knowledge are mentioned in this fragment? 
+                </p>
+            </div>
+
+            <div class="task-block">
+                <h4>Task 6. Working with text. Scientific experiment: </h4>
+                
+                <h5 style="color: #388e3c;">Text:</h5>
+                <p style="font-size: 0.9em; border: 1px dashed #ccc; padding: 10px;">
+      In order to carry out the experiment, the following steps are taken: in 1) allocate a region of space-time ― - a laboratory. The boundaries can be real or mental; 2) various components are placed in this area: chemical elements, living beings, and so on, which form the system under study according to the protocol for preparing an experiment (usually written in a special language); 3) disturbances are made in the system, sending it certain amounts of matter or energy from controlled sources (their nature, number, speed, and position are described in the experiment protocol); 4) the system's responses are recorded using devices whose nature and position in relation to them are specified in the experiment protocol. This scheme allows you to actually define adjacent concepts: observation, research, experiment. In a (simple) observation, a special system is not prepared; it is isolated (in an arbitrary or spontaneous way) from the totality of natural facts – elements (1), (2) and (3), the structures of the experimental fact are absent; only element (4) is present, reduced to a simple visual perception. The study contains (1), (2), and (4), but the place of the controlled parameters of the disturbance source is occupied by the entire experimental field defined by element (1). The experiment contains all the elements. This also leads to the definition of experimental-fact‖. Is it a scientific fact? Here we are dealing with a problem of definition; but I am inclined to think that (3) an experimental fact can be considered a scientific fact if it satisfies two criteria... 1. The fact must be reproducible. 
+This means that the preparation and experimental protocols must be sufficiently detailed and precise so that the result can be reproduced at a different time and under different conditions. The assumption of reproducibility of a fact (in the case of dynamic interpretation) requires the assumption of structural stability (in other words, generic definiteness) of the dynamics forming it. 2. The fact should be of interest. And this is a huge problem. Note only that the interest can be either practical (technological) or theoretical.     Practical interest is related to the satisfaction of some human need (other than the platonic need for knowledge and understanding). Tom R. Experimental method: the Myth of epistemologists (and scientists?) / / Voprosy filosofii. - 1992. - No. 6. - pp. 108-109. 
+
+                </p>
+
+                <h5 style="margin-top: 15px;">Questions and tasks: </h5>
+                <ol>
+                    <li>What is the essence of the experiment? </li>
+                    <li>Show the similarities and differences between an experiment and a simple observation and study. </li>
+                    <li>Explain the conditions under which experimental facts become scientific facts. Conclusion: all methods of scientific knowledge are always used in a complex. Which ones and when depends on the specifics of the object being studied and the research itself. With the development of science, the system of its methods is also developing, new techniques and methods of research activity are being formed (computer analysis, construction of virtual models).</li>
+                </ol>
+            </div>
+
+            <div class="task-block" style="background: #e8f5e9;">
+                <h4>Task 7. Read the theoretical material yourself, prepare for the controlwork on the issue methodology of scientific knowledge:  </h4>
+                <p>Methodology of scientific knowledge is the study of the principles of construction, forms and methods of scientific research activities.      Methodology levels:<br>The first level is philosophical knowledge. <br> The second one is general scientific methodology (system approach, activity approach, characteristics of different types of scientific research, their stages and elements: hypothesis, object and subject of research, goal, tasks, etc.). </p>
+                <p>The third level is a specific scientific methodology, i.e. a set of methods and principles. Methodological culture includes: methodological reflection (the ability to analyze one's own scientific activity), the ability to scientifically substantiate, critically comprehend and creatively apply certain concepts, forms and methods of cognition, management, and design. In the content of the researcher's reflection on his scientific work, 11 characteristics can be distinguished that allow us to assess the quality of research: problem, topic, relevance, object of research, its subject, goal, tasks, hypothesis and protected provisions, novelty, significance for science, significance for practice: </p>
+                <p><ol>
+                    <li>The problem statement assumes the answer to the question: what should be studied from what was not previously studied? The problem reflects a gap in scientific knowledge. This is, as they sometimes say, knowledge about ignorance; </li>
+                    <li>When we formulate a research topic, we answer the question: what is the name of what we are going to do? It is necessary to define the topic in such a way that it reflects the movement from the old to the new, i.e., on the one hand, it is clear with which broader categories and problems the topic relates, and on the other-what new cognitive and practical material is supposed to be mastered; </li>
+                    <li>3. To justify the relevance of the study means to explain why this problem needs to be studied at the present time. </li>
+                    <li>To determine the object of research means to find out what exactly is being considered in the study.  </li>
+                    <li>However, it is almost impossible to gain new knowledge about an object in all its aspects and manifestations, so it is necessary to define the subject of research, i.e. to indicate how the object is viewed, what relations in it, properties, aspects, and functions it reveals. The object belongs to everyone, and the subject is the personal property of the researcher, his own vision of the object. He purposefully constructs the object, highlights in the object what he and only he intends to get new scientific knowledge about;  </li>
+                    <li>By setting a goal, the scientist determines what result he intends to get in the course of research, and the tasks give an idea of what needs to be done to achieve the goal.  </li>
+                    <li>The hypothesis and defended propositions reveal the researcher's idea of what is not obvious in the object, what the scientist sees in it that others do not notice. Hypothesis — an assumption in which, based on a number of facts, a conclusion is made about the existence of an object, connection or cause of a phenomenon, and this conclusion cannot be considered fully proven. A hypothesis is not certain knowledge, but probable knowledge; a statement whose truth or falsity is not established. The process of establishing the truth or falsity of a hypothesis is the process of cognition.  </li>
+                    <li>8. Summing up the results of their work, the researcher has the opportunity to say about the novelty of the results obtained, what was done from what others did not do, what results were obtained for the first time; </li>
+                    <li>9. At this stage, the importance of research for science is also established: what problems, concepts, and branches of science are being changed to develop science and supplement its content.  </li>
+                    <li>Reflecting on the significance of the scientific work carried out for practice, the scientist answers the question: "What specific shortcomings of practical activity can be corrected with the help of the results obtained in the study?" </li>
+                </ol></p>
+            </div>
+
+            <div class="task-block">
+                <h4>Task 8. Read the introduction to the thesis and determine: </h4>
+                
+                <h5 style="color: #2e7d32;">Example 1. Determine the relevance, object, subject, goal, and objectives of the study:  </h5>
+                <p>In the modern conditions of functioning of the organization, the process of improving the efficiency of activities and competitiveness is inextricably linked with the implementation of a competent personnel management system. The development of the personnel management system and its adaptation to modern economic and socio-political conditions determine the requirements for the personnel management system of enterprises and organizations, regardless of their form of ownership, and is determined by the objective need of the organization for qualified, loyal and highly motivated employees. Managing people, i.e. human resources, is one of the most important aspects of the theory and practice of strategic management.  </p>
+                <p>The modern concept of enterprise management involves the allocation of a large number of functional areas of management activities that are associated with the management of the personnel component of production by the company's personnel. Work aimed at improving HR management is a complex and large-scale activity that requires careful planning and an integrated approach to solving this problem. </p>
+                <p>Creating an effective personnel management system in an organization is necessary, first of all, to better ensure the process of activity of trained, qualified and competent employees who, if necessary, will be able to conduct not only their own area of work, but also other related areas.</p>
+                <p>It is an absolute fact that an effective HR management system is one of the most important elements of the competitiveness of the organization as a whole, since through the implementation of this system, the organization implements its development strategy in terms of the formation and use of productive forces.  </p>
+                <p>The above confirms the practical significance and relevance of the study. To develop a personnel management system to ensure the competitiveness of the enterprise, it is necessary to determine the effectiveness of the current management system and further increase its improvement. Therefore, the understanding of opportunities and methods, the use of such tools in management, as well as management activities, creates serious prerequisites for the competitiveness of enterprises. </p>
+                <p>In competitiveness and its critical concept require the study of theoretical provisions and practical methods. One of the key factors for assessing the competitiveness of an enterprise is the assessment methods and development of directions and improvement of the personnel management system. _________________is the personnel of PC VITA LLP. _________________ are the personnel management system of PC VITA LLP. _________________________in improving the competitiveness of the organization by improving the management system. </p>
+                <p>To achieve this goal, the following tasks were set and solved:___________________________: </p>
+                <p>
+                    <ol>
+                        <li>To study the theoretical foundations of the HR management system in a competitive environment. </li>
+                        <li>Analyze the HR management system. </li>
+                        <li>Evaluate the effectiveness of the HR management system. </li>
+                        <li>5. Develop measures to improve the personnel management system.  </li>
+                    </ol>
+                </p>
+              
+
+                <h5 style="color: #2e7d32; margin-top: 20px;">Example 2. Determine the relevance, object, subject, purpose, tasks: </h5>
+                <p>The work of enterprises in the new economic conditions involves structuring all functional areas of activity of economic entities, but this mainly concerns the sales of finished products. Sales of products should be considered from a fundamentally different point of view - through the prism of market supply and demand.  </p>
+                <p>To survive in market conditions, domestic producers must produce what they sell, not sell what they produce. Sales should be understood as a set of procedures for promoting finished products to the market (generating demand, receiving and processing orders, completing and preparing products for shipment to customers, shipping products to a vehicle and transporting them to the place of sale or destination) and organizing payments for it (setting conditions and performing settlement procedures with customers for shipped products). </p>
+                <p>Success in the market in selling a particular product depends not so much on the production and financial capabilities of firms, but on the planning of sales activities of the enterprise.  </p>
+                <p>Planning the sales activity of the enterprise consists in bringing goods to the consumer in the place, in the quantity and quality that is required. When planning sales activities, the achievement of production goals occurs through the assessment and satisfaction of customer requirements. Sales activities are formed according to such criteria as price, consumer characteristics, quality, distribution conditions, restrictions in international trade, and customer service time. Companies that have achieved minimal customer service time gain competitive advantages that help expand the potential sales area of their products.   How effectively sales activities are carried out directly depends on the effectiveness of the entire enterprise and the level of profit. Sales activity of the enterprise. The subject of the study is the sales management process of VEK-08R LLP. Study the sales activity of VEK-08R LLP and develop proposals forе its improvement. </p>
+                <p>To achieve this goal, you must: </p>
+                <p><ol>
+                    <li>1) to study the theoretical features of the company's sales activities;  </li>
+                    <li>1) to study the theoretical features of the company's sales activities;  </li>
+                    <li>3)  conduct an analysis of the organization of sales at the enterprise; </li>
+                    <li>develop ways to improve the efficiency of the company's sales activities.  </li>
+                </ol></p>
+    
+                <h5 style="color: #2e7d32; margin-top: 20px;">Example 3. Determine the relevance, object, subject, goal, tasks: </h5>
+                <p>In the modern economy and developed competition between manufacturers, the main task of any business entity is to find its niche in the market. To do this, entrepreneurs must take into account all the features of the modern market economy.  The effectiveness of entrepreneurial activity, its competitiveness depends on the ability to effectively use the economic, financial, labor potential, achievements of the scientific and technological revolution, technological, socio-cultural, environmental and political features of the development of market relations in a particular state, which currently determines the relevance of competitiveness assessment and research topics. </p>
+                <p>In the context of increased competition, the top management of any organization is constantly looking for new, competitive management tools for the organization and levers to increase competitiveness.  </p>
+                <p>The modern methodology for assessing the competitiveness of an organization allows you to determine its position in the market, form solutions to the identified problems in all areas of activity - production, marketing and sales, human resources, finance. Assessment of small business competitiveness and development of measures to improve it. </p>
+                <p>In accordance with the set goal, the tasks of the final qualification work are defined: - studying the enterprise; - the essence and content of competitiveness; - studying methods for assessing the competitiveness of an enterprise; - analyzing the competitiveness of a small enterprise; - identifying problems and determining the main directions for improving the competitiveness of a small enterprise. The object of research is the commercial activity of IP "Alexey Vladimirovich Balashov". Features of the organization's competitive position. When performing the final qualification work, the following research methods were used: theoretical analysis of educational literature, the method of analysis and synthesis, the method of coefficients, the method of comparative analysis, questionnaires, situational strategic analysis, the graphical method, and others.  </p>
+
+
+                <h5 style="color: #2e7d32; margin-top: 20px;">Example 4. Determine the relevance, object, subject, and purpose of the study: </h5>
+                <p>The political and economic transformations carried out in Kazakhstan at the end of the XX century radically changed all spheres of life of the Kazakh society.  </p>
+                <p>The country has begun to develop a new model of law, fundamentally different from the previous one, with a new regulatory framework for combating crime. One of its main tools was the Criminal Code oftheRepublic of Tatarstan, in which the legislator attempted to resolve the issue of liability for many previously unknown acts that have become widespread in modern conditions. These include crimes of extremist orientation. Effective counteraction to these acts is impossible without their comprehensive criminal-legal and criminological study, which actualizes the topic of the chosen scientific research.  </p>
+                <p>Today, there is a need for scientific understanding of the socio-cultural, environmental and political features of the development of market relations in a particular state, which currently determines the relevance of competitiveness assessment and research topics. In the context of increased competition, the top management of any organization is constantly looking for new, competitive management tools for the organization and levers to increase competitiveness. The modern methodology for assessing the competitiveness of an organization allows you to determine its position in the market, form solutions to the identified problems in all areas of activity - production, marketing and sales, human resources, finance. Assessment of small business competitiveness and development of measures to improve it. In accordance with the set goal, the tasks of the final qualification work are defined: - studying the enterprise; - the essence and content of competitiveness; - studying methods for assessing the competitiveness of an enterprise; - analyzing the competitiveness of a small enterprise; - identifying problems and determining the main directions for improving the competitiveness of a small enterprise. The object of research is the commercial activity of IP "Alexey Vladimirovich Balashov". Features of the organization's competitive position. When performing the final qualification work, the following research methods were used: theoretical analysis of educational literature, the method of analysis and synthesis, the method of coefficients, the method of comparative analysis, questionnaires, situational strategic analysis, the graphical method, and others.  A study of the scientific literature on the subject under development allows us to conclude that special attention has been paid to it in recent years. However, the existing works do not remove all the problematic issues that law enforcement officers face when assessing various forms of extremism. Criminal-legal and criminological aspects of extremist crimes are reflected in the works of Yu. M. Antonyan, S. V. Borisov, Yu. V. Golik, N. F. Kuznetsova, V. N. Kudryavtsev, V. V. Luneev, Yu. V. Markova, D. E. Nekrasov, A.V. Pavlinov, T. V. Pinkevich, E. F. Pobegailo, N. S. Ponomarev, V. V. Revina, A. S. Rzhevsky, A.V. Rostokinsky, E. P. Sergun, A. S. Skudin, E. A. Smirnov, R. M. Uzdenov, S. N. Fridinsky and others. In the works of these authors, the criminal law and criminological aspects and problems of countering extremism are sufficiently fully covered. _______________ The subject of the study is social relations that arise in the framework of countering extremist crimes and ensuring state security. ________________ The research consists of norms of Russian, foreign and international legislation aimed at countering extremism; statistical data reflecting the structure and dynamics of extremist crime; as well as legislative and doctrinal developments on the problems of responsibility for criminal manifestations of extremism. ________________The purpose of the study is to analyze the fundamentals of state policy in the field of criminal law and criminological counteraction to extremist crimes. </p>
+               
+                <p> To achieve these goals, the following tasks were solved:  </p>
+                <p>
+                    <ol>
+                        <li>approaches that reveal the concept, signs and types of extremism are studied;</li>
+                        <li>a study of issues related to the establishment of criminal liability for extremist crimes; </li>
+                        <li>analyzed the problems of liability for extremist crimes under the legislation of the Republic of Kazakhstan; under the current criminal code-considered the main directions of modern criminal policy in the field of countering extremism;  </li>
+                        <li>criminological work of extremist orientation was carried out. The methodological basis of the study is the general method of dialectical cognition, which makes it possible to objectively and comprehensively consider the problems of legal assessment of extremist crimes. </li>
+
+                    </ol>
+                </p>
+                <p>As special research methods, a variety of scientific tools were used, including many techniques and methods, the choice of which is determined by the specific goals and objectives set in the thesis. </p>
+                <p>Methods of analysis, synthesis, comparative-legal, concrete-sociological were used. The following methods were used as private research methods:: statistical method, research of judicial and investigative practice, and other methods used in Russian legal science and in domestic law in general. The theoretical basis of the research is based on the works of scientists in the field of jurisprudence: K. R. Abyzov, O. A. Andreeva, T. A. Aristarkhova, L. Kh. Batagov, R. B. Brzhiev, B. B. Bidova, S. V. Borisov, V. A. Bykovsky, V. V. Bychkov, Ya. D. Vishnyakov, D. N. Kurbanov, A.M. Kolov,A. Lazarev, N. Mazdogova, Z. D. Makazieva, Z. M. Musalova, A.V. Pavlinov, A.V. Petryanin, E. P. Sergun, A. S. Skudin, Yu. N. Troegubov and others. The scientific novelty of the research is determined by the fact that the prepared thesis is a comprehensive criminal-legal and criminological study of crimes of extremist orientation, in which the author's concept for determining the circle of the studied group of acts is proposed, taking into account the peculiarities of their object and motive of criminal encroachment. On the basis of this concept, the definitions of "extremism" and "crimes of extremist orientation" are developed and the need for their consolidation in the law "On Countering Extremist Activities" is justified. </p>
+                <p>In addition, the paper: a) outlines the concept of criminal policy in the field of countering extremism; c) provides arguments in favor of the need to unify the norms of criminal legislation on responsibility for extremist crimes in order to increase the effectiveness of countering this phenomenon; d) examines the position on the criminalization of new elements of extremist crimes; e) examines and suggests (through the analysis of elements of crimes) mechanisms that can improve the quality of criminal legislation in the framework of countering extremist crimes. The structure of the work is determined by the goals and objectives of the study and consists of an introduction, three chapters, a conclusion, a bibliographic list and an appendix. </p>
+            
+
+                
+                <h5 style="color: #2e7d32; margin-top: 20px;">Example 5. Define the object, subject, goal, tasks, hypothesis: </h5>
+                <p>The relevance of the topic of this research in the framework of the final qualification work is that as a result of the reforms carried out in the Russian Federation, significant changes have occurred in all areas of public relations. Various forms of ownership and entrepreneurial activity have developed in the legal sphere, and various means of protecting the rights and interests of participants in property turnover have appeared, including in connection with the adoption of new civil legislation. In a developing market economy, the desire of participants in civil law relations to meet their property needs is often accompanied by a violation of the law or the terms of the contract, so the issue of legal guarantees for protecting the rights of participants in property turnover takes on a special role in civil law regulation, which makes it necessary to have a clearly functioning mechanism for protecting civil rights. The existence of methods and measures of a coercive nature in the "main economic code of the country" is quite understandable: This is the desire of the legislator to ensure the protection of the rights and legitimate interests of subjects of civil law from the illegal actions of others, as well as to compensate for losses caused in connection with the violation of civil rights. In addition, in law enforcement practice, numerous issues arise related to the use of methods and measures of protection. In connection with the reform of civil legislation, the practice associated with the use of these methods and measures is changing. Accordingly, there is a need to understand the current problems of judicial practice in the implementation of methods of civil rights protection and coercive measures, as well as to develop recommendations for their implementation. In connection with these circumstances, it is also necessary to evaluate the achievements of civil science in the study of the grounds, functions, classification and other problems of the application of civil law methods and measures for the protection of civil rights, since some theoretical provisions concerning these issues require clarification and development. These and other provisions determine the relevance of the topic of this study in the framework of the final qualification work. Based on the justification of the relevance of the research topic, you can determine _________________research. It consists in a comprehensive analysis of the norms of the current legislation in the field of application of methods and measures for the protection of civil rights. This goal allowed us to determine the following _________________ research: </p>
+                <p>- study of historical development and the concept of civil rights protection; <br>
+                - consideration of the formation of the institute for the protection of civil rights; <br>
+            - definition of the concept and functions of civil rights protection; <br>
+        - legal characteristics of ways to protect civil rights under the legislation of the Republic of Kazakhstan; <br>
+    - analysis of real-law and other methods in the system of civil rights protection; <br>
+- consideration of civil law methods of copyright protection and their legal regulation; <br>
+- study of compensation for non-pecuniary damage as a method of protecting civil rights; identification of legal problems that arise when applying civil law methods of protecting property rights and other real rights in practice. </p>
+        
+
+            </div>
+
+        </div>
+       
+</div></div>
+
+
+<div class="accordion">
+    <div class="accordion-item">
+      <button class="accordion-header">№5 PRACTICAL LESSON </button>
+      <div class="accordion-content">  
+        <div class="practical-lesson" id="lesson5">
+            <div class="lesson-header">
+                <h2>№5 PRACTICAL LESSON </h2>
+                <p>Topic: Special methods of scientific research </p>
+            </div>
+            
+            <div class="discussion-points">
+                <h3>Questions for discussion: </h3>
+                <ol>
+                    <li>The essence and characteristics of the systematic method of scientific research; </li>
+                    <li>Classification of systems.</li>
+                    <li>The concept of "model" and "modeling";</li>
+                    <li>Main stages of the modeling process; </li>
+                    <li>Research methods in law, economics, and management. </li>
+                </ol>
+            </div>
+
+            <div class="task-block">
+                <h4>Task 1. Compare the concepts and their definitions </h4>
+                
+                <p>
+                    <strong>Definitions:</strong><br>
+                    A) Relationships between elements in the system that are necessary and sufficient for the system to achieve its goal. <br>
+                    B) A complete (necessary and sufficient) set of elements of the system, taken outside its structure, that is, a set of elements.  <br>
+                    C) This is what the system should achieve based on its functioning. <br>
+                    D) Ways to achieve the goal based on the appropriate properties of the system. 
+                </p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 10%;">№</th>
+                            <th style="width: 40%;">Concept</th>
+                            <th style="width: 50%;">Enter the letter (A, B, B, D) that corresponds to the point of the concept.</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1.</td>
+                            <td>Composition </td>
+                            <td class="answer-cell"></td>
+                        </tr>
+                        <tr>
+                            <td>2.</td>
+                            <td>Structure </td>
+                            <td class="answer-cell"></td>
+                        </tr>
+                        <tr>
+                            <td>3.</td>
+                            <td>Functions </td>
+                            <td class="answer-cell"></td>
+                        </tr>
+                        <tr>
+                            <td>4.</td>
+                            <td>Goal </td>
+                            <td class="answer-cell"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="task-block">
+                <h4>Task 2: Determine the sequence of the modeling process, enter in the table </h4>
+                <p style="font-size: 0.9em; margin-bottom: 5px;">*Write the correct sequence in the bottom table, numbering from 1 to 5.</p>
+
+                <table style="margin-bottom: 20px;">
+                   
+                    <tbody>
+                        <tr>
+                            <td>A</td>
+                            <td>Validation.</td>
+                        </tr>
+                        <tr>
+                            <td>B</td>
+                            <td>Update the model.</td>
+                        </tr>
+                        <tr>
+                            <td>C</td>
+                            <td>Building a hypothesis. </td>
+                        </tr>
+                        <tr>
+                            <td>D</td>
+                            <td>Problem statement. </td>
+                        </tr>
+                        <tr>
+                            <td>E</td>
+                            <td>Application. </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>1</th>
+                            <th>2</th>
+                            <th>3</th>
+                            <th>4</th>
+                            <th>5</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="answer-cell"></td>
+                            <td class="answer-cell"></td>
+                            <td class="answer-cell"></td>
+                            <td class="answer-cell"></td>
+                            <td class="answer-cell"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            
+            </div>
+
+            <div class="task-block" style="background: #e8f5e9;">
+                <h4>Task 3. Read the theoretical material yourself and prepare for a colloquium on methods of scientific research: </h4>
+                <p style="border-left: 3px solid #66bb6a; padding-left: 10px; font-size: 0.95em;">
+                    Method — a normative model of research activity. It is aimed at performing a specific scientific task and is implemented in a set of techniques and procedures. The richer the arsenal of methods of a particular science, the more successful the activity of scientists. As the complexity of scientific tasks increases, the dependence of the results obtained on the degree of development of research tools increases. <br>
+                    <i>Empirical and theoretical methods: </i><br>
+                   Empirical methods. Perhaps the most common of them is the method of observation. This is the researcher's direct perception of the pedagogical phenomena and processes being studied. There are several types of observations. First of all, this observation is direct and indirect, where the researcher or his assistants act, or the facts are recorded by several indirect indicators. Continuous or discrete observations are further distinguished. The first covers the processes in a holistic form-from their beginning to completion. The latter represent a dotted, selective recording of certain phenomena and processes under study. Other types of scientific observations include open and covert observations. The first means that the subjects know that they are being watched, and they themselves observe how the researcher works. Covert surveillance assumes that the observer remains unnoticed. The difference between the first and the second is the data mapping. In the methodological arsenal, there are also such types of observation as longitudinal (long-term) and retrospective (directed to the past). <br>
+                    <i>Survey methods.</i> The methods of this group are relatively simple to organize and universal as a means of obtaining a wide range of data. They are used in sociology, demography, political science, and other sciences. Public opinion research, population censuses, and the collection of information for managerial decision-making are closely related to survey methods of science. Surveys of various population groups are the basis of State statistics. <br>
+                    <i>Conversation</i> a dialogue between the researcher and the subjects according to a pre-developed program. The general rules for using the conversation include:: selection of competent respondents (i.e., those who answer the questions); justification and communication of research motives that correspond to the interests of the subjects; formulation of variations of questions that include "head-on" questions, questions with hidden meaning, questions that test the sincerity of answers, and others. Open and hidden phonograms of research conversations are practiced. <br>
+                    The interview method is similar to the research conversation method. Here, the researcher sets a topic to clarify the point of view and assessments of the subject on the issue under study. Interviewing rules include creating conditions that encourage subjects to be sincere. Both the conversation and the interview are more productive in an environment of informal contacts, sympathies aroused by the researcher among the subjects. It is better if the interviewee's answers are not recorded in front of their eyes, but played back later from memory. The interview should not be allowed to resemble an interrogation. <br>
+                    The questionnaire as a written survey is more productive, documented, and flexible in its ability to receive and process information. There are several types of questionnaires. Contact questionnaires are conducted when the researcher distributes, fills out, and collects completed questionnaires during direct communication with the subjects. Correspondence questionnaires are organized through correspondence links. Questionnaires with instructions are sent by mail and returned in the same way to the address of the research organization. The press survey is implemented through a questionnaire published in the newspaper. After filling out such questionnaires by readers, the editorial board operates with the data obtained in accordance with the goals of the scientific or practical design of the survey. <br>
+                    There are three types of questionnaires available. The open questionnaire contains questions without accompanying ready-made answers for the subject's choice. The closed-form questionnaire is designed in such a way that each question is given ready-made answers for the respondents to choose from. Finally, a mixed questionnaire contains elements of both. In it, some of the answers are offered to choose from, but at the same time, free lines are left with a suggestion to formulate an answer that goes beyond the suggested questions. <br>
+                    There are a number of specific requirements for using this method: <br>
+                    - selection of questions that most accurately characterize the phenomenon under study and provide reliable information; <br>
+                    - excluding hints in the wording of questions. <br>
+                    - prevention of ambivalent understanding of the meaning of questions; <br>
+                    - use both closed questionnaires with limited answer options selected by the teacher, and open ones that allow the interviewee to express their own opinion; <br>
+                    - using a preliminary test of the degree of understanding of the questionnaire questions on a small number of subjects and making adjustments to the content of the questionnaire. <br>
+                    The sample should be representative (i.e., the number of respondents should be representative), so that the information obtained can be considered typical for modern conditions. <br>
+                    Rating and self-assessment methods. Rating — assessment of certain aspects of the activity by competent judges (experts). The following requirements apply to the selection of experts: <br>
+                    1. Competence; <br>
+                    2. Creativity — the ability to solve creative problems;  <br>
+                    3. Positive attitude to expertise; <br>
+                    4.Lack of a tendency to conformism, i.e. excessive adherence to authority in science, scientific objectivity; <br>
+                    5.Analytical and broad thinking; <br>
+                    6. Constructive thinking; <br>
+                    7. The property of collectivism; <br>
+                    8. Self-criticism. <br>
+                    Theoretical methods. Theoretical methods are used indirectly and directly to analyze real processes, meaning identifying their causes, sources of development, and the system of conditions that ensure effective functioning. <br>
+                    These include, first of all, modeling, construction of idealized objects (idealization).<br>
+                    Modeling is the reproduction of the characteristics of some object on another object specially created for studying them. The second object is called the model of the first one. In the most general form, a model is defined as a system of elements that reproduces some aspects, connections, and functions of the object of research. Modeling is based on a certain correspondence (but not an identity!) between the object under study (the original) and its model. For example, an airplane fuselage model can be used to study the air flow around a real airplane in a real flight. <br>
+                    This example applies to material (or real, physical) models. But there are also mental models that are called idealized. This name shows how they are constructed. An idealized model is a means of cognition that has existed for as long as science itself. In essence, any theoretical representation formed as a result of observations and experiments can act as a model, but on the condition that such a representation is not isolated from the process of scientific knowledge, but is included in this process, serves as a means of knowledge. <br>
+                    It was the idealized model that allowed Newton to see the relationship between the fall of an apple and the movement of celestial bodies. <br>
+                    Comparative-historical analysis, without which the researcher risks repeating himself, "opens" a long-opened one. Turning to history enriches scientific work with previously unknown facts, stimulates research thought, and avoids mistakes of the past. Sometimes, as a special method, causal analysis is singled out, the need for which is obvious. The analysis of causal relationships is supplemented by the analysis of their genesis, the history of their origin and development, i.e., the analysis of genetic relationships. 
+
+
+                </p>
+            
+            </div>
+
+            <div class="task-block">
+                <h4>Task 4. Read the theoretical material yourself and prepare for a colloquium on quantitative and qualitative methods: </h4>
+              
+                    Quantitative and qualitative methods: Qualitative research involves collecting analyzing and interpreting data by observing what people do and say. Observations and conclusions are qualitative in nature and are not carried out in a standardized form. <br>
+                    They are based on the collection and analysis of non-numerical data and are used when you need to find out the opinions, beliefs, motivations, and criteria of consumers. Questions like "how?" and "why?"are usually used here. Qualitative data is less unambiguous than quantitative data, so their usefulness largely depends on the qualifications of the researcher.  <br>
+                    Qualitative methods include focus groups, individual interviews, observations, and protocol analysis.   Quantitative research is identified with conducting various surveys based on the use of closed-ended structural questions, which are answered by a large number of respondents. The characteristic features of such studies are: well-defined format of the collected data and sources of their receipt, processing of the collected data using ordered procedures that are mostly quantitative in nature. Quantitative research answers the questions - "who", "how much". The task of quantitative research methods is to obtain a numerical assessment of the market or the reaction of respondents to a certain event. Such studies are used when accurate statistical reliable numerical data are needed. Survey methods in legal surveys are usually used in specially organized surveys and are intended to collect legally relevant information that is not available in the official reports of law enforcement agencies and other legal institutions.  Quantitative methods include: experiment, expert survey.  Maintaining a balance between the quantitative and the qualitative in a particular study is a matter for the researcher himself, his talent and intuition.  
+
+                </p>
+              
+            </div>
+
+            <div class="task-block" style="background: #e8f5e9;">
+                <h4>Questions to consolidate your knowledge: </h4>
+                <ol>
+                    <li>Give a description of the student's research work? In what scientific forms it is implemented. </li>
+                    <li>Describe the methods of scientific research. </li>
+                    <li>Define the terms-method and-methodology.</li>
+                    <li>What is the methodology of scientific research? </li>
+                    <li>List the general scientific methods of scientific research and give a general description of each of them. </li>
+                    <li>Name special methods of scientific research in law, determine their significance and necessity. </li>
+                    <li>Name special methods of scientific research in economics, determine their significance and necessity. </li>
+                    <li>Name special methods of scientific research in management, determine their significance and necessity. </li>
+                    <li>What types of classification do you know? </li>
+                </ol>
+                <div class="literature">
+                    <h4>Recommended literature: </h4>
+                    <ol>
+                        <li>Gerasimov B. I., Drobysheva V. V., Zlobina N. V. Osnovy nauchnykh issledovaniy [Fundamentals of scientific research]: textbook / B. I. Gerasimov, V. V. Drobysheva, N. V. Zlobina [et al.].-Moscow : FORUM : INFRA - M, 2013. - 272 p. Additional literature: </li>
+                        <li>History and methodology of legal science V. M. Syrykh-2012. </li>
+                        <li>Frolov, I. T. Epistemological problems of modeling biological systems // Questions of philosophy. 1961. No. 2. p. 39</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+       </div></div>
+       <div class="accordion">
+    <div class="accordion-item">
+      <button class="accordion-header">№6 PRACTICAL LESSON </button>
+      <div class="accordion-content">   
+        <div class="practical-lesson" id="lesson6">
+            <div class="lesson-header">
+                <h2>№6 PRACTICAL LESSON </h2>
+                <p>Topic: Methods of collecting quantitative information</p>
+            </div>
+            
+            <div class="discussion-points">
+                <h3>Questions for discussion: </h3>
+                <ol>
+                    <li>Quantitative research; </li>
+                    <li>Qualitative research; </li>
+                    <li>Laboratory tests. </li>
+                    <li>Production experiments;</li>
+                    <li>Statistical research; </li>
+                    <li>Stochastic methods.  </li>
+                </ol>
+            </div>
+
+            <div class="task-block">
+                <h4>Task 1. Working with the text "Document analysis":</h4>
+                <h5 style="color: #388e3c;">Text:</h5>
+                <p style="font-size: 0.9em; border: 1px dashed #ccc; padding: 10px;">
+                   The most important knowledge about the processes occurring in nature and society, people draw from documentary sources: media, radio, television, business documents. These are the most important sources of human culture. What is the difference between the use of documentary information for scientific purposes and its usual mass use? Why is this method called document analysis? What is the difference between the use of documentary information in the natural and social sciences? Is there any difference between the use of this method in sociology and other social sciences (in psychological, historical, legal, and economic sciences)? If so, what is it? 
+                </p>
+                
+                <h5 style="color: #d32f2f;">Please answer the following questions: </h5>
+                <ol>
+                    <li>
+                        <p>1) Try to compare the features of the document analysis method with other methods of collecting social information (observation, survey, social experiment).</p>
+                    </li>
+                    <li>
+                        <p>Try to show us: what tools and procedures for analyzing documents are used to ensure a more complete use of its advantages? How and how the impact of its shortcomings is weakened or compensated. </p>
+                        
+                    </li>
+                    <li>
+                        <p>3) What other methods of collecting information can be added to the documentation to compensate for each of these shortcomings? </p>
+                       
+                    </li>
+                </ol>
+            </div>
+
+            <div class="task-block">
+                <h4>Task 2.</h4>
+                <p>Below is a list of terms. All of them, with the exception of one, characterize the concept of "Collecting necessary information":</p>
+                <p style="font-weight: 600; font-size: 1.1rem; border: 1px dashed #d32f2f; padding: 10px;">Observation, reasoning, experiment, analysis, survey.</p>
+                <p>Task: Find and specify a term that belongs to another concept. </p>
+            </div>
+
+            <div class="task-block" style="background: #e8f5e9;">
+                <h4>Questions to consolidate your knowledge: </h4>
+                <ol>
+                    <li>Give a description of the student's research work? In what scientific forms it is implemented. </li>
+                    <li>Describe the methods of scientific research. </li>
+                    <li>Define the terms-method and-methodology. </li>
+                    <li>What is the methodology of scientific research, what are their methods? </li>
+                    <li>What are quantitative studies and their methods?</li>
+                    <li>What is qualitative research? </li>
+                    <li>Quantitative research answers questions. </li>
+                </ol>
+                <div class="literature">
+                    <h4>Recommended literature: </h4>
+                    <ol>
+                        <li>Kuznetsov I. N. Osnovy nauchnykh issledovaniy: uchebnoe posobie dlya bakalavrov [Fundamentals of scientific research: a textbook for bachelors]. Moscow: Publishing and Trading Corporation "Dashkov & K", 2014, 284 p. </li>
+                        <li>Shklyar, M. F. Fundamentals of scientific research. : textbook for bachelors / M. F. Shklyar. - 5th ed. - Moscow: Publishing and Trading Corporation "Dashkov and K", 2014. - 244 p.</li>
+                        <li>Alekseev P. V. Filosofiya [Philosophy] / P. V. Alekseev, Moscow: TC: Velbi, Prospect Publishing House, 2005, pp. 176-168. </li>
+                        <li>Kravchenko A. I. Metodologiya i metody sotsiologicheskikh issledovaniy [Methodology and methods of sociological research] [Electronic resource]: Textbook for bachelors]. http://www.biblio-online.ru/thematic/?id=urait.content. 8F619903-7593-409F-8EFD-7221A7057E8D&type=c_pub. </li>
+                    </ol>
+                    <h5 style="color: #388e3c; margin-top: 15px;">Additional literature: </h5>
+                    <ol start="5">
+                        <li>5.  Karpova G. A. Metody pedagogicheskoi diagnostiki Methods of pedagogical diagnostics: Study guide. Yekaterinburg, 2001, 43 p.]. www.biblio-online.ru - Electronic library system of the Yurayt publishing house. </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+</div></div>
+
+        <div class="accordion">
+    <div class="accordion-item">
+      <button class="accordion-header">№7 PRACTICAL LESSON </button>
+      <div class="accordion-content">  
+        <div class="practical-lesson" id="lesson7">
+            <div class="lesson-header">
+                <h2>№7 PRACTICAL LESSON </h2>
+                <p>Topic: Types and forms of educational, research and research work of university students</p>
+            </div>
+            
+            <div class="discussion-points">
+                <h3>Questions for discussion: </h3>
+                <ol>
+                    <li>Concepts of educational research work; </li>
+                    <li>Work and Scientific form of conducting educational, research and research work of students; </li>
+                    <li>Lecture notes. </li>
+                </ol>
+            </div>
+
+            <div class="task-block">
+                <h4>Task 1. Read the theoretical material yourself, prepare for a colloquium on ways to obtain and process information: </h4>
+                <div class="text-reading-task">
+                    <p><strong>Text:</strong> To successfully learn, deeply and firmly, and most importantly, independently master any subject studied in a higher educational institution, a student must have the skills of educational work.<br>
+                    Self-education plays an important role in professional training. Self-education is a specially organized, independent cognitive activity aimed at achieving certain personally or socially significant educational goals, satisfying cognitive interests, general cultural professional requests, and improving professional skills.    The structure of this work is also different. It consists of the following elements: <br>
+                    - perception and comprehension of educational material at lectures, drawing up lecture notes; <br>
+                    - working with a book, studying educational literature (textbooks, manuals, primary sources); <br>
+                    - processing of educational information and turning it into personal knowledge of students; <br>
+                    - consolidation of knowledge in the process of additional tasks, problem solving; performing exercises;<br>
+                    - preparation for presentations at seminars and practical classes; <br>
+                    - work in subject circles, electives and student scientific societies; <br>
+                    - performing research papers, term papers, and theses <br>
+                    An educational abstract is one of the initial forms of research work that requires in-depth study, analysis, and systematization of literature on a particular topic.   Mastering these skills allows students to rise to a higher level and perform complex work with research components — term papers and theses. 
+
+                    </p>
+                </div>
+               
+            </div>
+
+            <div class="task-block">
+                <h4>Task 2. Read the theoretical material yourself, prepare for a colloquium on the topic of technology of working with literature: </h4>
+                <div class="text-reading-task">
+                    <p><strong>Text:</strong> 
+Working with a book. This is one of the main types of independent educational work of students. The ability to work with literary sources is the most important means of mastering the future specialty. <br>
+Experience shows that students sometimes have great difficulties in working with a book. They do not always know how to handle the library catalog, find it difficult to select the necessary literature, do not know how to use the working apparatus of the book, start reading chapters or paragraphs immediately, missing important auxiliary tools that are contained in the table of contents, annotations, introduction. <br>
+When reading a literary source, you should pay attention to the author's name, title and subheadings, place and year of publication, and read the abstract. This allows you to find out the genre of the book (textbook, monograph, collection of scientific articles, etc.), who the publication is addressed to (what kind of readers it is intended for), and determine the content (what is the main idea presented in the book).<br>
+Studying the table of contents — content) is already a more detailed acquaintance with the structure of the book, the logic of presenting the material, the range of problems that are discussed in it, and the search for answers to questions that the reader has.    There are different types of reading books, the choice depends on the goals that the reader sets for himself. <br>
+Cursory, introductory reading (diagonally", by paragraphs, selective). Read the beginning of chapters, paragraphs, italicized or bold places, the wording of concepts, individual paragraphs, and conclusions. <br>
+High-speed reading, which is taught using special techniques and allows you to read the entire text very quickly and meaningfully. <br>
+Analytical (deeply meaningful) reading has several subspecies: <br>
+- fixing, or registering;<br>
+- read the entire text carefully, taking into account all footnotes and references, in order to understand the main content of the book; <br>
+- explanatory — in the course of reading, all incomprehensible places are clarified with the help of reference literature or with the help of consultants;<br>
+- critical — involves analyzing, evaluating the source, comparing the author's position with the views of other authors and their own;<br>
+- creative — based on what you read, you develop your own approach, your own vision of the problem. <br>
+                     </p>
+                </div>
+                
+            </div>
+
+            <div class="task-block">
+                <h4>Task 3. Read the theoretical material yourself and prepare for a colloquium on techniques for independent work with printed sources: </h4>
+                <div class="text-reading-task">
+                    <p><strong>Text:</strong> 
+The main ones are: <br>
+Synopsis - a brief statement, a brief record of the content of what you read. Taking notes is done in the first (self) or third person. Taking notes in the first person better develops independent thinking;  Drawing up a text plan. The plan can be simple or complex. To make a plan, after reading the text, it is necessary to break it into parts and title each part; Thesis - a summary of the main thoughts of the read; <br>
+Synopsis - a brief statement, a brief record of the content of what you read. Taking notes is done in the first (self) or third person. Taking notes in the first person better develops independent thinking;  Drawing up a text plan. The plan can be simple or complex. To make a plan, after reading the text, it is necessary to break it into parts and title each part; Thesis - a summary of the main thoughts of the read; <br>
+Annotation - a short, collapsed presentation of the content of what has been read without losing any significant meaning; Reviewing - writing a short review expressing your attitude about what you have read.<br>
+Drawing up a reference - information about something obtained after a search. References can be statistical, terminological, geographical, and so on. <br>
+Drawing up a formal and logical schematic representation of what has been read; biographical models — - a verbal and thematic thesaurus-an ordered set of basic concepts for a section or topic; <br>
+Drawing up a matrix of ideas-comparative characteristics of homogeneous objects and phenomena in the works of different authors. <br>
+</p>    
+            </div>
+<br>
+            <div class="task-block" style="background: #e8f5e9;">
+                <h4>Task 4. Test yourself: </h4>
+                <p><strong>Task:</strong> When preparing for classes, use different types of reading and determine to what extent you are proficient in these types of reading.</p>
+                
+            </div>
+
+            <div class="task-block">
+                <h4>Task 5. Read the theoretical material yourself and prepare for a colloquium on the rules of reading scientific books: </h4>
+                <ol style="padding-left: 20px;">
+                    <li>Read the book with paper and pencil. It is advisable to have reference books and dictionaries at hand. </li>
+                    <li>When reading, it is necessary to carefully follow the author's thoughts and keep notes. Recording is the best support for memory. </li>
+                    <li>Reading should be active, i.e. reading-thinking. It is this kind of reading that will allow you to deeply understand the text and firmly assimilate it. </li>
+                    <li>After reading a book, it is always useful to think about what new things it has taught you. </li>
+                    <li>When thinking about what you read in a book, it is important to link what is new with what you have previously learned in order to present it in the general knowledge system. </li>
+                    <li>If possible, you should link the content of the book with your own life experience. </li>
+                    <li>If there are difficulties in reading a book, you should try to understand them yourself and only then ask for help from teachers. </li>
+                </ol>
+                
+            </div>
+
+            <div class="task-block" style="background: #e8f5e9;">
+                <h4>Task 6. Read and remember. Annotation. Types of annotations: </h4>
+                <div class="text-reading-task">
+                    <p><strong>Text:</strong> 
+Abstract — a brief description of a printed publication (or part of it) in terms of its content, purpose, form, and other features. The abstract includes information about the content of printed works, its author and the merits of the work, is explanatory or advisory in nature, and is used by employees of information agencies and libraries to advertise and promote printed works.   The abstract is placed on the back of the title page of the book, includes a description of the publication, its main topic and problems, gives an idea of the object, purpose of the work and its result. It reflects what is new in this work of print in comparison with others related to it in subject matter and purpose. When reprinting, indicate what distinguishes the new edition from the previous one. The average abstract size is 500 printed characters. <br>
+Types of annotations. According to the content and purpose of annotations, they are divided into reference and recommendation ones.     Reference annotations, which are also called descriptive or informational, describe the subject of the publication, provide any information about it, but do not give it a critical assessment. <br>
+Recommendation annotations characterize the book and give an assessment of its suitability for a certain category of readers, taking into account the level of training, age, and other features. <br>
+According to the completeness of coverage of the content of the annotated work and its purpose, annotations are divided into general and specialized. <br>
+General annotations characterize the book as a whole and are intended for a wide range of readers. These annotations are necessary when you first read the book. This makes it possible to imagine the content of the book in the first approximation, to understand whether it will be useful for expanding the understanding of the field under study.    Specialized annotations represent only certain problems and are intended for a narrow circle of specialists. <br>
+A type of specialized annotation is an analytical annotation that deals with some part of the book's content. Such an abstract provides a brief description of only those chapters, paragraphs, and pages that are devoted to a particular topic. <br>
+Specialized annotations are most often used for reference purposes. 
+Annotations can be either overview or group annotations. The review abstract contains a generalized description of two or more documents that are similar in subject matter. 
+<br>
+The reference review abstract combines information about what is common to several books (articles) on the same topic, with clarification of the specifics of the interpretation of the topic in each of the annotated works. <br>
+In recommended review annotations, they note differences in the interpretation of the topic and in the degree of accessibility.
+
+                    </p>
+                </div>
+               
+            </div>
+
+            <div class="task-block">
+                <h4>Task 7. Read the abstract. Determine its type. Explain your answer: </h4>
+                <div class="annotation-block">
+                    Orlov A. A. Vvedenie v professional'noi deyatel'nosti: Praktikum po pedagogiki [Introduction to professional activity: A practical course in pedagogy]. Moscow, 2003, 240 p.<br>
+The content and methodological apparatus of the workshop are aimed at involving students in productive independent work in order to develop the motives and skills of learning, form a professional orientation of thinking, professional value orientations and ethical positions, as well as stimulate the need for professional self-education and self-education. A system of individualized tasks is presented, the performance of which will allow students to choose the directions, forms and pace of progress in the study of the discipline "Introduction to pedagogical activity". <br>
+For first-year doctoral students of higher educational institutions and teachers working with them. 
+
+                </div>
+               
+            </div>
+
+            <div class="task-block">
+                <h4>Task 8. Write an abstract to the article. Network communication and education: a philosophical understanding: </h4>
+                
+                <div style="border: 1px solid #ccc; padding: 15px; background: white;">
+                    <p style="font-weight: 600; margin-bottom: 5px;">
+
+"Currently, a new type of society is emerging in the world – a network one, which has a huge impact on all spheres of human life, including education. The network society is based on the communication of individuals, under the influence of which various fields, technologies, and systems are combined. In the near future, most communication between people will take place with the participation of computers and computer networks. Transformations in the field of communications and the emergence of network communications have caused changes in the specific approaches and technologies of all social systems.  <br>
+Network structure of many important phenomena for human life, including the global electronic communication network.  <br>
+The Internet is becoming a fundamental principle of a networked approach to all social processes and institutions. The emergence of a complex, self-organizing, self-referential communication system on the Internet introduces new forms of dialogue and communication to society and all its spheres.  <br>
+V. I. Arshinov, Yu. A. Danilov, and V. V. Tarasenko present the global computer network of the Internet as "a synergistic connection of communications, coupled with acts of cognition and creation of mechanisms for the coherence of the personality of meaning-forming systems, for the description of which it is necessary to take into account the theoretical principles of quantum mechanics-observability and complementarity". <br>
+All spheres of society are provided informationally and methodically by the worldwide communication network Internet. Researchers ' attitude to the use of the Internet is ambivalent. Some, for example, A. P. Ogurtsov, N. Gromyko, S. Popov, believe that the introduction of network communications of the Internet in all spheres of society, including education, contributes to the formation of clip-making consciousness, which does not require creativity, is focused on consumer attitude to information.  <br>
+Therefore, the Internet qualifies as a means of alienating a person from the learning process. It creates the illusion of ease of obtaining ready-made knowledge. At the same time, the same authors believe that it is possible to replace the project of the existing Internet, to create a kind of Internet-2, which will contribute to the formation of creative, search, and navigator thinking. But to date, the Internet-2 model has not yet been implemented either methodically, technologically, or philosophically.  Considering education in the framework of a network approach, the following main points of development can be identified: new electronic technologies for accessing intellectual resources (virtual university, scientific online university); new methods of interdisciplinary communication that provide interdisciplinary discourses and intersubjectivity (virtual space, telecommunications technologies, new methods for conducting seminars, conferences, round tables in the space of interdisciplinarity and intersubjectivity); new means of knowledge formalization with a flexible database structure that allows you to formalize knowledge according to your own vision of the subject area, while making this vision accessible to others; new forms of management and organizational strategies borrowed from business management, which developed methods for managing scientific projects.  <br>
+The most effective form of organization of educational structures is a network in which oriented exchange of information, knowledge, scientific projects, educational programs, material, intellectual, organizational, and human resources is possible. The network model is designed to organize education in accordance with the network norms of the modern network society. Network education, in fact, is post-non-classical, because the effect of education is self-determination, self-design and self-organization of educational events, self-reproduction of an individual knowledge system along the individual educational trajectory of a student. <br>
+This model of education has not yet developed in Russian education. It is focused on the future, its result will be transfessional. This concept has already been established in the literature on educational problems (A. P. Ogurtsov, S. A. Smirnov, S. A. Petrov, etc.). Thus, S. A. Smirnov believes that a transfessional is "a search-oriented navigator who follows the maze of the trajectory of his education, making himself out and constantly problematizing himself, not stopping at the state that has become and blowing himself up. Thus, the idea of a "networked educational community" is formed as a space in which a particular person, who becomes a subject, collects a purely personal version of his education (starting from the development of deeply advanced cultural practices and ending with simple forms of adaptation and socialization), is an entrepreneur of his own education, changing his professional and cultural identity."<br>
+Currently, the creation of a collective unified educational space is hindered by the dominance of the Bloomberg university model with a lecture and seminar system of education, vertical organization of the structure, restrictions imposed on the educational process by state educational standards, etc. But the growing influx of knowledge – the "new value without money" - can push the modern education system into a state of dynamic instability, in which transition points arise that have several scenarios for the development of events. In order to organize the joint coordinated action of disparate elements of the system in order to form a single general education space that opens up new directions for the evolution of education, a system-network form of organization of heterogeneous elements is necessary. <br>
+Moreover, the effectiveness of network organizations can be improved by changing development management "by deviation "(negative feedback) to development management "by result" (positive feedback), which removes managerial conflict and chaotic system; replacing value priorities not with resource ownership, but with effective participation in network interaction to increase their intangible assets (information, knowledge, programs, teaching methods and technologies), improving the quality of education and competitiveness; integration of universities with other subjects of educational activity, which will strengthen the exchange of information, knowledge, experience, and therefore improve the quality of universities; transition of individual knowledge to intra-network knowledge and its widespread use by all network participants; opportunities for communication, communication that allows each participant to be both a customer base and a dealer structure; development of network knowledge in an open mode, in the reprocess of self-development, which allows you to take knowledge from the network and return it in an improved form to the network. <br>
+Thus, the current emphasis should be placed only on the post-non-classical model of education, in which there will be a place for both online education and the world Wide Web, which will correspond to the format of the modern non-linear world and the modern requirements of the "value economy without money" society (E. Toffler).
+
+                    </p>
+                    
+                </div>
+            </div>
+
+            <div class="task-block" style="background: #e8f5e9;">
+                <h4>Task 9. Read the abstract for the book by G. M. Kocaspirova, answer the questions by referring to the recommendations: </h4>
+                <div class="annotation-block">
+                    Kojaspirova G. M. Kul'tura professional'nogo samoobrazovaniya pedagoga: Posobie [Culture of professional self-education of a teacher] / Edited by Yu. M. Zabrodin, Moscow, 1994, 344 p. The manual presents the history, theory and methodology of professional pedagogical self-education, which in the author's understanding acts as an organic component of pedagogical activity. Micropracticums containing texts and various practical tasks and recommendations will help students of this manual in self-knowledge of personal characteristics and professional aptitude for teaching, in determining the level of formation of self-educational and pedagogical activities. For teachers of higher education institutions, pedagogical colleges and pedagogical schools, students, students of the advanced training system, school teachers and students of pedagogical classes. 
+                </div>
+                <h5 style="color: #388e3c;">Questions: </h5>
+                <ol>
+                    <li>Did you get a general idea of the book?</li>
+                    <li>Does the abstract contain the main idea of the book? </li>
+                    <li>Can this book be useful to you? by what? </li>
+                </ol>
+                <h5 style="color: #d32f2f;">Recommendations: To make an oral abstract, you need to answer the following questions: </h5>
+                <ol>
+                    <li>What is the name of the work (article, monograph)? </li>
+                    <li>Where and when was it printed? </li>
+                    <li>Dedicated to what? </li>
+                    <li>What questions are considered in this paper? </li>
+                    <li>Who is it addressed to? </li>
+                </ol>
+                <p>In written annotations, the first two questions are replaced by a bibliographic description. <br>
+The abstract, because of its extreme brevity, does not allow quoting, and it does not use semantic fragments of the original. The main content of the original source is conveyed concisely and succinctly. A special feature of the annotation is the use of standardized turns of speech (speech cliches).
+</p>
+            </div>
+
+            <div class="task-block">
+                <h4>Task 10. Make an abstract: </h4>
+                <p><strong>Task: </strong> Read an article (of your choice) from any journal and make an abstract yourself. If you have any difficulties, please refer to the speech standards listed below.</p>
+              
+                <div style="border: 1px solid #ccc; padding: 15px; background: white;">
+                    <p style="font-weight: 600; margin-bottom: 5px;">
+                        <ol><li>The article (work) was published (placed, printed) in a magazine (newspaper)... </li>
+                            <li>The monograph was published in the publishing house... </li>
+                            <li>The article is devoted to a question (topic, problem)... </li>
+                            <li>The article is a summary (review, presentation, analysis, description-specify what?)...</li>
+                            <li>The author raises (highlights) the following problems (dwells on the following problems, concerns the following questions)...</li>
+                            <li>The article discusses (touches upon, generalizes — what?)...; says (about what?)...; gives an assessment (analysis, generalization — what?)...; presents a point of view (on what?)...; raises a question (about what?)...</li>
+                            <li>7.  The article is addressed to...; is intended for (to whom?)...; can be used by (by whom?)...; is of interest (for whom?)...</li>
+                        </ol>
+                    </p>
+                   
+                </div>
+            </div>
+
+            <div class="task-block" style="background: #e8f5e9;">
+                <h4>Questions to consolidate your knowledge: </h4>
+                <ol>
+                    <li>What is the difference between the form of performing educational and research work and scientific research?</li>
+                    <li>What stages does the method of reading a large volume of text include? </li>
+                    <li>Who organizes and manages the implementation of student research work. </li>
+                    <li>List the main forms of students ' research work. </li>
+                    <li>Basic forms of recording and recording technologies of educational material. </li>
+                    <li>Define the concept of scientific research. </li>
+                    <li>Methods of receiving and processing information. </li>
+                    <li>A journal scientific article is. </li>
+                    <li>What are the structural parts of the abstract?</li>
+                    <li>The lecture performs the following functions. </li>
+                    <li>Seminar in Latin means. </li>
+                    <li>List the types of seminars. </li>
+                    <li>What is the technology of working with literature? </li>
+                    <li>List techniques for working independently with printed sources. </li>
+                    <li>List the basic rules for reading scientific books. </li>
+                    <li>List the main types of abstracts. </li>
+                    <li>The sequence of writing theses. </li>
+                </ol>
+                <div class="literature">
+                    <h4>Recommended literature:</h4>
+                    <ol>
+                        <li>Kuznetsov I. N. Osnovy nauchnykh issledovaniy: uchebnoe posobie dlya bakalavrov [Fundamentals of scientific research: a textbook for bachelors].</li>
+                        <li>Shklyar, M. F. Osnovy nauchnykh issledovaniy : uchebnoe posobie dlya bakalavrov [Fundamentals of scientific research: a textbook for bachelors] / M. F. Shklyar, 5th ed., Moscow : Publishing and Trading Corporation "Dashkov & Co.", 2014, 244 p. </li>
+                        <li>Issledovatel'skaya deyatel'nost ' studentov : A textbook / Author - comp. by T. P. Salnikova.  - M.: Shopping center Sphere, 2005 – - 96s. </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+</div></div></div>
+
+
+<div class="accordion">
+    <div class="accordion-item">
+      <button class="accordion-header">№8 PRACTICAL LESSON </button>
+      <div class="accordion-content">  
+        <div class="practical-lesson" id="lesson8">
+            <div class="lesson-header">
+                <h2>№8 PRACTICAL LESSON </h2>
+                <p>Topic: Requirements for the language and design of student research papers. Features of the scientific style. </p>
+            </div>
+            
+            <div class="task-block">
+                <h4>Task 1. Read the text below, which omits a number of words. Choose from the suggested list the words that you want to insert in place of the gaps: </h4>
+                
+                <h5 style="color: #388e3c;">Text: </h5>
+                <p>
+                    "The main core of the work plan is the structure  <span class="blank-space" style="width: 120px;"></span> by chapter  <span class="blank-space" style="width: 120px;"></span> and paragraphs.  <span class="blank-space" style="width: 100px;"></span> Each independently researched  <span class="blank-space" style="width: 150px;"></span> it should be an organic part of the topic and allow you to study it most fully, comprehensively, so that the dissertation work becomes a complete study. 
+                    <p>The names of chapters/sections and paragraphs, their number and volume may change in the course of work.<span class="blank-space" style="width: 150px;"></span> here, first of all, the presence of the material is important. Then, the internal structure of each independent part of the dissertation is developed, the number and nature of the issues that are supposed to be investigated are determined, and their significance is determined. <span class="blank-space" style="width: 150px;"></span>logical connection, interdependence, subordination."
+                </p><p>The words in the list are given in the nominative case. Each word (phrase) can only be used once. </p>
+                <p>Choose one word after another in sequence, mentally filling in each pass. Please note that there are more words in the list than you need to fill in the gaps. </p>
+
+
+                <h5 style="color: #d32f2f;">List of terms: </h5>
+                <ol style="columns: 2; list-style-type: none; padding-left: 0;">
+                    <li>Coursework; </li>
+                    <li>The word.</li>
+                    <li>Question; </li>
+                    <li>Dissertation;</li>
+                    <li>Limit. </li>
+                    <li>Section; </li>
+                    <li>Item; </li>
+                    <li>Criterion. </li>
+                    <li>Evidence-based approach.</li>
+                    <li>Sequence.</li>
+                </ol>
+                
+            
+            </div>
+
+            <div class="task-block" style="background: #e8f5e9;">
+                <h4>Questions to consolidate your knowledge: </h4>
+                <ol>
+                    <li>Functional styles of the modern Russian language; </li>
+                    <li>Features of the scientific style.  </li>
+                </ol>
+                <div class="literature">
+                    <h4>Recommended literature: </h4>
+                    <ol>
+                        <li>Kuznetsov I. N. Osnovy nauchnykh issledovaniy: uchebnoe posobie dlya bakalavrov [Fundamentals of scientific research: a textbook for bachelors].</li>
+                        <li>Shklyar M. F. Osnovy nauchnykh issledovaniy : uchebnoe posobie dlya bakalavrov [Fundamentals of scientific research: a textbook for bachelors].  </li>
+                    </ol>
+                    <h5 style="color: #388e3c; margin-top: 15px;">Additional literature:</h5>
+                    <ol start="3">
+                        <li>Issledovatel'skaya deyatel'nost ' studentov : Uchebnoe posobie [Research activity of students: A textbook]. Avt. - comp. by T. P. Salnikova.</li>
+                        <li>Spesivtseva, O. I. Osnovy nauchnykh issledovaniy [Fundamentals of scientific research]. Manual / Chelyabinsk State University. Chelyabinsk, 2000. - 148s.</li>
+                        <li>Islamishina T. G., Maksimova O. A., Khamzina P. R. Differentiatsiya tsennostnykh orientatsii studentov [Differentiation of students ' value orientations].</li>
+                        <li>Kraevskii V. V. Obshchie osnovy pedagogiki [General principles of pedagogy], Moscow, 2003. </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+</div></div>
+<div class="accordion">
+    <div class="accordion-item">
+      <button class="accordion-header">№9 PRACTICAL LESSON </button>
+      <div class="accordion-content">  
+        <div class="practical-lesson" id="lesson9">
+            <div class="lesson-header">
+                <h2>№9 PRACTICAL LESSON </h2>
+                <p>Topic: "Peculiarities of preparation and defense of research papers" </p>
+            </div>
+            
+            <div class="discussion-points">
+                <h3>Questions for discussion: </h3>
+                <ol>
+                    <li>The concept of research work; </li>
+                    <li>Structure of the research work and methodology of its design; </li>
+                    <li>Procedure for defending a research paper; </li>
+                    <li>Methodology for writing and completing a research paper; </li>
+                    <li>The procedure for defending a research paper.</li>
+                </ol>
+            </div>
+
+            <div class="task-block">
+                <h4>Task 1. Read the theoretical material yourself, prepare for the test work on the question research work: </h4>
+                <div class="text-reading-task">
+                    <p><strong>Text:</strong> Research work. Execution and execution of research papers is one of the most important and promising types of research activities in the system of higher educational institutions.  <br>
+In the creative interaction of students and teachers, the personality of the future specialist is formed, the ability to solve current professional and methodological problems develops, independently navigate in scientific and psychological literature, and successfully apply theoretical knowledge in practice. A doctoralstudent who has to perform research work has a number of questions. </p>
+                </div>
+                
+            </div>
+
+            <div class="task-block" style="background: #e8f5e9;">
+                <h4>Questions to consolidate your knowledge:</h4>
+                <p style="font-size: 0.9em;">
+<ol>
+    <li>How do I choose a research topic?</li>
+    <li>How can I justify the relevance of the research topic? </li>
+    <li>What is the structure of the research work? </li>
+    <li>How do I determine the main characteristics of a course work? </li>
+    <li>How do I work with key concepts related to the research topic? </li>
+    <li>How do I format the text of a research paper? </li>
+    <li>How do I submit my work for discussion? </li>
+
+</ol>
+
+                </p>
+                
+                </div>
+            </div>
+        </div>
+    </div></div>
+    </main>
+
+    <footer>
+        <p>© Certificate No. 18588 dated June 10, 2021, on the inclusion of information in the State Register of Rights to Objects Protected by Copyright.</p>
+    </footer>
+<script>
+document.querySelectorAll(".accordion-header").forEach(header => {
+  header.addEventListener("click", () => {
+    const item = header.parentElement;
+    const openItem = document.querySelector(".accordion-item.active");
+
+    if (openItem && openItem !== item) {
+      openItem.classList.remove("active");
+    }
+
+    item.classList.toggle("active");
+  });
+});
+</script>
+
+</body>
+</html>

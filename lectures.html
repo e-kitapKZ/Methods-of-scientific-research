@@ -1,0 +1,170 @@
+ <!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lectures</title>
+
+  <!-- Шрифт -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Иконки -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Стиль -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lectures.css">
+</head>
+<body>
+
+  <header class="header">
+    <h1>METHODS OF SCIENTIFIC RESEARCH</h1>
+  </header>
+
+  <nav class="menu">
+    <ul>
+      <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="lectures.html" class="active"><i class="fas fa-book-open"></i> Lectures</a></li>
+      <li><a href="experiments.html"><i class="fas fa-flask"></i> Practical work</a></li>
+      <li><a href="test.html"><i class="fas fa-question-circle"></i> Test</a></li>
+      <li><a href="glossary.html"><i class="fas fa-language"></i> Glossary</a></li>
+      <li><a href="references.html"><i class="fas fa-book"></i> References</a></li>
+      
+    </ul>
+  </nav>
+
+  <main class="content">
+    <section class="lectures-section">
+      <h2>List of lectures</h2>
+      <p>10 lectures in total. The following lectures will open after successfully passing the previous test.</p>
+
+      <div class="lectures-grid">
+        <div class="lecture-card unlocked">
+          <h3>Lecture №1. Classification of science. Stages of development and classification of research work</h3>
+          <p>The lecture is open</p>
+          <a href="lecture1.html" class="lecture-btn">Read</a>
+        </div>
+
+       <div class="lecture-card">
+  <h3>Lecture №2. Organization of information retrieval</h3>
+  <p>This lecture will be available after completing the test.</p>
+  <a href="lecture2.html" class="lecture-btn">Read</a>
+  <div class="lock"><i class="fas fa-lock"></i> Locked</div>
+</div>
+
+
+        <div class="lecture-card locked">
+          <h3>Lecture №3. Organization of work with scientific literature</h3>
+          <p>This lecture will be available after completing the test.</p>
+          <a href="lecture3.html" class="lecture-btn">Read</a>
+          <div class="lock"><i class="fas fa-lock"></i> Locked</div>
+        </div>
+
+        <div class="lecture-card locked">
+          <h3>Lecture №4. Organization of research work in the Republic of Kazakhstan</h3>
+          <p>This lecture will be available after completing the test.</p>
+          <a href="lecture4.html" class="lecture-btn">Read</a>
+          <div class="lock"><i class="fas fa-lock"></i> Locked</div>
+        </div>
+
+        <div class="lecture-card locked">
+          <h3>Lecture №5. Application</h3>
+          <p>This lecture will be available after completing the test.</p>
+          <a href="lecture5.html" class="lecture-btn">Read</a>
+          <div class="lock"><i class="fas fa-lock"></i> Locked</div>
+        </div>
+
+        <div class="lecture-card locked">
+          <h3>Lecture №6. Application of analytical methods</h3>
+          <p>This lecture will be available after completing the test.</p>
+          <a href="lecture6.html" class="lecture-btn">Read</a>
+          <div class="lock"><i class="fas fa-lock"></i> Locked</div>
+        </div>
+
+        <div class="lecture-card locked">
+          <h3>Lecture №7. Mathematical and computer modeling</h3>
+          <p>This lecture will be available after completing the test.</p>
+          <a href="lecture7.html" class="lecture-btn">Read</a>
+          <div class="lock"><i class="fas fa-lock"></i> Locked</div>
+        </div>
+
+        <div class="lecture-card locked">
+          <h3>Lecture №8. Experimental research. Computational experiment</h3>
+          <p>This lecture will be available after completing the test.</p>
+          <a href="lecture8.html" class="lecture-btn">Read</a>
+          <div class="lock"><i class="fas fa-lock"></i> Locked</div>
+        </div>
+
+        <div class="lecture-card locked">
+          <h3>Lecture №9. Preparation of the results</h3>
+          <p>This lecture will be available after completing the test.</p>
+          <a href="lecture9.html" class="lecture-btn">Read</a>
+          <div class="lock"><i class="fas fa-lock"></i> Locked</div>
+        </div>
+
+        <div class="lecture-card locked">
+          <h3>Lecture №10. Effectiveness and implementation</h3>
+          <p>This lecture will be available after completing the test.</p>
+          <a href="lecture10.html" class="lecture-btn">Read</a>
+          <div class="lock"><i class="fas fa-lock"></i> Locked</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Certificate No. 18588 dated June 10, 2021, on the inclusion of information in the State Register of Rights to Objects Protected by Copyright.</p>
+  </footer>
+
+  <script src="lectures.js"></script>
+  <!-- Вставь после подключения lectures.js -->
+<script>
+  // Подставь номер текущей лекции (цифру N) — для lecture1.html это 1
+  const CURRENT_LECTURE = 1;
+
+  // Кнопка показать тест
+  const startBtn = document.getElementById("startTestBtn");
+  const testSection = document.getElementById("testSection");
+  const testForm = document.getElementById("testForm");
+  const testResult = document.getElementById("testResult");
+  const nextLectureBtn = document.getElementById("nextLectureBtn");
+
+  startBtn?.addEventListener("click", () => {
+    testSection.style.display = "block";
+    startBtn.style.display = "none";
+  });
+
+  testForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    let score = 0;
+    const answers = new FormData(testForm);
+    answers.forEach(v => { score += Number(v) || 0 });
+
+    const total = 3; // <- поменяй, если др. кол-во вопросов
+    const percent = Math.round((score / total) * 100);
+
+    testResult.style.display = "block";
+
+    if (percent >= 50) {
+      testResult.innerHTML = `🎉 Congratulations! You scored <b>${percent}%</b>.`;
+      // Разблокировать строго следующую лекцию от текущей
+      unlockNextLecture(CURRENT_LECTURE);
+
+      // показываем кнопку "Келесі дәріс" (если есть)
+      if (nextLectureBtn) nextLectureBtn.style.display = "inline-block";
+
+      // Переходим на lectures.html, чтобы обновить список и показать кнопку "Read"
+      // Оставляем небольшую задержку, чтобы пользователь увидел результат
+      setTimeout(() => window.location.href = "lectures.html", 1000);
+    } else {
+      testResult.innerHTML = `😕 ${percent}% — insufficient. Please try again.`;
+    }
+
+    // Сбрасываем выборы
+    testForm.reset();
+  });
+</script>
+
+</body>
+</html>

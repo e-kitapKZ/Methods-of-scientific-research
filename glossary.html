@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glossary</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      background: #f6fff7;
+      font-family: "Times New Roman", Times, serif;
+      margin: 0;
+      color: #333;
+      user-select: none; /* запрет выделения текста */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+    }
+
+    /* --- Тақырып --- */
+    .header {
+      background: #2e7d32;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    /* --- Меню --- */
+    .menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  background: #fff;
+  border-bottom: 2px solid #e0e0e0;
+  justify-content: center;
+}
+
+.menu li a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  color: #2e7d32;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  
+}
+
+.menu li a:hover, .menu li a.active {
+  background: #2e7d32;
+  color: #fff;
+}
+
+    /* --- Глоссарий --- */
+    .glossary-section {
+      max-width: 1000px;
+      margin: 60px auto 40px;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .glossary-section h2 {
+      color: #2e7d32;
+      margin-bottom: 25px;
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .glossary-card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: left;
+      transition: all 0.3s ease;
+      /* Жаңа: Жүктеу анимациясы үшін бастапқы жағдай */
+      opacity: 0;
+    }
+
+    /* Жаңа: Күшейтілген hover әсері */
+    .glossary-card:hover {
+      transform: translateY(-7px) rotate(0.5deg); 
+      box-shadow: 0 8px 30px rgba(46, 125, 50, 0.4); /* Жасыл түспен көлеңке */
+    }
+
+    .glossary-card h4 {
+      color: #2e7d32;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .glossary-card p {
+      color: #444;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 0;
+      font-size: 0.9rem;
+      color: #555;
+      background: #e8f5e9;
+      margin-top: 40px;
+    }
+
+    /* --- Телефон адаптация --- */
+    @media (max-width: 600px) {
+      .menu ul {
+        flex-direction: column;
+      }
+      .menu a {
+        text-align: center;
+      }
+      .glossary-section {
+        margin-top: 40px;
+      }
+    }
+
+    /* --- Жаңа: Карточкаларды жүктеу анимациясы (Fade-in) --- */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .glossary-card {
+        animation: fadeIn 0.8s ease-out both;
+    }
+
+    /* --- Жаңа: Әріптік навигация стилі --- */
+    .alphabet-nav {
+      margin: 25px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .alphabet-nav a {
+      text-decoration: none;
+      color: white;
+      background: #4caf50; /* Ашық жасыл */
+      padding: 5px 12px;
+      border-radius: 5px;
+      font-weight: 600;
+      transition: background 0.3s, transform 0.2s;
+      font-size: 1.1rem;
+    }
+    .alphabet-nav a:hover {
+      background: #388e3c; /* Қою жасыл */
+      transform: scale(1.1);
+    }
+    /* === ФОНДАҒЫ АНИМАЦИЯ === */
+    .science-bg {
+        position: fixed;
+        top: 0;
+        width: 120px;
+        height: 100%;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        opacity: 0.15;
+        pointer-events: none;
+        z-index: 1;
+        animation: float 12s ease-in-out infinite;
+    }
+
+    .science-bg.left {
+        left: 100px;
+        width: 250px;
+        background-size: 250px;
+        background-image: url('any1.png');
+
+    }
+
+    .science-bg.right {
+        right: 100px;
+   width: 250px;
+        background-image: url('any2.png');
+        animation-delay: 0s;
+        background-size: 250px;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-25px); }
+    }
+
+
+    @keyframes starsMove {
+        from { background-position: 0 0; }
+        to { background-position: 1000px 1000px; }
+    }
+
+    /* === МОБИЛЬДІК АДАПТАЦИЯ === */
+    @media (max-width: 768px) {
+        .literature-container {
+            padding: 20px;
+        }
+
+        .literature-container li {
+            padding-right: 15px;
+            padding-left: 45px;
+            font-size: 0.9rem;
+        }
+
+        .year-badge {
+            position: static;
+            display: block;
+            margin-top: 5px;
+            width: fit-content;
+        }
+
+        .literature-container li::before {
+            left: 15px;
+        }
+
+        /* Мобильде фон анимациясын өшіреміз */
+        .science-bg, .stars {
+            display: none;
+        }
+    }
+  </style>
+</head>
+<body>
+<div class="science-bg left"></div>
+<div class="science-bg right"></div>
+  <header class="header">
+    <h1>METHODS OF SCIENTIFIC RESEARCH</h1>
+  </header>
+
+  <nav class="menu">
+    <ul>
+      <li><a href="index.html" ><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="lectures.html"><i class="fas fa-book-open"></i> Lectures</a></li>
+      <li><a href="experiments.html"><i class="fas fa-flask"></i> Practical work</a></li>
+      <li><a href="test.html"><i class="fas fa-question-circle"></i> Test</a></li>
+      <li><a href="glossary.html" class="active"><i class="fas fa-language"></i> Glossary</a></li>
+      <li><a href="references.html"><i class="fas fa-book"></i> References</a></li>
+      
+    </ul>
+  </nav>
+
+  <main>
+    <section class="glossary-section">
+      <h2>Scientific terms and concepts</h2>
+
+      <div class="alphabet-nav" id="alphabetNav">
+        </div>
+      
+      <div class="glossary-grid" id="glossaryContainer"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© Certificate No. 18588 dated June 10, 2021, on the inclusion of information in the State Register of Rights to Objects Protected by Copyright.</p>
+  </footer>
+
+  <script>
+    const glossary = [
+  {
+    term: "Abstract",
+    definition: "A summary of the content of the scientific work, including the purpose, methods, results, and significance of the study."
+  },
+  {
+    term: "Analysis",
+    definition: "A method of scientific research based on the decomposition of a complex object or phenomenon into its component parts in order to study them in detail. It is used to highlight the main properties, attributes, and causal relationships."
+  },
+  {
+    term: "Correlation",
+    definition: "The degree of relationship between two or more variables. It doesn't prove a cause-and-effect relationship, but it shows the direction of dependence."
+  },
+  {
+    term: "Data interpretation",
+    definition: "Understanding, explaining, and theoretically interpreting the results obtained."
+  },
+  {
+    term: "Deduction",
+    definition: "A logical method of reasoning from the general to the particular, from theory to specific consequences."
+  },
+  {
+    term: "Definition of concepts",
+    definition: "Definition of the exact meaning of the term or category used in the study."
+  },
+  {
+    term: "Empirical data",
+    definition: "Information obtained as a result of observations, measurements, surveys, or experiments."
+  },
+  {
+    term: "Experience",
+    definition: "A practical action aimed at obtaining empirical data and testing a hypothesis."
+  },
+  {
+    term: "Hypothesis",
+    definition: "An assumption about possible connections, patterns, or causes of phenomena put forward for verification."
+  },
+  {
+    term: "Hypothesis refinement",
+    definition: "The process of correcting an initial assumption based on an analysis of intermediate data."
+  },
+  {
+    term: "Indicator",
+    definition: "A measurable indicator that can be used to assess the degree of manifestation of the phenomenon under study."
+  },
+  {
+    term: "Induction",
+    definition: "A method of reasoning from particular observations to general conclusions."
+  },
+  {
+    term: "Levels of scientific knowledge",
+    definition: "Empirical (based on observation) and theoretical (based on modeling and analysis) levels of knowledge."
+  },
+  {
+    term: "Method",
+    definition: "A method of achieving the research goal, a set of techniques and operations of scientific knowledge."
+  },
+  {
+    term: "Methodology",
+    definition: "The study of methods, a system of principles, approaches and logic of scientific knowledge."
+  },
+  {
+    term: "Model",
+    definition: "A simplified, abstract representation of a real object or process that reflects its essential characteristics."
+  },
+  {
+    term: "Object of research",
+    definition: "A real area, process, or phenomenon that scientific research is aimed at."
+  },
+  {
+    term: "Paradigm",
+    definition: "A set of fundamental scientific attitudes shared by the scientific community in a particular period."
+  },
+  {
+    term: "Postulate",
+    definition: "A statement that is accepted in the framework of a theory without proof, but serves as the initial basis for reasoning."
+  },
+  {
+    term: "Qualitative methods",
+    definition: "Methods aimed at studying the content and characteristics of phenomena that cannot be reduced to numbers (interviews, observations, focus groups)."
+  },
+  {
+    term: "Quantitative methods",
+    definition: "Methods based on statistical measurement and data processing (questionnaires, experiments, correlation analysis)."
+  },
+  {
+    term: "Relevance of the research",
+    definition: "Justification of the necessity and significance of the chosen topic. It shows why the problem needs to be studied right now, and how it relates to practical or theoretical problems."
+  },
+  {
+    term: "Representativeness",
+    definition: "The property of a sample to adequately reflect the characteristics of the entire population."
+  },
+  {
+    term: "Research base",
+    definition: "An organization, institution, or platform that is used for conducting research (experiment, data collection, or testing)."
+  },
+  {
+    term: "Research design",
+    definition: "A research plan that defines the sequence of stages, methods of data collection and analysis, control of variables and participants."
+  },
+  {
+    term: "Research problem",
+    definition: "A scientific question, a contradiction between the known and the unknown that needs to be solved."
+  },
+  {
+    term: "Research results",
+    definition: "A set of new knowledge, facts, and patterns obtained in the course of research."
+  },
+  {
+    term: "Research stages",
+    definition: "A sequence of stages of scientific research: problem statement, hypothesis formulation, selection of methods, data collection and analysis, conclusions."
+  },
+  {
+    term: "Research topic",
+    definition: "A specific part of the problem chosen for detailed study."
+  },
+  {
+    term: "Sample",
+    definition: "A set of objects or observations selected from the general population for analysis."
+  },
+  {
+    term: "Scientific cognition",
+    definition: "A system of rational and empirical methods for obtaining objective knowledge. Based on evidence and verifiability."
+  },
+  {
+    term: "Scientific novelty",
+    definition: "A result that was not previously known or applied. It can be expressed in a new theory, methodology, model, or algorithm."
+  },
+  {
+    term: "Statistical analysis",
+    definition: "A set of data processing methods aimed at identifying patterns, dependencies, and reliability of results."
+  },
+  {
+    term: "System approach",
+    definition: "A methodological principle that considers an object as a system consisting of interrelated elements."
+  },
+  {
+    term: "Synthesis",
+    definition: "The process of combining elements identified by analysis into a complete system."
+  },
+  {
+    term: "Theory",
+    definition: "A system of knowledge that generalizes the laws of a certain area of reality. Performs explanatory and predictive functions."
+  },
+  {
+    term: "Validity",
+    definition: "The degree of accuracy with which a research method or tool measures what is intended to be measured."
+  },
+  {
+    term: "Verification",
+    definition: "The process of verifying the truth and validity of scientific data, hypotheses, or models by comparing them with reality."
+  }
+];
+
+
+    // **********************************************
+    // ЖАҢА ҚАДАМ: Терминдерді әліпби бойынша сұрыптау
+    // **********************************************
+    glossary.sort((a, b) => a.term.localeCompare(b.term, 'kk', { sensitivity: 'base' }));
+
+    // --- 1. Икондарды Терминдерге Тағайындау Функциясы ---
+    function getIconForTerm(term) {
+        const cleanTerm = term.trim(); 
+        switch (cleanTerm) {
+            case "Abstract": return "fas fa-file-alt";
+            case "Библиографиялық шолу": return "fas fa-book-reader";
+            case "Verification": return "fas fa-user-shield";
+            case "Hypothesis": return "fas fa-lightbulb";
+            case "Hypothesis refinement": return "fas fa-tools";
+            case "Scientific novelty": return "fas fa-layer-group";
+            case "Deduction": return "fas fa-angle-double-down";
+            case "Validity": return "fas fa-check-double";
+            case "System approach": return "fas fa-sitemap";
+            case "Research base": return "fas fa-university";
+            case "Research design": return "fas fa-drafting-compass";
+            case "Research stages": return "fas fa-stream";
+            case "Research results": return "fas fa-chart-line";
+            case "Research problem": return "fas fa-bullseye";
+            case "Research topic": return "fas fa-pen-nib";
+            case "Model": return "fas fa-users-cog";
+            case "Postulate": return "fas fa-certificate";
+            case "Representativeness": return "fas fa-project-diagram";
+            case "Synthesis": return "fas fa-cubes";
+            case "Statistical analysis": return "fas fa-calculator";
+            case "Analysis": return "fas fa-search-plus";
+            case "Theory": return "fas fa-gopuram";
+            case "Empirical data": return "fas fa-database";
+            default: return "fas fa-language";
+        }
+    }
+
+    const container = document.getElementById("glossaryContainer");
+    const alphabetNav = document.getElementById("alphabetNav");
+
+    // Барлық бар карточкаларды өшіру
+    container.innerHTML = '';
+    
+    // --- 2. Карточкаларды Реттелген Күйінде Жинақтау ---
+    glossary.forEach((item, index) => {
+      const card = document.createElement("div");
+      card.classList.add("glossary-card");
+
+      // Анимацияның кешігуін орнату
+      card.style.animationDelay = `${index * 0.1}s`; 
+
+      const iconClass = getIconForTerm(item.term.trim());
+      // Енді id бірінші әріп және тазаланған терминнің өзі болады (тезірек жылжу үшін)
+      const firstLetterId = item.term.trim().replace(/\s/g, '_'); 
+
+      card.innerHTML = `
+        <h4 id="${firstLetterId}">
+            <i class="${iconClass}" style="color: #388e3c; margin-right: 8px;"></i>
+            ${item.term}
+        </h4>
+        <p>${item.definition}</p>
+      `;
+      container.appendChild(card);
+    });
+
+    // --- 3. Әріптік Навигацияны Қайта Жасау ---
+    // Терминдердің бірінші әріптерін жинау және сұрыптау
+    const firstLetters = Array.from(new Set(glossary.map(item => item.term[0].toUpperCase()))).sort((a, b) => a.localeCompare(b, 'kk', { sensitivity: 'base' }));
+    
+    // Барлық бар әріптерді өшіру
+    alphabetNav.innerHTML = '';
+
+    firstLetters.forEach((letter) => {
+        const link = document.createElement("a");
+        link.href = `#${letter}`;
+        link.textContent = letter;
+
+        // Әріпті басқанда сәйкес терминге жылжу функциясы
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            // Осы әріптен басталатын бірінші терминнің ID-ін табу
+            const targetTerm = glossary.find(item => item.term[0].toUpperCase() === letter);
+            if (targetTerm) {
+                const targetId = targetTerm.term.trim().replace(/\s/g, '_');
+                const targetElement = document.getElementById(targetId);
+                
+                if (targetElement) {
+                    // Тақырыптың үстінен сәл жоғары жылжу
+                    const headerHeight = document.querySelector('.header').offsetHeight + document.querySelector('.menu').offsetHeight + 20; 
+                    const elementPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
+                    window.scrollTo({
+                        top: elementPosition - headerHeight,
+                        behavior: 'smooth'
+                    });
+                }
+            }
+        });
+        alphabetNav.appendChild(link);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        /* Базалық Стильдер */
+        * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+        body {
+            background: #f7faf8;
+            color: #1b1b1b;
+            font-family: "Times New Roman", Times, serif;
+            user-select: none; /* запрет выделения текста */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+        }
+
+        main {
+
+            max-width: 900px;
+            margin: 40px auto;
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: none;
+        }
+
+        h2 {
+            color: #256029;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .rules {
+            background: #f1f8f3;
+            border-left: 5px solid #43a047;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            color: #1b1b1b;
+        }
+
+        .fio-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .fio-input input {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+            flex: 1 1 300px;
+            color: #1b1b1b;
+        }
+
+        button {
+            background: #256029;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+
+        button:hover {
+            background: #388e3c;
+        }
+
+        .question {
+            background: #fbfbfb;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 1px solid #dcefdc;
+            transition: all 0.3s;
+        }
+
+        .question p {
+            font-weight: 500;
+            color: #1b1b1b;
+            margin-top: 0;
+        }
+
+        .options label {
+            display: block;
+            padding: 8px 10px;
+            cursor: pointer;
+            color: #1b1b1b;
+            border-radius: 5px;
+            margin-bottom: 4px;
+            transition: background 0.2s ease, border 0.2s ease;
+            border: 1px solid transparent; /* Шекараны бастапқыда мөлдір ету */
+        }
+
+        /* Тексеру керек: Радио батырманы енгізу */
+        .options input[type="radio"] {
+            margin-right: 10px;
+            /* Біз оны жасырмаймыз, тек бұрынғы кодтағы display: none-ді алып тастаймыз */
+        }
+        
+        /* Енді input-ты жасырмаймыз, бірақ label-ды басқанда визуалды түрде бөлектейміз */
+        .options input[type="radio"]:checked + label {
+            /* Бұл CSS ережесі input-тан кейінгі label-ға ғана әсер етеді */
+             /* Алайда, қазіргі HTML құрылымында input пен label біртұтас <label> ішінде. 
+                Сондықтан, input-ты жасырып, label-дың өзін бөлектеу дұрыс болады.
+                Немесе input-тың фонына әсер етеміз */
+        }
+
+        /* Таңдалған жауаптың визуалды көрінуін қамтамасыз ету */
+        .options label.selected {
+            background: #e6f7e8; /* Ашық жасыл фон */
+            border: 1px solid #43a047;
+            font-weight: 600;
+            color: #1b5e20;
+        }
+        
+        .options label:hover {
+            background: #f1f8f3;
+        }
+        
+        /* input-ты жасырып, label-ды "басқарушы" ету */
+        .options input[type="radio"] {
+            display: none; 
+        }
+
+        /* input-ты жасырғаннан кейін, оның "баласы" болып табылатын label-ды бөлектеу */
+        .options input[type="radio"]:checked + label {
+            background: #e6f7e8; /* Ашық жасыл фон */
+            border: 1px solid #43a047;
+            font-weight: 600;
+            color: #1b5e20;
+        }
+        
+
+        .hidden {
+            display: none;
+        }
+
+        .result-box {
+            text-align: center;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-top: 25px;
+            border: 2px solid #256029;
+        }
+
+        .result-box h3 {
+            color: #256029;
+            font-size: 1.5rem;
+        }
+        
+        /* Progress Bar стилі */
+        #progressBarContainer {
+            margin-bottom: 20px;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        #progressBar {
+            height: 100%;
+            width: 0%;
+            background: #43a047;
+            transition: width 0.4s ease;
+        }
+        
+        /* Меню стилдері */
+        .header {
+            background: #2e7d32;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .menu {
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 9;
+        }
+        .menu ul {
+            background: white;
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .menu a {
+            color: #2e7d32;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+            transition: background 0.3s ease;
+        }
+        .menu a:hover,
+        .menu a.active {
+            background: #2e7d32;
+  color: #fff;
+        }
+        /* --- Футер --- */
+ .footer {
+background: #f7faf8; /* Мейн блоктың фонына сәйкестендіру */
+ text-align: center; /* Бұл қасиет мәтінді ортаға туралайды */
+ padding: 20px 0;
+ color: #555;
+border-top: 1px solid #e0e0e0;
+ font-size: 0.95rem;
+ margin-top: 40px; /* main-нен кейін сәл бос орын қосу */
+}
+/* === ФОНДАҒЫ АНИМАЦИЯ === */
+    .science-bg {
+        position: fixed;
+        top: 0;
+        width: 120px;
+        height: 100%;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        opacity: 0.15;
+        pointer-events: none;
+        z-index: 1;
+        animation: float 12s ease-in-out infinite;
+    }
+
+    .science-bg.left {
+        left: 100px;
+        width: 250px;
+        background-size: 250px;
+        background-image: url('any1.png');
+
+    }
+
+    .science-bg.right {
+        right: 100px;
+   width: 250px;
+        background-image: url('any2.png');
+        animation-delay: 0s;
+        background-size: 250px;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-25px); }
+    }
+
+
+    @keyframes starsMove {
+        from { background-position: 0 0; }
+        to { background-position: 1000px 1000px; }
+    }
+
+    /* === МОБИЛЬДІК АДАПТАЦИЯ === */
+    @media (max-width: 768px) {
+        .literature-container {
+            padding: 20px;
+        }
+
+        .literature-container li {
+            padding-right: 15px;
+            padding-left: 45px;
+            font-size: 0.9rem;
+        }
+
+        .year-badge {
+            position: static;
+            display: block;
+            margin-top: 5px;
+            width: fit-content;
+        }
+
+        .literature-container li::before {
+            left: 15px;
+        }
+
+        /* Мобильде фон анимациясын өшіреміз */
+        .science-bg, .stars {
+            display: none;
+        }
+    }
+    </style>
+</head>
+<body>
+<div class="science-bg left"></div>
+<div class="science-bg right"></div>
+    <header class="header">
+        <h1>METHODS OF SCIENTIFIC RESEARCH</h1>
+    </header>
+
+    <nav class="menu">
+        <ul>
+      <li><a href="index.html" ><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="lectures.html"><i class="fas fa-book-open"></i> Lectures</a></li>
+      <li><a href="experiments.html"><i class="fas fa-flask"></i> Practical work</a></li>
+      <li><a href="test.html" class="active"><i class="fas fa-question-circle"></i> Test</a></li>
+      <li><a href="glossary.html"><i class="fas fa-language"></i> Glossary</a></li>
+      <li><a href="references.html"><i class="fas fa-book"></i> References</a></li>
+      
+    </ul>
+    </nav>
+
+    <main>
+        <h2><i class="fas fa-question-circle" style="margin-right: 10px; color: #256029;"></i> Knowledge testing test</h2>
+        
+        <div class="rules">
+            <p>• The test consists of 25 questions.</p>
+            <p>• Each question has one correct answer.</p>
+            <p>• After answering all the questions, click the  <b>"Submit"</b> button.</p>
+        </div>
+
+        <div class="fio-input">
+            <input type="text" id="fio" placeholder="Write your full name" />
+            <button id="startBtn"><i class="fas fa-play" style="margin-right: 5px;"></i> Starting the test</button>
+        </div>
+
+        <div id="testContainer" class="hidden">
+            <div id="progressBarContainer">
+                <div id="progressBar"></div>
+            </div>
+        </div>
+
+        <div id="resultBox" class="result-box hidden"></div>
+    </main>
+
+    <footer class="footer">
+        <p>© Certificate No. 18588 dated June 10, 2021, on the inclusion of information in the State Register of Rights to Objects Protected by Copyright.</p>
+    </footer>
+
+    <script>
+        // Сұрақтардың кеңейтілген базасы (бұрынғыдай 250-ді имитациялайды)
+        const ALL_QUESTIONS = [
+{ q:"The main purpose of scientific research:", options: ["Gaining new knowledge","Entertainment of the audience","Increase the organization's profit","Expanding the production base","Collection of statistical data"], answer: 0},
+{ q:"What is meant by the object of research?", options: ["The process or phenomenon that causes the problem","Specific part of the theory","Study method","Scientific hypothesis","Experiment stage"], answer: 0},
+{ q:"The subject of the study is:", options: ["A certain aspect of the object to be studied","Everything that is studied in nature","Characteristics of the researcher","Methodological framework","Theoretical model"], answer: 0},
+{ q:"The main types of scientific methods include:", options: ["Empirical and theoretical","Administrative matters","Economic","Aesthetic","Political parties"], answer: 0},
+{ q:"Theoretical methods include:", options: ["Analysis, synthesis, modeling","Comparison and observation","Measurement and experiment","Survey and questionnaire","Interviewing"], answer: 0},
+{ q:"Which of the following applies to the stages of scientific research?", options: ["Hypothesis formulation","Marketing","Production report","Financial analysis","Product design"], answer: 0},
+{ q:"Deduction is:", options: ["Inference from general to particular","Inference from particular to general","Observation","Intuitive thinking","Survey"], answer: 0},
+{ q:"Literature analysis is performed by:", options: ["At the preparatory stage of the study","After publication","After data processing","In conclusion","When protecting the job"], answer: 0},
+{ q:"Main functions of science:", options: ["Cognitive, predictive, practical","Entertainment","Administrative","Aesthetic","Political"], answer: 0},
+{ q:"The purpose of the study should be:", options: ["Specific and measurable","Abstract","Entertainment","Emotional","Financial"], answer: 0},
+{ q:"A hypothesis is:", options: ["A temporary assumption that requires verification","Verified scientific fact","Data source","Measurement method","The result of the experiment"], answer: 0},
+{ q:"Empirical methods include:", options: ["Observation, experiment, measurement","Analysis and synthesis","Induction and deduction","Modeling and abstracting","Generalization"], answer: 0},
+{ q:"A scientific fact is:", options: ["Proven and reliable knowledge","Researcher's guess","Hypothesis","Expert opinion","The result of intuition"], answer: 0},
+{ q:"Induction is:", options: ["Inference from particular to general","Inference from general to particular","Comparison of facts","Data analysis","Building hypotheses"], answer: 0},
+{ q:"The methodology is:", options: ["Teaching on the methods of scientific knowledge","Experiment system","List of facts","Practical guide","Educational program"], answer: 0},
+{ q:"Scientific novelty means:", options: ["Obtaining new results or approaches","No errors","Extensive list of references","High citation rate","Use of foreign sources"], answer: 0},
+{ q:"The theory is:", options: ["A generalized knowledge system that explains phenomena","A set of facts","Data collection method","Assumption","Description of the experiment"], answer: 0},
+{ q:"The research objectives are formulated as follows:", options: ["To specify the goal","After the experiment","After publication","Before selecting a topic","When protecting"], answer: 0},
+{ q:"The control group is used for:", options: ["To check the influence of the factor","For observation purposes","For questionnaires","For analysis","For the presentation"], answer: 0},
+{ q:"Modeling is:", options: ["Replacing a real object with its analog","Abstract reasoning","Observation","Interviewing","Survey"], answer: 0},
+{ q:"Main form for presenting results:", options: ["Scientific report or article","Lecture","Interview","Video","Photo Report"], answer: 0},
+{ q:"Scientific ethics requires:", options: ["Indicate the authors of sources","Inflate results","Hide errors","Assign other people's data","Do not publish negative results"], answer: 0},
+{ q:"The bibliographic description includes:", options: ["Author's last name, year, publisher","Name only","Page number only","Just a link","DOI number"], answer: 0},
+{ q:"Main characteristics of scientific knowledge:", options: ["Objectivity","Emotionality","Artistry","Symbolism","Subjectivity"], answer: 0},
+{ q:"A scientific problem is:", options: ["Unknown aspect in the field of knowledge","Error","Known fact","Redundant information","Hypothesis"], answer: 0},
+{ q:"An abstract is:", options: ["Brief description of the document content","Introduction","Conclusion","The App","Table"], answer: 0},
+{ q:"The empirical results are:", options: ["Observed facts","Hypotheses","Models","Theories","Concepts"], answer: 0},
+{ q:"The analogy method is used for:", options: ["Transfer the properties of one object to another","Measurements","Hypothesis testing","Classifications","Abstractions"], answer: 0},
+{ q:"Tables and graphs are needed for:", options: ["Data illustrations and visualizations","Filling out pages","Error masking","Increase in volume","Aesthetics"], answer: 0},
+{ q:"Abstracting is:", options: ["Distraction from non-essential properties","Data analysis","Summing up the results","Forming hypotheses","Comparison"], answer: 0},
+{ q:"The introduction of the research paper contains:", options: ["Purpose, object, subject, relevance","Conclusions","Tables","Illustrations","An annotation"], answer: 0},
+{ q:"Plagiarism is:", options: ["Misappropriation of other people's ideas without reference","Data validation","Repeat the experiment","Error","Monitoring"], answer: 0},
+{ q:"Data processing methods:", options: ["Statistical analysis","Interview","Observation","Comparison","Survey"], answer: 0},
+{ q:"The abstract is:", options: ["Summary of the work","Full report","Chapter of the monograph","The App","Methodology"], answer: 0},
+{ q:"A systematic approach involves:", options: ["Considering the object as a complete system","Ignoring links","Isolated analysis","Mechanical description","Random observation"], answer: 0},
+{ q:"The main source of scientific information:", options: ["Scientific publications","MASS MEDIA","Social Networks","Blogs","Questionnaires"], answer: 0},
+{ q:"Scientific observation:", options: ["Targeted and systematic","Random","Episodic","Spontaneous","Subjective"], answer: 0},
+{ q:"The principle of objectivity requires:", options: ["Exclude subjective influences","Follow your emotions","Exaggerate conclusions","Ignore the facts","Choose convenient data"], answer: 0},
+{ q:"The experiment is:", options: ["Practical hypothesis testing","Theoretical reasoning","Literature review","Goal statement","Illustration"], answer: 0},
+{ q:"Experiment replication:", options: ["Re-run for validation purposes","Cancel the experiment","Error","Monitoring","Plagiarism"], answer: 0},
+{ q:"The scientific style is characterized by:", options: ["Clarity, consistency, objectivity","Conversational skills","Emotionality","Artistry","Lyricism"], answer: 0},
+{ q:"The structure of the scientific report includes:", options: ["Conclusion","Illustrations","Personal opinion","Advertising","Acknowledgements"], answer: 0},
+{ q:"The principle of consistency requires:", options: ["Consider the elements in relation to each other","Study separately","Exclude context","Focus on the details","Use random data"], answer: 0},
+{ q:"The observation method assumes:", options: ["Passive perception of phenomena","Active intervention","Theoretical generalization","Mathematical calculations","Modeling"], answer: 0},
+{ q:"Source of primary data:", options: ["Experiment","Tutorial","Encyclopedia","Website","Journal"], answer: 0},
+{ q:"The classification method is used for:", options: ["Grouping objects by attributes","Conducting an experiment","Hypothesis evaluations","Measurements","Surveys"], answer: 0},
+{ q:"The analysis consists of:", options: ["Division of the object into its components","Combining parts","Comparison of facts","Interviewing","Measurement"], answer: 0},
+{ q:"The research question should be:", options: ["Clear and specific","General","Random","Ambiguous","Emotional"], answer: 0},
+{ q:"The forecasting method is aimed at:", options: ["Identify future trends","Description of the facts","Comparison of phenomena","Summing up the results","Modeling"], answer: 0},
+{ q:"The theoretical level of knowledge includes:", options: ["Modeling and explanation","Observation","Experiment","Measurement","Questionnaires"], answer: 0},
+{ q:"The data processing stage includes:", options: ["Analysis, systematization, visualization","Observation","The wording of the topic","Development of hypotheses","Literature collection"], answer: 0},
+{ q:"The proof principle means:", options: ["Confirmation of conclusions by facts and logic","Use of opinions","Applying guesses","Emotional assessment","A link to the authority"], answer: 0},
+{ q:"The methodology of science is:", options: ["Teaching on the principles, forms and methods of scientific knowledge","List of sources used","Instructions for completing the report","Monitoring process","Body of empirical evidence"], answer: 0},
+{ q:"The observation method assumes:", options: ["Passive perception of phenomena","Active intervention","Theoretical generalization","Mathematical calculations","Modeling"], answer: 0},
+{ q:"The main function of scientific research:", options: ["Discovery and explanation of patterns","Creating ads","Technology sales","Entertainment","Propaganda"], answer: 0},
+{ q:"The comparison method is based on:", options: ["Identifying similarities and differences between objects","Hypothesis testing","Measurement","Random observations","Questionnaires"], answer: 0},
+{ q:"The synthesis method is:", options: ["Combining parts into a single whole","Division into elements","Feature selection","Description of the facts","Comparison"], answer: 0},
+{ q:"The induction method is used for:", options: ["Transition from private to general","From general to particular","From theory to facts","From hypothesis to experiment","From model to reality"], answer: 0},
+{ q:"The theoretical basis of the study is:", options: ["The set of scientific principles on which the work is based","List of experiments","Equipment list","Data tables","Quotes"], answer: 0},
+{ q:"The empirical level of cognition includes:", options: ["Experience and observation","Theories","Abstractions","Models","Hypotheses"], answer: 0},
+{ q:"The principle of reproducibility requires:", options: ["Opportunities to repeat the experiment with the same result","The uniqueness of the experience","Data secrecy","Using guesses","Emotional analysis"], answer: 0},
+{ q:"The structure of a scientific article usually includes:", options: ["Introduction, methods, results, conclusions","Text only","References only","Graphics","Tables"], answer: 0},
+{ q:"The main purpose of scientific research:", options: ["Obtaining new scientific knowledge","Confirmation of subjective opinions","Entertainment of the audience","Criticism of existing theories","Commercial benefit"], answer: 0},
+{ q:"The object of research is:", options: ["The phenomenon or process that causes the problem","Theoretical model","Method of analysis","Purpose of the experiment","Researcher"], answer: 0},
+{ q:"Source of primary data:", options: ["Experiment","Tutorial","Encyclopedia","Website","Journal"], answer: 0},
+{ q:"The comparison method is based on:", options: ["Identifying similarities and differences between objects","Hypothesis testing","Measurement","Random observations","Questionnaires"], answer: 0},
+{ q:"The classification method is used for:", options: ["Grouping objects by attributes","Conducting an experiment","Hypothesis evaluations","Measurements","Surveys"], answer: 0},
+{ q:"The analysis consists of:", options: ["Division of the object into its components","Combining parts","Comparison of facts","Interviewing","Measurement"], answer: 0},
+{ q:"The research question should be:", options: ["Clear and specific","General","Random","Ambiguous","Emotional"], answer: 0},
+{ q:"The forecasting method is aimed at:", options: ["Identify future trends","Description of the facts","Comparison of phenomena","Summing up the results","Modeling"], answer: 0},
+{ q:"The theoretical level of knowledge includes:", options: ["Modeling and explanation","Observation","Experiment","Measurement","Questionnaires"], answer: 0},
+{ q:"The data processing stage includes:", options: ["Analysis, systematization, visualization","Observation","The wording of the topic","Development of hypotheses","Literature collection"], answer: 0},
+{ q:"The proof principle means:", options: ["Confirmation of conclusions by facts and logic","Use of opinions","Applying guesses","Emotional assessment","A link to the authority"], answer: 0},
+{ q:"The methodology of science is:", options: ["Teaching on the principles, forms and methods of scientific knowledge","List of sources used","Instructions for completing the report","Monitoring process","Body of empirical evidence"], answer: 0},
+{ q:"The subject of the study is:", options: ["A particular aspect or aspect of the object to be studied","Purpose of the work","Methods of analysis","List of sources","Final result"], answer: 0},
+{ q:"Basic levels of scientific knowledge:", options: ["Empirical and theoretical","Conceptual and critical","Abstract and applied","General and private","Global and systemic"], answer: 0},
+{ q:"The synthesis method is:", options: ["Combining parts into a single whole","Division into elements","Feature selection","Description of the facts","Comparison"], answer: 0},
+{ q:"The induction method is used for:", options: ["Transition from private to general","From general to particular","From theory to facts","From hypothesis to experiment","From model to reality"], answer: 0},
+{ q:"The theoretical basis of the study is:", options: ["The set of scientific principles on which the work is based","List of experiments","Equipment list","Data tables","Quotes"], answer: 0},
+{ q:"The empirical level of cognition includes:", options: ["Experience and observation","Theories","Abstractions","Models","Hypotheses"], answer: 0},
+{ q:"The principle of reproducibility requires:", options: ["Opportunities to repeat the experiment with the same result","The uniqueness of the experience","Data secrecy","Using guesses","Emotional analysis"], answer: 0},
+{ q:"The structure of a scientific article usually includes:", options: ["Introduction, methods, results, conclusions","Text only","References only","Graphics","Tables"], answer: 0},
+{ q:"The main purpose of scientific research:", options: ["Obtaining new scientific knowledge","Confirmation of subjective opinions","Entertainment of the audience","Criticism of existing theories","Commercial benefit"], answer: 0},
+{ q:"The object of research is:", options: ["The phenomenon or process that causes the problem","Theoretical model","Method of analysis","Purpose of the experiment","Researcher"], answer: 0},
+{ q:"A hypothesis is:", options: ["A scientific assumption that requires verification","Confirmed fact","Theoretical model","Method of analysis","The Axiom"], answer: 0},
+{ q:"Empirical methods include:", options: ["Observation, experiment, measurement","Analysis, synthesis, modeling","Abstraction, induction, deduction","Logical reasoning","Forecasting"], answer: 0},
+{ q:"Theoretical methods include:", options: ["Analysis, synthesis, modeling, abstraction","Observation and experiment","Interviewing","Collection of statistics","Measurement"], answer: 0},
+{ q:"A scientific fact is:", options: ["Proven knowledge obtained through observation or experiment","Assumption","The author's opinion","Hypothesis","The model"], answer: 0},
+{ q:"The scientific problem is", options: ["The contradiction between the known and the unknown in science","A set of hypotheses","Failed experiment","Error in the data","A fact without explanation"], answer: 0},
+{ q:"The theory is:", options: ["A knowledge system that explains and predicts phenomena","Hypothesis","A set of facts","Experimental method","Object description"], answer: 0},
+{ q:"The analysis consists of:", options: ["Dividing the object into elements to study","Combining into a whole","Abstract reasoning","Empirical method","Interviewing"], answer: 0},
+{ q:"Induction is:", options: ["Inference from particular to general","From general to particular","Data comparison","Experiment","Analysis"], answer: 0},
+{ q:"Modeling is:", options: ["Studying an object through its analog","Direct observation","Experiment","Comparison","Analysis"], answer: 0},
+{ q:"Scientific novelty is expressed in:", options: ["Gain new knowledge or approach","Repeating other people's ideas","A description of the known","Citation of literature","Text editing"], answer: 0},
+{ q:"The experiment is:", options: ["Active impact on the object to test the hypothesis","Passive monitoring","Interview","Theoretical analysis","Modeling"], answer: 0},
+{ q:"Scientific observation is:", options: ["Purposeful and systematic perception of phenomena","Random perception","Emotional assessment","Guess","Interview"], answer: 0},
+{ q:"Criterion for the truth of scientific knowledge:", options: ["Practice","Aesthetics","Authority","Logic","Source"], answer: 0},
+{ q:"The principle of proof:", options: ["Substantiation of conclusions by facts and logic","Emotional persuasion","An authoritative opinion","Repeat publication","Citation"], answer: 0},
+{ q:"The abstract is:", options: ["A concise presentation of the essence of the scientific text","Translation of the article","Lecture notes","Experiment report","Study plan"], answer: 0},
+{ q:"Data analysis stage:", options: ["Systematization, interpretation, visualization","Literature collection","Goal statement","Writing a report","Development of hypotheses"], answer: 0},
+{ q:"The analogy method:", options: ["Transfer properties of one object to another","Measurement","Classification","Isolation","Abstracting"], answer: 0},
+{ q:"Classification method:", options: ["Grouping objects by attributes","Conducting an experiment","Inference of hypotheses","Data counting","Comparison"], answer: 0},
+{ q:"The forecasting method is aimed at:", options: ["Identification of possible trends in the development of the phenomenon","Learning from the past","Counting errors","Fact-finding","Interview"], answer: 0},
+{ q:"The main stage of the study is:", options: ["Statement of purpose and objectives","Selection of equipment","Calculating statistics","Writing conclusions","Publication of the article"], answer: 0},
+{ q:"The principle of objectivity requires:", options: ["Exclusion of subjective effects on results","Simplifications of the model","Personal opinion of the researcher","Observations without analysis","Using guesses"], answer: 0},
+{ q:"Synth is:", options: ["Combining elements into a complete view","Decomposition into parts","Measurement","Comparison","Classification"], answer: 0},
+{ q:"Deduction is:", options: ["Output from general to particular",") Generalization of facts","Selection of methods","Measurement","Hypothesis"], answer: 0},
+{ q:"The principle of consistency is:", options: ["Considering an object as a set of interrelated elements","Study of one part","Ignoring the context","Simplification of data","Use of random samples"], answer: 0},
+{ q:"The scientific style is characterized by:", options: ["Consistency, accuracy, and objectivity","Emotionality","Colloquial form","Artistry","Lyricism"], answer: 0},
+{ q:"The control group serves as:", options: ["To check the influence of the test factor","To monitor the results","To survey participants","For fixing hypotheses","For publication"], answer: 0},
+{ q:"Main functions of science:", options: ["Cognitive, predictive, practical","Entertainment","Social","Aesthetic","Political"], answer: 0},
+{ q:"The principle of reproducibility means", options: ["The ability to repeat the study with the same result","Uniqueness of the experiment","The author's interpretation","An error in the data","A new hypothesis"], answer: 0},
+{ q:"An abstract is:", options: ["A brief description of the document's contents","Chapter","Conclusion","Table","Illustration"], answer: 0},
+{ q:"The bibliographic description contains:", options: ["Author, title, year and place of publication","Only the last name","Name only","Pages only","DOI only"], answer: 0},
+{ q:"The principle of historicism requires:", options: ["Consider phenomena in the development and context of time","Ignore the past","Evaluate only the result","Exclude chronology","Simplify analysis"], answer: 0},
+{ q:"The main requirement for the hypothesis:", options: ["Verifiability","Emotionality","Novelty","Aesthetics","Length"], answer: 0},
+{ q:"Qualitative research methods include:", options: ["Interviews, focus groups, observation","Measurement","Experiment","Questionnaires","Counting"], answer: 0},
+{ q:"The research planning stage includes:", options: ["Definition of the goal, objectives, methods","Data analysis","Collecting sources","Writing a report","Summing up the results"], answer: 0},
+{ q:"Falsification means:", options: ["Refutation of the hypothesis on the basis of facts","Creating data","Model confirmation","Surveillance","Publication"], answer: 0},
+{ q:"Reviewing is necessary for:", options: ["Independent expert assessment of the quality of the study","Authorship claims","Formal verification","Publications","Transfers"], answer: 0},
+{ q:"The main function of the hypothesis is:", options: ["Direction of research progress","Summing up the results","Fact checking","Justification of the report","Task statement"], answer: 0},
+{ q:"The content analysis method is used for:", options: ["Study of texts based on quantitative criteria","Mathematical modeling","Biometric analysis","Interview","The experiment"], answer: 0},
+{ q:"What is the main goal of scientific research?", options: ["Gaining new knowledge about the laws and phenomena of nature and society","Testing already known hypotheses","Description of random facts","Creating scientific illusions","Study of researchers ' opinions"], answer: 0},
+{ q:"What is a hypothesis?", options: ["A scientifically based assumption that requires verification","Random statement","Researcher's opinion without evidence","A fact confirmed by practice","Theoretical model"], answer: 0},
+{ q:"What method is used to identify relationships between variables?", options: ["Correlation analysis","Content analysis","Method of analogies","Expert assessment method","Historical method"], answer: 0},
+{ q:"Which of the methods is considered empirical?", options: ["Observation","Abstracting","Induction","Deduction","Modeling"], answer: 0},
+{ q:"What is the process of building a theory based on facts?", options: ["Induction","Deduction","Modeling","Experiment","Analysis"], answer: 0},
+{ q:"What does the structure of scientific research include?", options: ["Problem, goal, objectives, hypothesis, methods, results, conclusions","Purpose, methods, review","Literature review and experiment","Results and references","Hypothesis and experiment only"], answer: 0},
+{ q:"What is the basis of the theoretical method?", options: ["Logical reasoning and generalization of facts","Conducting an experiment","Observation","Survey","Expert assessment"], answer: 0},
+{ q:"What kind of research is aimed at the practical application of knowledge?", options: ["Application","Fundamental","Theoretical","Conceptual","Metaphysical"], answer: 0},
+{ q:"What document is the result of a doctoral student's research?", options: ["Dissertation","Monograph","Report","Patent","Abstract"], answer: 0},
+{ q:"Which of the methods is considered theoretical?", options: ["Modeling","Observation","Experiment","Survey","Measurement"], answer: 0},
+{ q:"What does the modeling method include?", options: ["Creating a simplified analogue of the research object","Conducting a survey","Study of statistics","Data measurement","Interpretation of the hypothesis"], answer: 0},
+{ q:"What is meant by a systematic approach in science?", options: ["Considering an object as a set of interrelated elements","Studying the object in isolation","Observation without analysis","Empirical record of facts","Random selection method"], answer: 0},
+{ q:"What element determines the originality of the study?", options: ["Novelty of approach and results","Text size","Number of links","Presentation style","Design literacy"], answer: 0},
+{ q:"What does the term research replication mean?", options: ["Repeat the experiment to test its validity","Publication of results","Hypothesis formulation","Theoretical understanding","Discussion of the results"], answer: 0},
+{ q:"What is included in the abstract of a scientific paper?", options: ["Brief description of the objective, methods and results","References only","Theoretical reasoning","Description of the hypothesis","Applications"], answer: 0},
+{ q:"What is the analysis method?", options: ["Dividing the whole into parts to study them","Summary of facts","Data comparison","Systematization of theories","Making a hypothesis"], answer: 0},
+{ q:"What is an indicator of scientific credibility?", options: ["Verifiability and reproducibility of results","Personal opinion","Popularity of the publication","Number of citations","Level of subjectivity"], answer: 0},
+{ q:"What does the theoretical study include?", options: ["Building models and concepts","Conducting observations","Survey of participants","Measurement of indicators","Collection of questionnaires"], answer: 0},
+{ q:"What section contains the problem statement and goals?", options: ["Introduction","Conclusion","Chapter 2","Applications","Abstract"], answer: 0},
+{ q:"What is required when publishing results?", options: ["Identification of sources and compliance with citation ethics","Anonymity","Volume reduction","Data modification","Creating an artistic style"], answer: 0},
+{ q:"What is the theoretical model?", options: ["Simplified description of a real object","Real object of research","Observation","Survey","Experimental program"], answer: 0},
+{ q:"What type of research is aimed at obtaining fundamental knowledge?", options: ["Theoretical","Application","Conceptual","Experimental","Methodological guidance"], answer: 0},
+{ q:"What method allows you to quantify the phenomenon?", options: ["Statistical","Comparative analysis","Historical","Analytical","Modeling"], answer: 0},
+{ q:"What does the empirical level of research imply?", options: ["Observation and experiment","Building a theory","Formulation of hypotheses","Data interpretation","Modeling"], answer: 0},
+{ q:"What is meant by scientific objectivity?", options: ["Independence of conclusions from subjective opinion","Personal perception","Influence of authority","Emotional assessment","Subjective interpretation"], answer: 0},
+{ q:"What principle ensures the development of science?", options: ["Continuity and verifiability of knowledge","Secrecy","Isolation","Conservatism","Politicization"], answer: 0},
+{ q:"What does the process of scientific cognition involve?", options: ["From sensory perception to theoretical understanding","Experiment only","Observation only","Logical analysis only","Simulation only"], answer: 0},
+{ q:"Basic forms for presenting results:", options: ["Scientific article, report, monograph","Video","A social media post","Interview","Lecture"], answer: 0},
+{ q:"Quantitative methods include:", options: ["Statistical analysis and modelling","An essay","Interview","Focus group","Comparison"], answer: 0},
+{ q:"Verification means:", options: ["Verification of the truth of knowledge","Negation of hypotheses","Data interpretation","Fact-finding","Comparison of results"], answer: 0},
+{ q:"The principle of openness of science:", options: ["Availability of results and methods for verification","Confidentiality of information","Confidentiality","Trade secret","Editing"], answer: 0},
+{ q:"Research ethics include:", options: ["Honesty, trustworthiness, respect for participants","Data commercialization","Manipulation of results","Ignoring the norms","Hiding sources"], answer: 0},
+{ q:"The principle of science development means:", options: ["Moving from old theories to new ones based on facts","Preserving traditions","Failure to innovate","Repetition of ideas","Knowledge conservation"], answer: 0},
+{ q:"The result of the dissertation research is:", options: ["New scientific knowledge formed in the form of an author's concept","Literature review","Progress report","List of hypotheses","Study plan"], answer: 0},
+{ q:"Which element of scientific research is formulated first?", options: ["The problem","Hypothesis","Literature review","Experiment","Recommendations"], answer: 0},
+{ q:"What does the term verification mean?", options: ["Verification of the truth of the hypothesis","Building a hypothesis","Data collection","Formulation of the theory","Publication of results"], answer: 0},
+{ q:"What is meant by the scientific method?", options: ["A set of techniques and procedures for obtaining reliable knowledge","Random way of reasoning","Researcher's opinion","A practical guess","Personal experience"], answer: 0},
+{ q:"What characterizes the scientific novelty of the work?", options: ["Gain new knowledge or approaches not previously described","Repetition of other people's data","Generalization of the known","Translation of foreign texts","Criticism of sources"], answer: 0},
+{ q:"What stage follows the problem analysis?", options: ["Setting the purpose and objectives of the study","Formulation of the hypothesis","Data collection","Writing conclusions","Publication of the article"], answer: 0},
+{ q:"What is a scientific fact?", options: ["Objectively established knowledge, confirmed by practice","The researcher's opinion","Hypothetical statement","Statistical error","Subjective assessment"], answer: 0},
+{ q:"What does the term scientific paradigm mean according to T. Kuhn?", options: ["A set of generally accepted theoretical guidelines and methods","A random idea","New discovery","Description of the experiment","Criticism of theories"], answer: 0},
+{ q:"What does the term falsification mean in science?", options: ["Refutation of the hypothesis by means of facts","Confirmation of the hypothesis","Formulation of the hypothesis","Data synthesis","Comparison of theories"], answer: 0},
+{ q:"What is the purpose of the literature review?", options: ["Analysis of existing knowledge and identification of research gaps","Repeating other people's results","Compiling a list of sources","Text editing","Formulation of the hypothesis"], answer: 0},
+{ q:"What is the key principle in scientific ethics?", options: ["Objectivity","Subjectivity","Competitiveness","Conflict of interest","Confidentiality"], answer: 0},
+{ q:"What is the main feature of scientific knowledge?", options: ["Verifiability and objectivity","Subjectivity","Influence of authority","Emotionality","Opinion of colleagues"], answer: 0},
+{ q:"Which section of the dissertation contains recommendations?", options: ["Conclusion","Introduction","Chapter 1","Literature review","Research methods"], answer: 0},
+{ q:"What does the term synthesis mean?", options: ["Combining parts into a single whole","Division of the whole","Data measurement","Comparison of facts","Selection of information"], answer: 0},
+{ q:"What is meant by empirical evidence?", options: ["Results of observations and experiments","Logical conclusions","Theoretical assumptions","Expert assessments","Hypotheses"], answer: 0},
+{ q:"What is the name of a set of methods and procedures in science?", options: ["Methodology","Objectivity","Equipment","Process","Algorithm"], answer: 0},
+{ q:"What is the criterion for the effectiveness of a scientific method?", options: ["Reliability and effectiveness","Simplicity","New wording","Brevity","Popularity"], answer: 0},
+{ q:"What does the comparative analysis method include?", options: ["Matching objects by specified attributes","System modeling","Conducting an experiment","Data collection","Error analysis"], answer: 0},
+{ q:"What characterizes the data interpretation stage?", options: ["Explanation and understanding of the results obtained","Data collection","Formulation of the hypothesis","Conducting an experiment","Comparison of sources"], answer: 0},
+{ q:"What is the analogy method?", options: ["Transfer of knowledge about one object to another based on similarity of features","Data measurement","Conduct a survey","Theoretical reasoning","Summary of facts"], answer: 0},
+{ q:"What is the final result of scientific research?", options: ["New knowledge","Discussion","Hypothesis","Experiment","Report"], answer: 0},
+{ q:"What method is used for studying textual information?", options: ["Content analysis","Modeling","Comparison","Experiment","Surveillance"], answer: 0},
+{ q:"What is the methodology of science?", options: ["Teaching on the principles, methods and means of scientific knowledge","The totality of facts","Description of the experiment","List of references","Hypothesis system"], answer: 0},
+{ q:"What is the main criterion of a scientific theory?", options: ["Explanatory and predictive power","The author's popularity","Text length","Number of links","Subjectivity"], answer: 0}];
+        
+        let currentQuestions = [];
+        const QUESTION_COUNT = 25; 
+        let totalAnswered = 0;
+        
+        document.getElementById("startBtn").addEventListener("click", () => {
+            const fioInput = document.getElementById("fio");
+            userFio = fioInput.value.trim();
+            if (!userFio) return alert("Write your name!");
+
+            document.querySelector(".rules").classList.add("hidden");
+            document.querySelector(".fio-input").classList.add("hidden");
+
+            selectRandomQuestions();
+            showTest();
+        });
+
+        function selectRandomQuestions() {
+            // Кездейсоқ ретпен араластыру
+            const shuffled = ALL_QUESTIONS.sort(() => 0.5 - Math.random());
+            // Алғашқы QUESTION_COUNT (25) сұрақты таңдау
+            currentQuestions = shuffled.slice(0, QUESTION_COUNT);
+        }
+
+        function showTest() {
+            const container = document.getElementById("testContainer");
+            container.innerHTML = `<div id="progressBarContainer"><div id="progressBar"></div></div>`; 
+            
+            totalAnswered = 0;
+            updateProgressBar();
+
+            currentQuestions.forEach((q, i) => {
+                const div = document.createElement("div");
+                div.classList.add("question");
+                div.setAttribute('data-q-index', i); 
+
+                // Жауап нұсқаларына сәйкес label мен input-ты жасау
+                let opts = q.options.map((opt, originalIdx) => `
+                    <label>
+                        <input type="radio" name="q${i}" value="${originalIdx}" onchange="trackAnswer()">
+                        ${opt}
+                    </label>
+                `).join("");
+
+
+                div.innerHTML = `<p><b>${i + 1}.</b> ${q.q}</p><div class="options">${opts}</div>`;
+                container.appendChild(div);
+            });
+
+            const btn = document.createElement("button");
+            btn.textContent = "Жіберу";
+            btn.style.marginTop = "25px";
+            btn.style.width = "100%";
+            btn.onclick = checkResults;
+            container.appendChild(btn);
+
+            document.getElementById("resultBox").classList.add("hidden");
+            container.classList.remove("hidden");
+        }
+        
+        // Progress Bar-ды бақылау және жаңарту
+        function trackAnswer() {
+            // Таңдалған label-ды бөлектеу
+            const allRadios = document.querySelectorAll('input[type="radio"]');
+            allRadios.forEach(radio => {
+                if(radio.checked) {
+                    // Таңдалған input-тан кейінгі label-ды бөлектеу (бұрынғыдай CSS арқылы)
+                    // Егер input пен мәтін бір label-дың ішінде болса, бұл жұмыс істейді:
+                    radio.parentElement.classList.add('selected');
+                } else {
+                    radio.parentElement.classList.remove('selected');
+                }
+                
+                // Барлық radio-ларды тексеру:
+                const name = radio.name;
+                const radiosInGroup = document.querySelectorAll(`input[name="${name}"]`);
+                radiosInGroup.forEach(r => {
+                     r.parentElement.classList.remove('selected');
+                });
+                if(radio.checked) {
+                    radio.parentElement.classList.add('selected');
+                }
+            });
+
+
+            const answeredCount = document.querySelectorAll('.question input[type="radio"]:checked').length;
+            totalAnswered = answeredCount;
+            updateProgressBar();
+        }
+        
+        // Жаңа: Қазіргі құрылымға сәйкес trackAnswer функциясын қайта жазу
+        function trackAnswer() {
+            const radios = document.querySelectorAll('input[type="radio"]');
+            radios.forEach(radio => {
+                // Бір топтағы барлық label-дардан 'selected' класын алып тастау
+                const groupRadios = document.querySelectorAll(`input[name="${radio.name}"]`);
+                groupRadios.forEach(r => r.parentElement.classList.remove('selected'));
+            });
+            
+            // Жаңадан таңдалған input-тың label-ына 'selected' класын қосу
+            const checkedRadios = document.querySelectorAll('input[type="radio"]:checked');
+            checkedRadios.forEach(radio => {
+                radio.parentElement.classList.add('selected');
+            });
+            
+            const answeredCount = document.querySelectorAll('.question input[type="radio"]:checked').length;
+            totalAnswered = answeredCount;
+            updateProgressBar();
+        }
+
+
+        function updateProgressBar() {
+            const progress = (totalAnswered / QUESTION_COUNT) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+        }
+
+        function checkResults() {
+            let score = 0;
+            const total = QUESTION_COUNT;
+
+            currentQuestions.forEach((q, i) => {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selected && Number(selected.value) === q.answer) {
+                    score++;
+                }
+            });
+
+            const percent = Math.round((score / total) * 100);
+            document.getElementById("testContainer").classList.add("hidden");
+            showResult(score, total, percent);
+        }
+
+        function showResult(score, total, percent) {
+            const box = document.getElementById("resultBox");
+            let statusText;
+            let statusIcon;
+            
+            if (percent >= 50) {
+                statusText = "You succeeded! 🎉";
+                statusIcon = "🎉";
+            } else {
+                statusText = "It is necessary to re-submit. Repeat the material. 😔";
+                statusIcon = "😔";
+            }
+
+            box.classList.remove("hidden");
+            box.innerHTML = `
+                <h3>Result ${statusIcon}</h3>
+                <p><b>Student:</b> ${userFio}</p>
+                <p><b>Correct answers:</b> ${score} / ${total}</p>
+                <p style="font-size: 2rem; font-weight: bold; color: ${percent >= 50 ? '#256029' : 'red'}; margin: 15px 0;">
+                    ${percent}%
+                </p>
+                <p style='font-weight: 600;'>${statusText}</p>
+                <div style="margin-top:25px;">
+                    <button onclick="location.reload()">
+                        <i class="fas fa-redo"></i> Retake
+                    </button>
+                </div>
+            `;
+        }
+
+    </script>
+</body>
+</html>

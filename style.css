@@ -1,0 +1,235 @@
+/* ===== БАЗОВЫЙ СТИЛЬ ===== */
+body {
+  margin: 0;
+  font-family: "Times New Roman", Times, serif;
+
+  background: linear-gradient(135deg, #1b5e20, #4caf50);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* ===== ОБЛОЖКА ===== */
+#cover {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.08), rgba(0,0,0,0.5));
+  position: relative;
+  overflow: hidden;
+}
+
+#cover::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1), transparent 70%);
+  animation: rotate 18s linear infinite;
+  z-index: 0;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.cover-top p {
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+}
+
+.line {
+  width: 120px;
+  border: none;
+  height: 2px;
+  background: #fff;
+  margin: 10px auto;
+}
+
+.cover-title {
+  font-size: 2.8rem;
+  margin: 25px 0;
+  font-weight: 700;
+  text-shadow: 0 3px 10px rgba(0,0,0,0.3);
+  z-index: 1;
+}
+
+.cover-authors {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-bottom: 25px;
+  z-index: 1;
+}
+
+.year {
+  opacity: 0.8;
+  margin-bottom: 20px;
+  z-index: 1;
+}
+
+#openBookBtn {
+  background: #fff;
+  color: #1b5e20;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 35px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 1;
+}
+
+#openBookBtn:hover {
+  transform: translateY(-3px);
+  background: #4caf50;
+  color: #fff;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* ===== ОСНОВНОЙ КОНТЕНТ ===== */
+#mainContent {
+  display: none;
+  animation: fadeIn 0.8s ease forwards;
+  background: #f9faf9;
+  color: #333;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== ШАПКА ===== */
+.header {
+  background: #1b5e20;
+  color: #fff;
+  padding: 15px 30px;
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 1.6rem;
+  margin: 0;
+}
+
+/* ===== МЕНЮ ===== */
+.menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  background: #fff;
+  border-bottom: 2px solid #e0e0e0;
+  justify-content: center;
+}
+
+.menu li a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  color: #2e7d32;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border-radius: 5px;
+}
+
+.menu li a:hover, .menu li a.active {
+  background: #2e7d32;
+  color: #fff;
+}
+
+/* ===== АВТОРЛАР ===== */
+.authors {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin: 40px 0;
+}
+
+.author-card {
+  background: #fff;
+  color: #2e7d32;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  padding: 20px;
+  width: 260px;
+  text-align: center;
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+.author-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.author-img {
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #2e7d32;
+  margin-bottom: 15px;
+}
+
+.author-card h3 {
+  margin: 10px 0 5px;
+  font-size: 1.1rem;
+}
+
+.author-card p {
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+.university-info {
+  font-family: 'Noto Sans', sans-serif;
+  text-align: center;
+  font-weight: 600;
+  color: #1b5e20;
+  margin-top: 20px;
+}
+/* ===== СЕКЦИЯ АВТОРЛАР ===== */
+.authors-section {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.authors-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1b5e20;
+  position: relative;
+  display: inline-block;
+  margin-bottom: 35px;
+}
+
+.authors-title::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: #4caf50;
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+
+/* ===== ФУТЕР ===== */
+.footer {
+  background: #1b5e20;
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+  font-size: 0.9rem;
+}
